@@ -1,0 +1,3 @@
+const S=require('./stops.js'),{pairs,st,D,N,E,y25,X}=S,bench=Float64Array.from(X.idx['Nifty 50'],v=>v??NaN),rz={};for(const s in st)rz[s]=E.residual(st[s],bench,1,y25-1);
+const by={};for(const [a,b,k] of pairs){if(k!=='sector')continue;if(!E.inFo(st[a],N-1)||!E.inFo(st[b],N-1))continue;let n=0;for(let t=0;t<y25;t++)if(E.ok(st[a].c[t])&&E.ok(st[b].c[t]))n++;const c=E.correl(rz[a],rz[b]);(by[X.groups[a]]??=[]).push([a+'/'+b,c,n,[a,b].map(s=>D.dates[[...Array(N).keys()].find(t=>E.inFo(st[s],t))]).sort()[1]])}
+for(const g of Object.keys(by).sort()){const L=by[g].sort((x,y)=>(y[1]||-1)-(x[1]||-1));console.log(g,'('+L.length+'):',L.slice(0,7).map(x=>`${x[0]} ${x[1].toFixed(2)}${x[2]<240?' n'+x[2]:''}${x[3]>'2024-02'?' fo '+x[3]:''}`).join(', '))}

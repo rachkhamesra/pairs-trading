@@ -1,0 +1,5 @@
+site/
+research/logs/
+research/*.json
+!research/results.json
+__pycache__/

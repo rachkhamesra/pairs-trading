@@ -1,0 +1,42 @@
+{
+ "year": "2026",
+ "asof": "2026-12-30",
+ "shuffles": 48,
+ "stocks": 283,
+ "clean3": {
+  "factor": {
+   "actual": 29,
+   "mean": 39.7,
+   "lo": 26,
+   "hi": 55,
+   "as_many": 47
+  },
+  "sector": {
+   "actual": 27,
+   "mean": 29.5,
+   "lo": 21,
+   "hi": 49,
+   "as_many": 30
+  },
+  "none": {
+   "actual": 1234,
+   "mean": 1262.3,
+   "lo": 1065,
+   "hi": 1576,
+   "as_many": 24
+  }
+ },
+ "after": {
+  "from": "2025",
+  "to": "2026",
+  "good": {
+   "pairs": 78,
+   "n": 203,
+   "closed": 47.8
+  },
+  "all": {
+   "n": 3125,
+   "closed": 52.9
+  }
+ }
+}
