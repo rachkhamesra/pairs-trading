@@ -6,8 +6,8 @@
    "t": "A stop level fixed on the day of entry",
    "tag": "The page’s stop now",
    "ok": 1,
-   "q": "The stop is a ratio level: the entry day’s average plus or minus 2.5 of that day’s standard deviations. It never moves. Before, it followed the moving bands, so a slow drift could keep losing without reaching it.",
-   "a": "It does what a stop should: no trade lost more than 10%, against 25 before. But the average trade falls from +0.24% to −0.07%, because half the trades are stopped and some of those would have come back.",
+   "q": "The stop is a ratio level: the entry day’s average plus or minus 3 of that day’s standard deviations. It never moves. Signals already at 2.5 or more are still skipped. Before, it followed the moving bands, so a slow drift could keep losing without reaching it.",
+   "a": "It does what a stop should: 3 trades lost more than 10%, against 25 before. But the average trade falls from +0.24% to +0.04%, because 44% of trades are stopped and some of those would have come back. A fixed stop at 2.5 was tighter still and lost 0.07% a trade.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -31,6 +31,22 @@
      ]
     },
     {
+     "n": "Fixed on entry day, 3",
+     "k": 1192,
+     "win": 51.51,
+     "avg": 0.037,
+     "se": 0.135,
+     "aw": 2.889,
+     "al": -2.994,
+     "big": 0.252,
+     "hi": 1,
+     "e": [
+      0.306,
+      -0.073,
+      -0.043
+     ]
+    },
+    {
      "n": "Fixed on entry day, 2.5",
      "k": 1132,
      "win": 46.908,
@@ -39,7 +55,6 @@
      "aw": 2.8,
      "al": -2.606,
      "big": 0,
-     "hi": 1,
      "e": [
       0.148,
       -0.104,
@@ -59,21 +74,6 @@
       0.141,
       -0.198,
       -0.095
-     ]
-    },
-    {
-     "n": "Fixed on entry day, 3",
-     "k": 1192,
-     "win": 51.51,
-     "avg": 0.037,
-     "se": 0.135,
-     "aw": 2.889,
-     "al": -2.994,
-     "big": 0.252,
-     "e": [
-      0.306,
-      -0.073,
-      -0.043
      ]
     },
     {
@@ -138,19 +138,19 @@
      ]
     },
     {
-     "n": "Other same-sector pairs: Fixed on entry day, 2.5",
-     "k": 7297,
-     "win": 43.347,
-     "avg": -0.316,
-     "se": 0.082,
-     "aw": 3.707,
-     "al": -3.393,
-     "big": 1.233,
+     "n": "Other same-sector pairs: Fixed on entry day, 3",
+     "k": 7650,
+     "win": 47.346,
+     "avg": -0.287,
+     "se": 0.097,
+     "aw": 3.927,
+     "al": -4.076,
+     "big": 2.105,
      "dim": 1,
      "e": [
-      -0.231,
-      -0.327,
-      -0.367
+      -0.095,
+      -0.389,
+      -0.329
      ]
     }
    ]
