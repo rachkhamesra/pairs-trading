@@ -1,0 +1,4 @@
+[
+ {"t": "Real estate pairs", "sector": "Real estate", "why": "Every pair of the real estate stocks in F&O. None of them is on the list."},
+ {"t": "Eicher Motors pairs", "stock": "EICHERMOT", "with": ["TVSMOTOR", "HEROMOTOCO", "BAJAJ-AUTO"], "why": "Kept on the list as a record, so their trades still count in the totals."}
+]

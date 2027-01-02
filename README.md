@@ -48,8 +48,9 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Trend trades held to the far band, 50 over 100 EMA, recent form | `trendhold.js`, `form.js` | `verify18.py` |
 | Trailing stop once past the average | `trail.js` | `verify19.py` |
 | The page's list now | `summary.js` | `verify20.py` |
+| Pairs marked “Don’t trade” | `config/avoid.json` | `verify21.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
 
-Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself.
+Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself. `config/avoid.json` names the groups marked “Don’t trade”.
