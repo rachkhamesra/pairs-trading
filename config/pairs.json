@@ -88,5 +88,15 @@
 {"a":"BHEL","b":"SIEMENS","sector":"Power equipment","corr2024":0.36,"picked":1},
 {"a":"BHEL","b":"ABB","sector":"Power equipment","corr2024":0.33,"picked":1},
 {"a":"CGPOWER","b":"SIEMENS","sector":"Power equipment","corr2024":0.35,"picked":1},
-{"a":"CGPOWER","b":"ABB","sector":"Power equipment","corr2024":0.26,"picked":1}
+{"a":"CGPOWER","b":"ABB","sector":"Power equipment","corr2024":0.26,"picked":1},
+{"a":"HAL","b":"BEL","sector":"Defence","corr2024":0.74,"picked":1},
+{"a":"HAL","b":"BDL","sector":"Defence","corr2024":0.55,"picked":1},
+{"a":"HAL","b":"MAZDOCK","sector":"Defence","corr2024":0.46,"picked":1},
+{"a":"HAL","b":"COCHINSHIP","sector":"Defence","corr2024":0.43,"picked":1},
+{"a":"BEL","b":"BDL","sector":"Defence","corr2024":0.54,"picked":1},
+{"a":"BEL","b":"MAZDOCK","sector":"Defence","corr2024":0.47,"picked":1},
+{"a":"BEL","b":"COCHINSHIP","sector":"Defence","corr2024":0.47,"picked":1},
+{"a":"BDL","b":"MAZDOCK","sector":"Defence","corr2024":0.49,"picked":1},
+{"a":"BDL","b":"COCHINSHIP","sector":"Defence","corr2024":0.59,"picked":1},
+{"a":"MAZDOCK","b":"COCHINSHIP","sector":"Defence","corr2024":0.65,"picked":1}
 ]

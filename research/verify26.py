@@ -3,7 +3,7 @@ import json,os,numpy as np,pandas as pd
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 h=open('data_2026-12-30.html',encoding='utf-8').read()
 def part(i): a=h.index('>',h.index(f'<script id="{i}"'))+1; return json.loads(h[a:h.index('</script>',a)])
-D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); P=json.load(open('pairs_84.json')); O={frozenset((q['a'],q['b'])):q for q in P}; GR=[dict(t='Power equipment',stocks=['BHEL','CGPOWER','SIEMENS','ABB'])]+[g for g in json.load(open('../config/tested.json')) if 'bank' not in g['t'].lower() and g['t']!='Real estate']; NOW=[q for q in json.load(open('../config/pairs.json')) if 'watch' not in q]; O.update({frozenset((q['a'],q['b'])):q for q in NOW}); SEC=[]; P84=P
+D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); P=json.load(open('pairs_84.json')); O={frozenset((q['a'],q['b'])):q for q in P}; GR=[dict(t='Power equipment',stocks=['BHEL','CGPOWER','SIEMENS','ABB']),dict(t='Defence',stocks=['HAL','BEL','BDL','MAZDOCK','COCHINSHIP'])]+[g for g in json.load(open('../config/tested.json')) if 'bank' not in g['t'].lower() and g['t']!='Real estate']; NOW=[q for q in json.load(open('../config/pairs.json')) if 'watch' not in q]; O.update({frozenset((q['a'],q['b'])):q for q in NOW}); SEC=[]; P84=P
 for g in GR:
     for i,a in enumerate(g['stocks']):
         for b in g['stocks'][i+1:]:
@@ -47,5 +47,5 @@ def count(only,far,stop,trail=0):
 w=count(lambda a,b:True,lambda a,b:a,lambda a,b:4 if a else 3.5,1)
 for g in GR:
     t=w[w.k.isin([x[1] for x in SEC if x[0]==g['t']])]; print(g['t'],len(t),f'{(t.p>0).mean():.0%}',round(t.p.mean(),3))
-for n,M in (('84',[q for q in P84 if 'watch' not in q]),('now',NOW)):
+for n,M in (('84',[q for q in P84 if 'watch' not in q]),('89',[q for q in json.load(open('pairs_89.json')) if 'watch' not in q]),('now',NOW)):
     t=w[w.k.isin([q['a']+'/'+q['b'] for q in M])]; print('list',n,len(M),len(t),f'{(t.p>0).mean():.0%}',round(t.p.mean(),3),'worst',round(t.p.min(),1),'over 10:',(t.p<-10).sum())

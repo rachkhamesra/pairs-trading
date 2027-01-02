@@ -6,7 +6,6 @@
  {"t": "Pharma", "stocks": ["SUNPHARMA", "CIPLA", "DRREDDY", "LUPIN", "AUROPHARMA", "ZYDUSLIFE", "TORNTPHARM", "ALKEM", "GLENMARK", "BIOCON", "MANKIND"]},
  {"t": "Cement", "stocks": ["ULTRACEMCO", "AMBUJACEM", "SHREECEM", "GRASIM", "ACC", "DALBHARAT"]},
  {"t": "Auto components", "stocks": ["BHARATFORG", "BOSCHLTD", "MOTHERSON", "SONACOMS", "TIINDIA", "UNOMINDA"]},
- {"t": "Defence", "stocks": ["HAL", "BEL", "BDL", "MAZDOCK", "COCHINSHIP"]},
  {"t": "Internet and fintech", "stocks": ["ETERNAL", "SWIGGY", "NAUKRI", "NYKAA", "PAYTM", "POLICYBZR"]},
  {"t": "Mining and metals", "stocks": ["NMDC", "COALINDIA", "VEDL", "HINDZINC", "SAIL"]},
  {"t": "Specialty and agrochemicals", "stocks": ["SRF", "NAVINFLUOR", "PIIND", "UPL", "COROMANDEL"]},
