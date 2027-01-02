@@ -311,6 +311,1090 @@
  ],
  "tests": [
   {
+   "id": "holding",
+   "t": "Holding company pairs",
+   "tag": "Break-even",
+   "ok": 0,
+   "q": "28 pairs of F&O stocks where one company is a promoter of the other with 10% or more (Info Edge / Eternal is in too, as an investor), 1 of them already on the list. Live rule, 1.95 band, no trades at a score under 4, 0.3% cost.",
+   "a": "They made −0.05% a trade (±0.26) over 340 trades, so owning the other company does not by itself make a pair revert. The parent has its own business, and a bank can move on lending news its insurer does not share. The Holding tab has each pair.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "All holding company pairs",
+     "k": 340,
+     "win": 52.647,
+     "avg": -0.051,
+     "se": 0.261,
+     "aw": 3.711,
+     "al": -4.234,
+     "big": 2.647,
+     "hi": 1,
+     "e": [
+      -0.656,
+      0.356,
+      0.163
+     ]
+    },
+    {
+     "n": "Without the score rule",
+     "k": 402,
+     "win": 50.746,
+     "avg": -0.204,
+     "se": 0.218,
+     "aw": 3.69,
+     "al": -4.215,
+     "big": 2.488,
+     "e": [
+      -0.76,
+      0.413,
+      -0.311
+     ]
+    },
+    {
+     "n": "2.95 band",
+     "k": 67,
+     "win": 55.224,
+     "avg": -0.018,
+     "se": 0.566,
+     "aw": 3.759,
+     "al": -4.676,
+     "big": 1.493,
+     "e": [
+      -0.32,
+      -0.864,
+      1.317
+     ]
+    },
+    {
+     "n": "The same pairs, ratio the other way up",
+     "k": 322,
+     "win": 51.863,
+     "avg": 0.03,
+     "se": 0.276,
+     "aw": 4.089,
+     "al": -4.343,
+     "big": 2.795,
+     "e": [
+      -0.788,
+      0.645,
+      0.296
+     ]
+    },
+    {
+     "n": "Not on the list",
+     "k": 325,
+     "win": 52.308,
+     "avg": -0.085,
+     "se": 0.272,
+     "aw": 3.764,
+     "al": -4.306,
+     "big": 2.769,
+     "e": [
+      -0.613,
+      0.273,
+      0.106
+     ]
+    },
+    {
+     "n": "TIINDIA / CGPOWER (56% owned)",
+     "k": 14,
+     "win": 71.429,
+     "avg": 3.808,
+     "se": 1.792,
+     "aw": 6.52,
+     "al": -2.971,
+     "big": 0,
+     "e": [
+      null,
+      5.952,
+      1.665
+     ]
+    },
+    {
+     "n": "M&M / M&MFIN (53% owned)",
+     "k": 10,
+     "win": 60,
+     "avg": 1.356,
+     "se": 1.788,
+     "aw": 5.477,
+     "al": -4.826,
+     "big": 0,
+     "e": [
+      0.447,
+      2.72,
+      null
+     ]
+    },
+    {
+     "n": "LT / LTM (69% owned)",
+     "k": 19,
+     "win": 63.158,
+     "avg": 1.339,
+     "se": 1.487,
+     "aw": 4.989,
+     "al": -4.919,
+     "big": 5.263,
+     "e": [
+      1.698,
+      -0.528,
+      2.176
+     ]
+    },
+    {
+     "n": "LICI / LICHSGFIN (45% owned)",
+     "k": 10,
+     "win": 80,
+     "avg": 1.329,
+     "se": 1.112,
+     "aw": 2.731,
+     "al": -4.277,
+     "big": 0,
+     "e": [
+      null,
+      1.033,
+      1.774
+     ]
+    },
+    {
+     "n": "BHARTIARTL / INDUSTOWER (51% owned)",
+     "k": 22,
+     "win": 59.091,
+     "avg": 0.875,
+     "se": 1.101,
+     "aw": 4.223,
+     "al": -3.962,
+     "big": 0,
+     "e": [
+      0.923,
+      2.551,
+      -2.221
+     ]
+    },
+    {
+     "n": "BAJFINANCE / BAJAJFINSV (51% owned)",
+     "k": 15,
+     "win": 60,
+     "avg": 0.677,
+     "se": 0.763,
+     "aw": 2.71,
+     "al": -2.373,
+     "big": 0,
+     "e": [
+      -1.882,
+      2.185,
+      1.126
+     ]
+    },
+    {
+     "n": "BIOCON / SYNGENE (52% owned)",
+     "k": 16,
+     "win": 62.5,
+     "avg": 0.664,
+     "se": 1.153,
+     "aw": 4.076,
+     "al": -5.021,
+     "big": 6.25,
+     "e": [
+      -0.337,
+      1.373,
+      2.543
+     ]
+    },
+    {
+     "n": "BAJAJHLDNG / BAJAJFINSV (38% owned)",
+     "k": 7,
+     "win": 57.143,
+     "avg": 0.647,
+     "se": 0.982,
+     "aw": 2.641,
+     "al": -2.011,
+     "big": 0,
+     "e": [
+      null,
+      null,
+      0.647
+     ]
+    },
+    {
+     "n": "ICICIBANK / ICICIGI (51% owned)",
+     "k": 20,
+     "win": 70,
+     "avg": 0.512,
+     "se": 0.831,
+     "aw": 2.455,
+     "al": -4.021,
+     "big": 0,
+     "e": [
+      0.839,
+      0.032,
+      0.481
+     ]
+    },
+    {
+     "n": "PNB / PNBHOUSING (28% owned)",
+     "k": 11,
+     "win": 54.545,
+     "avg": 0.451,
+     "se": 2.165,
+     "aw": 5.223,
+     "al": -5.276,
+     "big": 9.091,
+     "e": [
+      null,
+      0.295,
+      0.638
+     ]
+    },
+    {
+     "n": "HDFCBANK / HDFCLIFE (51% owned)",
+     "k": 22,
+     "win": 59.091,
+     "avg": 0.374,
+     "se": 0.818,
+     "aw": 3.057,
+     "al": -3.501,
+     "big": 0,
+     "e": [
+      0.916,
+      -0.761,
+      1.102
+     ]
+    },
+    {
+     "n": "AMBUJACEM / ACC (50% owned)",
+     "k": 11,
+     "win": 72.727,
+     "avg": 0.363,
+     "se": 0.986,
+     "aw": 2.034,
+     "al": -4.093,
+     "big": 0,
+     "e": [
+      0.481,
+      0.158,
+      null
+     ]
+    },
+    {
+     "n": "M&M / TECHM (25% owned)",
+     "k": 15,
+     "win": 53.333,
+     "avg": 0.238,
+     "se": 1.099,
+     "aw": 3.668,
+     "al": -3.682,
+     "big": 0,
+     "e": [
+      -1.589,
+      1.14,
+      1.547
+     ]
+    },
+    {
+     "n": "PFC / RECLTD (53% owned)",
+     "k": 15,
+     "win": 53.333,
+     "avg": 0.006,
+     "se": 0.494,
+     "aw": 1.525,
+     "al": -1.731,
+     "big": 0,
+     "e": [
+      -0.777,
+      0.046,
+      0.912
+     ]
+    },
+    {
+     "n": "GRASIM / ABCAPITAL (53% owned)",
+     "k": 17,
+     "win": 58.824,
+     "avg": -0.014,
+     "se": 1.209,
+     "aw": 3.487,
+     "al": -5.016,
+     "big": 5.882,
+     "e": [
+      -1.047,
+      1.308,
+      -0.222
+     ]
+    },
+    {
+     "n": "ICICIBANK / ICICILIFE (53% owned)",
+     "k": 22,
+     "win": 50,
+     "avg": -0.396,
+     "se": 1.143,
+     "aw": 3.662,
+     "al": -4.454,
+     "big": 0,
+     "e": [
+      0.618,
+      0.428,
+      -1.981
+     ]
+    },
+    {
+     "n": "HDFCBANK / HDFCAMC (52% owned)",
+     "k": 17,
+     "win": 41.176,
+     "avg": -0.63,
+     "se": 1.325,
+     "aw": 4.178,
+     "al": -3.995,
+     "big": 5.882,
+     "e": [
+      -0.157,
+      0.814,
+      -2.468
+     ]
+    },
+    {
+     "n": "BAJAJHLDNG / BAJAJ-AUTO (35% owned)",
+     "k": 6,
+     "win": 33.333,
+     "avg": -0.693,
+     "se": 1.863,
+     "aw": 4.668,
+     "al": -3.374,
+     "big": 0,
+     "e": [
+      null,
+      null,
+      -0.693
+     ]
+    },
+    {
+     "n": "LT / LTF (66% owned)",
+     "k": 12,
+     "win": 41.667,
+     "avg": -1.055,
+     "se": 1.243,
+     "aw": 4.749,
+     "al": -5.2,
+     "big": 0,
+     "e": [
+      -0.186,
+      1.683,
+      -2.547
+     ]
+    },
+    {
+     "n": "VEDL / HINDZINC (61% owned)",
+     "k": 8,
+     "win": 50,
+     "avg": -1.225,
+     "se": 1.789,
+     "aw": 2.421,
+     "al": -4.872,
+     "big": 0,
+     "e": [
+      null,
+      -0.377,
+      -7.166
+     ]
+    },
+    {
+     "n": "SBIN / SBICARD (69% owned)",
+     "k": 9,
+     "win": 22.222,
+     "avg": -1.265,
+     "se": 1.523,
+     "aw": 5.004,
+     "al": -3.056,
+     "big": 0,
+     "e": [
+      -0.377,
+      -3.042,
+      null
+     ]
+    },
+    {
+     "n": "GRASIM / ULTRACEMCO (56% owned)",
+     "k": 6,
+     "win": 16.667,
+     "avg": -2.059,
+     "se": 0.908,
+     "aw": 0.831,
+     "al": -2.637,
+     "big": 0,
+     "e": [
+      -2.298,
+      -0.864,
+      null
+     ]
+    },
+    {
+     "n": "CANBK / CANFINHOME (30% owned)",
+     "k": 6,
+     "win": 16.667,
+     "avg": -2.6,
+     "se": 2.826,
+     "aw": 9.965,
+     "al": -5.114,
+     "big": 16.667,
+     "e": [
+      -2.6,
+      null,
+      null
+     ]
+    },
+    {
+     "n": "BSE / CDSL (15% owned)",
+     "k": 6,
+     "win": 33.333,
+     "avg": -2.674,
+     "se": 2.44,
+     "aw": 3.185,
+     "al": -5.603,
+     "big": 16.667,
+     "e": [
+      0.465,
+      -4.243,
+      null
+     ]
+    },
+    {
+     "n": "TMPV / TATATECH (53% owned)",
+     "k": 6,
+     "win": 16.667,
+     "avg": -3.121,
+     "se": 1.435,
+     "aw": 3.475,
+     "al": -4.44,
+     "big": 0,
+     "e": [
+      null,
+      -3.313,
+      -2.16
+     ]
+    },
+    {
+     "n": "SBIN / SBILIFE (55% owned)",
+     "k": 6,
+     "win": 16.667,
+     "avg": -3.904,
+     "se": 2.766,
+     "aw": 8.197,
+     "al": -6.324,
+     "big": 16.667,
+     "e": [
+      -3.904,
+      null,
+      null
+     ]
+    },
+    {
+     "n": "LT / LTTS (74% owned)",
+     "k": 6,
+     "win": 33.333,
+     "avg": -4.23,
+     "se": 1.655,
+     "aw": 0.266,
+     "al": -6.478,
+     "big": 16.667,
+     "e": [
+      -4.23,
+      null,
+      null
+     ]
+    },
+    {
+     "n": "NAUKRI / ETERNAL (12% owned)",
+     "k": 6,
+     "win": 16.667,
+     "avg": -4.896,
+     "se": 2.015,
+     "aw": 4.162,
+     "al": -6.708,
+     "big": 0,
+     "e": [
+      -5.584,
+      -6.989,
+      4.162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "t": "Cross-sector pairs with a shared driver",
+   "tag": "No edge as a group",
+   "ok": 0,
+   "q": "33 pairs from different sectors that should move on the same thing: the steel cycle, truck demand, household spending, factory orders. Picked on the business link before any result was seen. Live rule, 1.95 band, no trades at a score under 4, 0.3% cost. Ashok Leyland / Shriram Finance is already on the list. Adani Enterprises has no results dates in the data, so the results gap covers only Adani Ports in that pair.",
+   "a": "They made −0.11% a trade (±0.22) over 423 trades, against +0.25% for the list. A few did well, but with 33 pairs some will by luck. Siemens / Cummins and Ashok Leyland / Bharat Forge have both a good record and a clear business link, so they are the ones to watch.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "All cross-sector pairs",
+     "k": 423,
+     "win": 52.719,
+     "avg": -0.111,
+     "se": 0.224,
+     "aw": 3.314,
+     "al": -3.93,
+     "big": 2.364,
+     "hi": 1,
+     "e": [
+      -0.067,
+      -0.757,
+      0.514
+     ]
+    },
+    {
+     "n": "Without the score rule",
+     "k": 559,
+     "win": 53.131,
+     "avg": -0.095,
+     "se": 0.211,
+     "aw": 3.354,
+     "al": -4.005,
+     "big": 2.504,
+     "e": [
+      -0.076,
+      -0.675,
+      0.394
+     ]
+    },
+    {
+     "n": "2.95 band",
+     "k": 82,
+     "win": 48.78,
+     "avg": -0.15,
+     "se": 0.669,
+     "aw": 4.26,
+     "al": -4.351,
+     "big": 0,
+     "e": [
+      -2.156,
+      1.045,
+      -0.452
+     ]
+    },
+    {
+     "n": "The same pairs, ratio the other way up",
+     "k": 430,
+     "win": 53.953,
+     "avg": -0.151,
+     "se": 0.224,
+     "aw": 3.153,
+     "al": -4.022,
+     "big": 1.86,
+     "e": [
+      -0.527,
+      -0.141,
+      0.245
+     ]
+    },
+    {
+     "n": "SIEMENS / CUMMINSIND: factory and data-centre spending",
+     "k": 24,
+     "win": 70.833,
+     "avg": 2.673,
+     "se": 1.14,
+     "aw": 5.164,
+     "al": -3.377,
+     "big": 0,
+     "e": [
+      3.364,
+      -0.86,
+      4.337
+     ]
+    },
+    {
+     "n": "ASHOKLEY / BHARATFORG: truck cycle",
+     "k": 19,
+     "win": 68.421,
+     "avg": 1.886,
+     "se": 0.962,
+     "aw": 4.336,
+     "al": -3.42,
+     "big": 0,
+     "e": [
+      3.48,
+      2.098,
+      -1.326
+     ]
+    },
+    {
+     "n": "ASTRAL / PIDILITIND: home building, adhesives",
+     "k": 14,
+     "win": 64.286,
+     "avg": 1.594,
+     "se": 1.503,
+     "aw": 5.111,
+     "al": -4.736,
+     "big": 7.143,
+     "e": [
+      5.456,
+      1.886,
+      -1.787
+     ]
+    },
+    {
+     "n": "TATASTEEL / HINDALCO: base metals cycle",
+     "k": 12,
+     "win": 66.667,
+     "avg": 1.535,
+     "se": 1.235,
+     "aw": 3.835,
+     "al": -3.066,
+     "big": 0,
+     "e": [
+      -0.766,
+      2.679,
+      4.415
+     ]
+    },
+    {
+     "n": "INDHOTEL / INDIGO: travel demand",
+     "k": 22,
+     "win": 68.182,
+     "avg": 1.481,
+     "se": 1.001,
+     "aw": 4.012,
+     "al": -3.941,
+     "big": 0,
+     "e": [
+      2.405,
+      -0.616,
+      2.131
+     ]
+    },
+    {
+     "n": "MARUTI / UNOMINDA: car production",
+     "k": 11,
+     "win": 63.636,
+     "avg": 1.297,
+     "se": 0.839,
+     "aw": 3.264,
+     "al": -2.145,
+     "big": 0,
+     "e": [
+      null,
+      0.785,
+      1.589
+     ]
+    },
+    {
+     "n": "NESTLEIND / COLPAL: household spending",
+     "k": 16,
+     "win": 56.25,
+     "avg": 1.19,
+     "se": 1.009,
+     "aw": 4.178,
+     "al": -2.652,
+     "big": 0,
+     "e": [
+      3.005,
+      0.836,
+      0.333
+     ]
+    },
+    {
+     "n": "BEL / BHEL: government capital orders",
+     "k": 19,
+     "win": 52.632,
+     "avg": 0.814,
+     "se": 1.11,
+     "aw": 3.839,
+     "al": -2.548,
+     "big": 5.263,
+     "e": [
+      2.333,
+      -1.281,
+      1.535
+     ]
+    },
+    {
+     "n": "JSWSTEEL / HINDALCO: base metals cycle",
+     "k": 15,
+     "win": 60,
+     "avg": 0.6,
+     "se": 0.963,
+     "aw": 3.262,
+     "al": -3.391,
+     "big": 0,
+     "e": [
+      -0.762,
+      -0.358,
+      2.76
+     ]
+    },
+    {
+     "n": "IRFC / RVNL: railway spending",
+     "k": 6,
+     "win": 66.667,
+     "avg": 0.587,
+     "se": 1.128,
+     "aw": 2.313,
+     "al": -2.864,
+     "big": 0,
+     "e": [
+      null,
+      -1.002,
+      2.176
+     ]
+    },
+    {
+     "n": "NMDC / JINDALSTEL: iron ore and steel",
+     "k": 17,
+     "win": 58.824,
+     "avg": 0.205,
+     "se": 0.981,
+     "aw": 3.146,
+     "al": -3.996,
+     "big": 0,
+     "e": [
+      -0.942,
+      3.628,
+      0.353
+     ]
+    },
+    {
+     "n": "SBILIFE / ICICIGI: insurance regulation",
+     "k": 19,
+     "win": 63.158,
+     "avg": 0.185,
+     "se": 0.682,
+     "aw": 1.77,
+     "al": -2.532,
+     "big": 0,
+     "e": [
+      0.606,
+      1.228,
+      -1.244
+     ]
+    },
+    {
+     "n": "NTPC / COALINDIA: coal power demand",
+     "k": 21,
+     "win": 52.381,
+     "avg": 0.179,
+     "se": 0.625,
+     "aw": 2.377,
+     "al": -2.24,
+     "big": 0,
+     "e": [
+      -0.132,
+      0.353,
+      0.202
+     ]
+    },
+    {
+     "n": "HINDUNILVR / ITC: household spending",
+     "k": 17,
+     "win": 52.941,
+     "avg": 0.118,
+     "se": 0.986,
+     "aw": 2.872,
+     "al": -2.979,
+     "big": 5.882,
+     "e": [
+      -1.389,
+      2.044,
+      -0.384
+     ]
+    },
+    {
+     "n": "ADANIENT / ADANIPORTS: same promoter group",
+     "k": 24,
+     "win": 45.833,
+     "avg": -0.452,
+     "se": 0.852,
+     "aw": 3.1,
+     "al": -3.458,
+     "big": 0,
+     "e": [
+      -0.732,
+      1.072,
+      -0.771
+     ]
+    },
+    {
+     "n": "NMDC / TATASTEEL: iron ore and steel",
+     "k": 16,
+     "win": 62.5,
+     "avg": -0.467,
+     "se": 1.28,
+     "aw": 3.218,
+     "al": -6.608,
+     "big": 0,
+     "e": [
+      -0.12,
+      -1.426,
+      -0.173
+     ]
+    },
+    {
+     "n": "NMDC / SAIL: iron ore and steel",
+     "k": 21,
+     "win": 38.095,
+     "avg": -0.634,
+     "se": 0.786,
+     "aw": 2.971,
+     "al": -2.853,
+     "big": 0,
+     "e": [
+      -0.601,
+      0.376,
+      -1.817
+     ]
+    },
+    {
+     "n": "ABB / CUMMINSIND: factory and data-centre spending",
+     "k": 13,
+     "win": 61.538,
+     "avg": -0.768,
+     "se": 0.788,
+     "aw": 1.317,
+     "al": -4.104,
+     "big": 0,
+     "e": [
+      -0.581,
+      -2.712,
+      -0.215
+     ]
+    },
+    {
+     "n": "ULTRACEMCO / LT: infrastructure spending",
+     "k": 8,
+     "win": 37.5,
+     "avg": -1.027,
+     "se": 2.115,
+     "aw": 5.572,
+     "al": -4.986,
+     "big": 0,
+     "e": [
+      0.164,
+      -2.218,
+      null
+     ]
+    },
+    {
+     "n": "BRITANNIA / COLPAL: household spending",
+     "k": 15,
+     "win": 53.333,
+     "avg": -1.108,
+     "se": 0.805,
+     "aw": 1.816,
+     "al": -4.449,
+     "big": 0,
+     "e": [
+      0.198,
+      -4.539,
+      -0.015
+     ]
+    },
+    {
+     "n": "ASIANPAINT / PIDILITIND: home improvement, crude-linked costs",
+     "k": 10,
+     "win": 40,
+     "avg": -1.243,
+     "se": 0.904,
+     "aw": 1.474,
+     "al": -3.054,
+     "big": 0,
+     "e": [
+      -1.446,
+      -0.938,
+      null
+     ]
+    },
+    {
+     "n": "ANGELONE / HDFCAMC: retail investing",
+     "k": 12,
+     "win": 50,
+     "avg": -1.384,
+     "se": 1.381,
+     "aw": 2.211,
+     "al": -4.978,
+     "big": 8.333,
+     "e": [
+      -10.024,
+      -0.026,
+      -1.076
+     ]
+    },
+    {
+     "n": "ULTRACEMCO / JSWSTEEL: building materials, energy costs",
+     "k": 8,
+     "win": 37.5,
+     "avg": -1.599,
+     "se": 1.946,
+     "aw": 3.85,
+     "al": -4.868,
+     "big": 12.5,
+     "e": [
+      0.854,
+      -8.956,
+      null
+     ]
+    },
+    {
+     "n": "POLYCAB / HAVELLS: both make cables and appliances",
+     "k": 10,
+     "win": 30,
+     "avg": -1.633,
+     "se": 0.928,
+     "aw": 3.482,
+     "al": -3.826,
+     "big": 0,
+     "e": [
+      -1.107,
+      -1.947,
+      -2.899
+     ]
+    },
+    {
+     "n": "KEI / HAVELLS: both make cables",
+     "k": 6,
+     "win": 33.333,
+     "avg": -1.726,
+     "se": 2.08,
+     "aw": 4.068,
+     "al": -4.623,
+     "big": 0,
+     "e": [
+      5.3,
+      -3.131,
+      null
+     ]
+    },
+    {
+     "n": "ITC / UNITDSPR: sin taxes, drinkers and smokers",
+     "k": 6,
+     "win": 0,
+     "avg": -2.129,
+     "se": 0.617,
+     "aw": null,
+     "al": -2.129,
+     "big": 0,
+     "e": [
+      -2.129,
+      null,
+      null
+     ]
+    },
+    {
+     "n": "TECHM / KPITTECH: engineering software demand",
+     "k": 6,
+     "win": 50,
+     "avg": -2.227,
+     "se": 2.182,
+     "aw": 2.222,
+     "al": -6.677,
+     "big": 0,
+     "e": [
+      null,
+      -3.698,
+      5.124
+     ]
+    },
+    {
+     "n": "ITC / BRITANNIA: household spending",
+     "k": 6,
+     "win": 33.333,
+     "avg": -2.731,
+     "se": 1.342,
+     "aw": 1.043,
+     "al": -4.618,
+     "big": 0,
+     "e": [
+      -3.539,
+      1.311,
+      null
+     ]
+    },
+    {
+     "n": "DIXON / AMBER: contract makers of electronics",
+     "k": 6,
+     "win": 50,
+     "avg": -3.215,
+     "se": 2.71,
+     "aw": 2.037,
+     "al": -8.466,
+     "big": 0,
+     "e": [
+      null,
+      -5.944,
+      2.245
+     ]
+    },
+    {
+     "n": "ASHOKLEY / CHOLAFIN: truck cycle",
+     "k": 6,
+     "win": 16.667,
+     "avg": -3.72,
+     "se": 2.667,
+     "aw": 7.125,
+     "al": -5.89,
+     "big": 16.667,
+     "e": [
+      -4.879,
+      -1.402,
+      null
+     ]
+    },
+    {
+     "n": "MARUTI / BOSCHLTD: car production",
+     "k": 6,
+     "win": 16.667,
+     "avg": -4.112,
+     "se": 0.549,
+     "aw": 0.508,
+     "al": -5.037,
+     "big": 0,
+     "e": [
+      -4.112,
+      null,
+      null
+     ]
+    },
+    {
+     "n": "DIXON / PGEL: contract makers of electronics",
+     "k": 6,
+     "win": 33.333,
+     "avg": -4.178,
+     "se": 2.992,
+     "aw": 2.917,
+     "al": -7.726,
+     "big": 33.333,
+     "e": [
+      null,
+      -4.59,
+      -3.767
+     ]
+    },
+    {
+     "n": "JUBLFOOD / VBL: eating out, same customers",
+     "k": 6,
+     "win": 33.333,
+     "avg": -4.259,
+     "se": 2.879,
+     "aw": 3.21,
+     "al": -7.993,
+     "big": 33.333,
+     "e": [
+      -9.109,
+      -5.597,
+      5.944
+     ]
+    }
+   ]
+  },
+  {
    "id": "minscore",
    "t": "No trades when the score is under 4",
    "tag": "Small gain, not proven",

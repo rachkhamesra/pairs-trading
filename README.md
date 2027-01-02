@@ -6,6 +6,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 - **Settings at the top:** the band, and the cost of one pair trade (type your own, or switch it off). Scores, Tests and Story always use the 0.3% in `config/rules.json`.
 - **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 26 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
 - **Pairs:** 99 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
+- **Holding:** pairs where one F&O company is a promoter of the other with 10% or more (`config/holding.json`), on the live rule and counted apart from the list.
 - **Trades:** a summary of every trade since January 2023 (2023 comes from `research/data_2023.json` and is used on this tab only; scores use trades from 2024, except “end 2023”) (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Story:** what the tests taught, in thirteen short panels. Its figures come from `research/summary.js`.
@@ -61,6 +62,8 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
 | Unusual moves in strong pairs | `strongjumps.js` | `verify28.py` |
 | No trades at a score under 4 | `minscore.js` | `verify29.py` |
+| Runaway ratios, loss caps, breaks out of a range | `runaway.js`, `losscap.js`, `rangebreak.js` | `verify30.py` (not the caps) |
+| Holding company pairs, cross-sector pairs | `holding.js`, lists in `config/` | `verify31.py` |
 | 2023, a year the rules had not seen | `year2023.js` on `data_2023.json` (built by `data_2023.py` from NSE files) | `verify27.py` |
 | Sectors left off, power equipment and defence | `skipped.js` | `verify26.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
