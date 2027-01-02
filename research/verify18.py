@@ -3,7 +3,7 @@ import json,os,numpy as np,pandas as pd
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 h=open('data_2026-12-30.html',encoding='utf-8').read()
 def part(i): a=h.index('>',h.index(f'<script id="{i}"'))+1; return json.loads(h[a:h.index('</script>',a)])
-D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); L=json.load(open('../config/pairs.json')); C,F={},{}
+D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); L=json.load(open('pairs_70.json')); C,F={},{}
 for s in {x for q in L for x in (q['a'],q['b'])}: q=json.loads(D['stocks'][s]['a']); C[s]=np.array(q['c'],float); F[s]=pd.Series(q['oi'],dtype=float).notna().values
 RES={k:list(x) for k,x in X['res'].items()}; RES['MCX']=[next(i for i,y in enumerate(d) if y>=x) for x in json.load(open('../config/results_extra.json'))['MCX']]
 def ema(r,n):

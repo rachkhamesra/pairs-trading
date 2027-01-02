@@ -2,6 +2,117 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "list66",
+   "t": "Pair changes: no real estate, no BSE with MCX",
+   "tag": "The page’s list now",
+   "ok": 1,
+   "q": "The live rule on the list before and after BSE / MCX, LODHA / OBEROIRLTY, GODREJPROP / PRESTIGE, DLF / OBEROIRLTY came off.",
+   "a": "The average goes from +0.03% to +0.08%. The change was made after seeing the results, so the old trades cannot show that it will help.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "70 pairs, before",
+     "k": 1184,
+     "win": 50.929,
+     "avg": 0.034,
+     "se": 0.144,
+     "aw": 2.986,
+     "al": -3.029,
+     "big": 0.422,
+     "e": [
+      0.294,
+      -0.096,
+      -0.018
+     ]
+    },
+    {
+     "n": "66 pairs, now",
+     "k": 1122,
+     "win": 51.693,
+     "avg": 0.084,
+     "se": 0.146,
+     "aw": 2.959,
+     "al": -2.992,
+     "big": 0.446,
+     "hi": 1,
+     "e": [
+      0.343,
+      -0.067,
+      0.045
+     ]
+    },
+    {
+     "n": "Removed: BSE / MCX",
+     "k": 16,
+     "win": 43.75,
+     "avg": -0.918,
+     "se": 1.189,
+     "aw": 3.774,
+     "al": -4.568,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -7.824,
+      -1.519,
+      0.249
+     ]
+    },
+    {
+     "n": "Removed: LODHA / OBEROIRLTY",
+     "k": 17,
+     "win": 41.176,
+     "avg": -0.27,
+     "se": 1.143,
+     "aw": 4.208,
+     "al": -3.405,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      5.59,
+      0.069,
+      -1.342
+     ]
+    },
+    {
+     "n": "Removed: GODREJPROP / PRESTIGE",
+     "k": 12,
+     "win": 41.667,
+     "avg": -0.889,
+     "se": 1.112,
+     "aw": 2.903,
+     "al": -3.597,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      -1.379,
+      -0.643
+     ]
+    },
+    {
+     "n": "Removed: DLF / OBEROIRLTY",
+     "k": 17,
+     "win": 23.529,
+     "avg": -1.399,
+     "se": 0.853,
+     "aw": 3.462,
+     "al": -2.895,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -2.044,
+      -0.04,
+      -1.911
+     ]
+    }
+   ]
+  },
+  {
    "id": "trail",
    "t": "A trailing stop once past the average",
    "tag": "Live; safer, no clear gain",
@@ -1130,7 +1241,7 @@
   {
    "id": "list70",
    "t": "Pair changes: IT split by size, BSE with Angel One",
-   "tag": "The page’s list now",
+   "tag": "Replaced by 66 pairs",
    "ok": 1,
    "q": "Coforge / Infosys and Persistent / Infosys removed, because one side is mid-cap and the other large-cap. BSE / CDSL replaced by BSE / Angel One.",
    "a": "The average rises from +0.19% to +0.24%. This swap was made after seeing the results, so the old trades cannot show that it will help. It also dropped the best pair, Persistent / Infosys.",

@@ -1,6 +1,6 @@
 // The stop as a fixed ratio level: the average on the day the trade is taken, plus or minus k standard deviations of that day. It replaces the stop on the moving bands. The exit at the average still moves unless tgt is 'fixed'.
 const fs=require('fs'),{st,D}=require('./stops.js'),{near,bands,unit}=require('../lib/bands.js'),{stat}=require('./regime.js'),{RES}=require('./results_gap.js'),{oth}=require('./review.js'),E=require('../lib/sector_engine.js'),dt=D.dates,N=dt.length,T=N-1;
-const cur=JSON.parse(fs.readFileSync(__dirname+'/../config/pairs.json'));
+const cur=JSON.parse(fs.readFileSync(__dirname+'/pairs_70.json'));
 // from: 'entry' (bands at the entry close; no trade if the ratio is already past the level there), 'signal' (bands at the signal close), 'roll' (the old rule)
 function sim(a,b,o){const A=st[a],B=st[b],{R,m,sd,z}=bands(A,B,20),g=near(RES[a],RES[b],5,5),both=t=>E.inFo(A,t)&&E.inFo(B,t),out=[],k=o.k||2.5;let c=null;
  for(let t=20;t<=T;t++){if(R[t]!==R[t])continue;if(c){

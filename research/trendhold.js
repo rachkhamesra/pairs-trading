@@ -1,7 +1,7 @@
 // Trades with the ratio's trend, held to the far band instead of the average. Live rule otherwise: in at 1.95, stop fixed at 3 on the entry day, results rule, 0.3% cost, 70 pairs.
 // e50: with trend when the ratio is above its 50 EMA (buying it) or below (shorting it). cross: with trend when the 50 EMA is above the 100 EMA (buying) or below (shorting). Known at the signal close.
 const fs=require('fs'),{st,D}=require('./stops.js'),{near,bands,unit,ema}=require('../lib/bands.js'),{stat}=require('./regime.js'),{RES}=require('./results_gap.js'),{oth}=require('./review.js'),E=require('../lib/sector_engine.js'),dt=D.dates,N=dt.length,T=N-1;
-const cur=JSON.parse(fs.readFileSync(__dirname+'/../config/pairs.json'));
+const cur=JSON.parse(fs.readFileSync(__dirname+'/pairs_70.json'));
 // trail: once the ratio has closed past the average, leave when it gives back that many SDs. mode fix: from its best close since, in SDs of the day it crossed; roll: in today's SDs; z: the Z-score itself; avg: only when it is that far back on the wrong side of the average. cap: still out at the far band
 // stop(c): SDs from the entry day's average. hold(c): hold this trade to the far band? only(c): take it at all?
 function sim(a,b,{hold=()=>false,only=()=>true,stop=()=>3,be=false,trail=0,mode='fix',cap=true}={}){const A=st[a],B=st[b],{R,m,sd,z}=bands(A,B,20),e50=ema(R,50),e100=ema(R,100),g=near(RES[a],RES[b],5,5),both=t=>E.inFo(A,t)&&E.inFo(B,t),out=[];let c=null;

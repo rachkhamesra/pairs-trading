@@ -1,6 +1,6 @@
 // Live rule plus a second stop that cannot drift: a fixed loss, a stop on the bands as they stood at the signal, or a time limit. Exits at the next close, as with every other exit.
 const fs=require('fs'),{st,D}=require('./stops.js'),{run,near,bands,unit}=require('../lib/bands.js'),{stat}=require('./regime.js'),{RES}=require('./results_gap.js'),{oth}=require('./review.js'),E=require('../lib/sector_engine.js'),dt=D.dates,N=dt.length,T=N-1;
-const cur=JSON.parse(fs.readFileSync(__dirname+'/../config/pairs.json'));
+const cur=JSON.parse(fs.readFileSync(__dirname+'/pairs_70.json'));
 function sim(a,b,o={}){const A=st[a],B=st[b],{R,m,sd,z}=bands(A,B,20),g=near(RES[a],RES[b],5,5),both=t=>E.inFo(A,t)&&E.inFo(B,t),out=[];let c=null;
  for(let t=20;t<=T;t++){if(R[t]!==R[t])continue;if(c){const f=c.s*(R[t]-c.m)/c.sd,l=t>=c.i?unit(A,B,c.s,c.i,t):0,how=!both(t)?'left':c.s*z[t]<=0?'target':c.s*z[t]>=2.5?'stopped':o.loss&&l<=-o.loss?'loss':o.fz&&f>=o.fz?'frozen':o.days&&t-c.i>=o.days?'time':null;if(!how)continue;c.how=how;c.end=how==='left'?t-1:t;c.x=how==='left'?t-1:Math.min(t+1,T);if(how!=='left'&&!both(c.x))c.x=t;out.push(c);c=null}
   else if(Math.abs(z[t])>=1.95&&Math.abs(z[t-1])<1.95&&Math.abs(z[t])<2.5&&!g(t+1))c={t,i:t+1,s:Math.sign(z[t]),m:m[t],sd:sd[t]}}
