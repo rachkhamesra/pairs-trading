@@ -2,9 +2,230 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "autos",
+   "t": "Two-wheelers with two-wheelers, four-wheelers with four-wheelers",
+   "tag": "The page’s list now",
+   "ok": 1,
+   "q": "The live rule on every pair of TVS, Hero, Bajaj Auto and Eicher, and of Maruti, Mahindra and Hyundai. Hyundai has been in F&O only since April 2026.",
+   "a": "The 8 new pairs average −0.42% a trade. The whole list goes from +0.08% to +0.03%.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "66 pairs, before",
+     "k": 1122,
+     "win": 51.693,
+     "avg": 0.084,
+     "se": 0.146,
+     "aw": 2.959,
+     "al": -2.992,
+     "big": 0.446,
+     "e": [
+      0.343,
+      -0.067,
+      0.045
+     ]
+    },
+    {
+     "n": "74 pairs, now",
+     "k": 1251,
+     "win": 50.839,
+     "avg": 0.032,
+     "se": 0.129,
+     "aw": 3.021,
+     "al": -3.059,
+     "big": 0.48,
+     "hi": 1,
+     "e": [
+      0.214,
+      -0.059,
+      -0.015
+     ]
+    },
+    {
+     "n": "New two-wheeler pairs",
+     "k": 99,
+     "win": 39.394,
+     "avg": -0.757,
+     "se": 0.385,
+     "aw": 3.668,
+     "al": -3.633,
+     "big": 1.01,
+     "e": [
+      -1.317,
+      -0.085,
+      -0.877
+     ]
+    },
+    {
+     "n": "New four-wheeler pairs",
+     "k": 30,
+     "win": 56.667,
+     "avg": 0.677,
+     "se": 0.665,
+     "aw": 3.634,
+     "al": -3.19,
+     "big": 0,
+     "e": [
+      2.273,
+      0.501,
+      -0.092
+     ]
+    },
+    {
+     "n": "Already on the list: TVSMOTOR / HEROMOTOCO",
+     "k": 18,
+     "win": 72.222,
+     "avg": 1.51,
+     "se": 0.836,
+     "aw": 3.049,
+     "al": -2.492,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      2.572,
+      0.786,
+      1.767
+     ]
+    },
+    {
+     "n": "Added: TVSMOTOR / BAJAJ-AUTO",
+     "k": 22,
+     "win": 50,
+     "avg": -0.036,
+     "se": 0.768,
+     "aw": 2.859,
+     "al": -2.931,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -0.273,
+      1.534,
+      -1.513
+     ]
+    },
+    {
+     "n": "Added: TVSMOTOR / EICHERMOT",
+     "k": 19,
+     "win": 26.316,
+     "avg": -1.958,
+     "se": 0.914,
+     "aw": 3.51,
+     "al": -3.911,
+     "big": 5.263,
+     "dim": 1,
+     "e": [
+      -3.442,
+      -0.642,
+      -2.283
+     ]
+    },
+    {
+     "n": "Added: HEROMOTOCO / BAJAJ-AUTO",
+     "k": 18,
+     "win": 44.444,
+     "avg": -0.367,
+     "se": 1.131,
+     "aw": 4.253,
+     "al": -4.063,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -0.228,
+      -0.537,
+      -0.387
+     ]
+    },
+    {
+     "n": "Added: HEROMOTOCO / EICHERMOT",
+     "k": 22,
+     "win": 40.909,
+     "avg": -0.344,
+     "se": 0.998,
+     "aw": 4.594,
+     "al": -3.762,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -1.879,
+      0.117,
+      0.95
+     ]
+    },
+    {
+     "n": "Added: BAJAJ-AUTO / EICHERMOT",
+     "k": 18,
+     "win": 33.333,
+     "avg": -1.266,
+     "se": 0.934,
+     "aw": 3.111,
+     "al": -3.455,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -1.278,
+      -0.841,
+      -2.1
+     ]
+    },
+    {
+     "n": "Added: MARUTI / M&M",
+     "k": 21,
+     "win": 57.143,
+     "avg": 1.276,
+     "se": 0.953,
+     "aw": 4.434,
+     "al": -2.935,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      2.273,
+      0.501,
+      0.852
+     ]
+    },
+    {
+     "n": "Added: MARUTI / HYUNDAI",
+     "k": 4,
+     "win": 50,
+     "avg": -0.078,
+     "se": 1.659,
+     "aw": 2.387,
+     "al": -2.542,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      -0.078
+     ]
+    },
+    {
+     "n": "Added: M&M / HYUNDAI",
+     "k": 5,
+     "win": 60,
+     "avg": -1.237,
+     "se": 2.079,
+     "aw": 1.265,
+     "al": -4.989,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      -1.237
+     ]
+    }
+   ]
+  },
+  {
    "id": "list66",
    "t": "Pair changes: no real estate, no BSE with MCX",
-   "tag": "The page’s list now",
+   "tag": "Autos added since",
    "ok": 1,
    "q": "The live rule on the list before and after BSE / MCX, LODHA / OBEROIRLTY, GODREJPROP / PRESTIGE, DLF / OBEROIRLTY came off.",
    "a": "The average goes from +0.03% to +0.08%. The change was made after seeing the results, so the old trades cannot show that it will help.",

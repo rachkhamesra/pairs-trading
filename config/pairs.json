@@ -60,9 +60,18 @@
 {"a":"HCLTECH","b":"TECHM","sector":"IT","corr2024":0.44,"picked":1},
 {"a":"PERSISTENT","b":"COFORGE","sector":"IT","corr2024":0.55,"picked":1},
 {"a":"TVSMOTOR","b":"HEROMOTOCO","sector":"Autos","corr2024":0.4,"picked":1},
+{"a":"TVSMOTOR","b":"BAJAJ-AUTO","sector":"Autos","corr2024":0.45,"picked":1},
+{"a":"TVSMOTOR","b":"EICHERMOT","sector":"Autos","corr2024":0.43,"picked":1},
+{"a":"HEROMOTOCO","b":"BAJAJ-AUTO","sector":"Autos","corr2024":0.39,"picked":1},
+{"a":"HEROMOTOCO","b":"EICHERMOT","sector":"Autos","corr2024":0.26,"picked":1},
+{"a":"BAJAJ-AUTO","b":"EICHERMOT","sector":"Autos","corr2024":0.26,"picked":1},
+{"a":"MARUTI","b":"M&M","sector":"Autos","corr2024":0.41,"picked":1},
+{"a":"MARUTI","b":"HYUNDAI","sector":"Autos","corr2024":0.24,"picked":1},
+{"a":"M&M","b":"HYUNDAI","sector":"Autos","corr2024":0.18,"picked":1},
 {"a":"TATASTEEL","b":"JINDALSTEL","sector":"Metals","corr2024":0.64,"picked":1},
 {"a":"JSWSTEEL","b":"TATASTEEL","sector":"Metals","corr2024":0.62,"picked":1},
 {"a":"JINDALSTEL","b":"JSWSTEEL","sector":"Metals","corr2024":0.54,"picked":1},
 {"a":"HINDALCO","b":"NATIONALUM","sector":"Metals","corr2024":0.48,"picked":1},
-{"a":"ASHOKLEY","b":"SHRIRAMFIN","sector":"Autos","corr2024":0.18,"picked":1}
+{"a":"ASHOKLEY","b":"SHRIRAMFIN","sector":"Autos","corr2024":0.18,"picked":1},
+{"a":"ASHOKLEY","b":"TMCV","sector":"Autos","picked":1,"watch":"TMCV joins F&O on 27 January 2027, subject to NSE’s eligibility check"}
 ]

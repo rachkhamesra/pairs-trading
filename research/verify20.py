@@ -3,7 +3,7 @@ import json,os,numpy as np,pandas as pd
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 h=open('data_2026-12-30.html',encoding='utf-8').read()
 def part(i): a=h.index('>',h.index(f'<script id="{i}"'))+1; return json.loads(h[a:h.index('</script>',a)])
-D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); L=json.load(open('../config/pairs.json')); C,F={},{}
+D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); L=[q for q in json.load(open('../config/pairs.json')) if 'watch' not in q]; C,F={},{}
 for s in {x for q in L for x in (q['a'],q['b'])}: q=json.loads(D['stocks'][s]['a']); C[s]=np.array(q['c'],float); F[s]=pd.Series(q['oi'],dtype=float).notna().values
 RES={k:list(x) for k,x in X['res'].items()}; RES['MCX']=[next(i for i,y in enumerate(d) if y>=x) for x in json.load(open('../config/results_extra.json'))['MCX']]
 def ema(r,n):
@@ -42,7 +42,7 @@ def count(only,far,stop,trail=0):
 def show(n,T): print(n,len(T),f'won {(T.p>0).mean():.0%}',round(T.p.mean(),3),'worst',round(T.p.min(),1),'over 10:',(T.p<-10).sum())
 yes,no=lambda a,b:True,lambda a,b:False
 e,four=lambda a,b:a,lambda a,b:4 if a else 3
-live=count(yes,e,four,1); show('live rule',live)
+live=count(yes,e,four,1); show('live rule',live); print(live.groupby('k').p.agg(['size','mean',lambda p:(p>0).sum()]).loc[lambda t:t.index.str.contains('TVS|HERO|BAJAJ-AUTO|MARUTI')].round(3))
 G={True:[],False:[]}
 for k,T in live.groupby('k'):
     for _,c in T.iterrows():
