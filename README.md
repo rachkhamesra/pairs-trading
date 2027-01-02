@@ -3,19 +3,19 @@
 Mean reversion in same-sector pairs of NSE F&O stocks: a live page and the research behind it. Paper results only, not investment advice.
 
 ## The page
-- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 18 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
-- **Pairs:** 40 pairs with their record, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
+- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 19 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
+- **Pairs:** 40 same-sector pairs, plus Ashok Leyland / Shriram Finance added by hand, with their record, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
 - **Trades:** every trade since January 2025, with a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. The 30 DMA layer is a tag, not a condition.
+Price ratio on 30-session bands (20 until January 2027). Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. The 30 DMA layer is a tag, not a condition.
 
-To 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. Settings are in `config/rules.json` and `config/pairs.json`.
+On 30 sessions it is about break-even to 30 Dec 2026: −0.01% a trade (±0.23) over 587 trades on the 40 pairs. On 20 sessions it made +0.11% a trade (±0.16) over 684, and the 30 DMA layer helped there but not on 30. Settings are in `config/rules.json` and `config/pairs.json`.
 
 ## How it updates
-The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their 18 rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026).
+The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026).
 
 `node build.js` reads prices and F&O membership from the published Daily Tape page and writes `site/`. GitHub Actions runs it on each push to `main`, on weekday evenings and every morning. If the source page is missing, locked or changed, the build fails and the last good page stays up. GitHub pauses scheduled runs in a public repository after 60 days without a commit; turn them back on in the Actions tab.
 
@@ -36,5 +36,6 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Stops on the bands | `bbs.js` | `verify8.py` |
 | Results-day cooldown | `cool.js`, `pre.js` | `verify9.py` (cooldown only) |
 | Other side, band spread, base | `wid.js`, `base.js` | `verify10.py` |
+| 30-session lookback | `summary.js` with `lib/bands.js` | `verify11.py` |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.

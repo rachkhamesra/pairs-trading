@@ -8,7 +8,7 @@ async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.te
  // every stock that has been in F&O, so the page can chart and test any two of them
  for(const s in D.stocks){const a=raw(s);if(a.oi&&a.oi.some(v=>v!=null))S[s]=stock(a)}for(const s of new Set(L.flatMap(x=>[x.a,x.b])))if(!S[s])miss.push(s);
  const R4=v=>v===v&&v!=null?+(+v).toFixed(4):null,pairs=[];for(const x of L){if(!S[x.a]||!S[x.b])continue;const o=run(S[x.a],S[x.b],r,from),k=c=>({t:c.t,i:c.i,x:c.x,s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:c.due?1:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.tag?1:0});
-  pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:o.signal.tag?1:0}:null})}
+  pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,f:x.picked||0,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:o.signal.tag?1:0}:null})}
  if(pairs.length<35)throw Error(`only ${pairs.length} of ${L.length} pairs have data; missing ${miss}`);
  const extra=J('config/results_extra.json'),px={},fo={},gr={},res={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];const e=X.res?.[s]?.length?X.res[s]:extra[s]?.map(x=>D.dates.findIndex(d=>d>=x)).filter(t=>t>=0);if(e)res[s]=e}
  const data={dates:D.dates,from,r,pairs,px,fo,gr,res,miss,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');

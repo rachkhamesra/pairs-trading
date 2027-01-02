@@ -2,12 +2,119 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "lookback",
+   "t": "A 30-session lookback instead of 20",
+   "tag": "No better, and the layer stops helping",
+   "ok": 0,
+   "q": "The base version on 40 pairs, with the bands on 30 sessions. In at 1.95, out at the average, stop at 2.5.",
+   "a": "The average trade goes from about +0.1% to about zero, within the margin of error. The 30 DMA layer, which helped on 20 sessions, shows no benefit on 30.",
+   "per": "2025–26",
+   "h": [
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "20 sessions, all trades",
+     "k": 684,
+     "win": 58.187,
+     "avg": 0.107,
+     "se": 0.165,
+     "aw": 2.781,
+     "al": -3.614,
+     "big": 2.047,
+     "e": [
+      0.149,
+      0.069
+     ],
+     "hi": false
+    },
+    {
+     "n": "20 sessions, 30 DMA layer",
+     "k": 215,
+     "win": 61.395,
+     "avg": 0.551,
+     "se": 0.234,
+     "aw": 2.62,
+     "al": -2.738,
+     "big": 0.93,
+     "e": [
+      0.989,
+      0.118
+     ],
+     "hi": false
+    },
+    {
+     "n": "20 sessions, not in the layer",
+     "k": 469,
+     "win": 56.716,
+     "avg": -0.097,
+     "se": 0.205,
+     "aw": 2.86,
+     "al": -3.972,
+     "big": 2.559,
+     "e": [
+      -0.267,
+      0.048
+     ],
+     "hi": false,
+     "dim": 1
+    },
+    {
+     "n": "30 sessions, all trades",
+     "k": 587,
+     "win": 55.366,
+     "avg": -0.006,
+     "se": 0.227,
+     "aw": 3.283,
+     "al": -4.087,
+     "big": 3.578,
+     "e": [
+      0.198,
+      -0.196
+     ],
+     "hi": true
+    },
+    {
+     "n": "30 sessions, 30 DMA layer",
+     "k": 156,
+     "win": 50.641,
+     "avg": -0.065,
+     "se": 0.461,
+     "aw": 3.602,
+     "al": -3.827,
+     "big": 2.564,
+     "e": [
+      0.095,
+      -0.201
+     ],
+     "hi": false
+    },
+    {
+     "n": "30 sessions, not in the layer",
+     "k": 431,
+     "win": 57.077,
+     "avg": 0.015,
+     "se": 0.226,
+     "aw": 3.181,
+     "al": -4.195,
+     "big": 3.944,
+     "e": [
+      0.234,
+      -0.193
+     ],
+     "hi": false,
+     "dim": 1
+    }
+   ]
+  },
+  {
    "id": "base",
-   "t": "The base version",
+   "t": "The base version, 20 sessions",
    "tag": "About break-even",
    "ok": 1,
    "q": "40 pairs, in at 1.95, out at the average, stop at 2.5. No spread filter. The 30 DMA is a tag, not a condition.",
-   "a": "This is what the page trades on paper. The tag is where most of the profit came from.",
+   "a": "The page traded this on paper until the lookback moved to 30 sessions. The tag is where most of the profit came from.",
    "per": "2025–26",
    "h": [
     "2025",

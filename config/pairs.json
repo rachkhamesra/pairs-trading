@@ -38,5 +38,6 @@
 {"a":"DLF","b":"OBEROIRLTY","sector":"Real estate","corr2024":0.47},
 {"a":"SRF","b":"PIIND","sector":"Specialty chemicals","corr2024":0.36},
 {"a":"TATASTEEL","b":"JINDALSTEL","sector":"Steel","corr2024":0.64},
-{"a":"JSWSTEEL","b":"TATASTEEL","sector":"Steel","corr2024":0.62}
+{"a":"JSWSTEEL","b":"TATASTEEL","sector":"Steel","corr2024":0.62},
+{"a":"ASHOKLEY","b":"SHRIRAMFIN","sector":"Commercial vehicle cycle","corr2024":0.18,"picked":1}
 ]
