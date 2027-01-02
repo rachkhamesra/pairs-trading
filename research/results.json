@@ -2,6 +2,394 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "jumps",
+   "t": "Unusual one-day moves in the ratio",
+   "tag": "A flag, not a signal",
+   "ok": 1,
+   "q": "A move is unusual when it is 3 or more standard deviations, measured on the pair’s previous 60 daily moves. There were 696 on the list, about 1 in 70 pair days, and nearly half came on a results day or the day after.",
+   "a": "Trades entered after an unusual move did better on this list but worse in other same-sector pairs, on few trades, so it is shown as a flag only.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Signal day was a 3 SD move",
+     "k": 29,
+     "win": 68.966,
+     "avg": 0.606,
+     "se": 0.91,
+     "aw": 2.84,
+     "al": -4.359,
+     "big": 3.448,
+     "hi": 1,
+     "e": [
+      1.507,
+      0.568,
+      0.436
+     ]
+    },
+    {
+     "n": "Signal day was not",
+     "k": 1096,
+     "win": 59.215,
+     "avg": 0.16,
+     "se": 0.121,
+     "aw": 2.674,
+     "al": -3.489,
+     "big": 2.281,
+     "hi": 1,
+     "e": [
+      0.55,
+      0.325,
+      -0.207
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Signal day was a 3 SD move",
+     "k": 224,
+     "win": 46.875,
+     "avg": -1.294,
+     "se": 0.583,
+     "aw": 3.595,
+     "al": -5.608,
+     "big": 9.375,
+     "dim": 1,
+     "e": [
+      -3.413,
+      -0.955,
+      -0.705
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Signal day was not",
+     "k": 6722,
+     "win": 55.445,
+     "avg": -0.33,
+     "se": 0.135,
+     "aw": 3.516,
+     "al": -5.117,
+     "big": 5.906,
+     "dim": 1,
+     "e": [
+      -0.229,
+      -0.293,
+      -0.433
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form",
+   "t": "Does a pair that is working keep working?",
+   "tag": "No sign of it",
+   "ok": 0,
+   "q": "Each trade is sorted by whether the same pair made or lost money over its previous 5 or 10 finished trades.",
+   "a": "Recent form did not predict the next trade, on this list or in other same-sector pairs.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Last 5 trades made money",
+     "k": 487,
+     "win": 56.674,
+     "avg": -0.231,
+     "se": 0.222,
+     "aw": 2.35,
+     "al": -3.608,
+     "big": 2.464,
+     "e": [
+      0.641,
+      -0.05,
+      -0.537
+     ]
+    },
+    {
+     "n": "Last 5 trades lost money",
+     "k": 350,
+     "win": 60.857,
+     "avg": 0.32,
+     "se": 0.221,
+     "aw": 2.568,
+     "al": -3.175,
+     "big": 1.714,
+     "e": [
+      0.541,
+      0.323,
+      0.294
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, last 5 made money",
+     "k": 2313,
+     "win": 54.259,
+     "avg": -0.329,
+     "se": 0.168,
+     "aw": 3.277,
+     "al": -4.607,
+     "big": 5.015,
+     "dim": 1,
+     "e": [
+      0.041,
+      -0.138,
+      -0.565
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, last 5 lost money",
+     "k": 1960,
+     "win": 55.459,
+     "avg": -0.29,
+     "se": 0.227,
+     "aw": 3.414,
+     "al": -4.901,
+     "big": 5.204,
+     "dim": 1,
+     "e": [
+      0.09,
+      -0.426,
+      -0.236
+     ]
+    },
+    {
+     "n": "Last 10 trades made money",
+     "k": 291,
+     "win": 55.67,
+     "avg": 0.015,
+     "se": 0.254,
+     "aw": 2.565,
+     "al": -3.188,
+     "big": 2.062,
+     "e": [
+      null,
+      -0.222,
+      0.122
+     ]
+    },
+    {
+     "n": "Last 10 trades lost money",
+     "k": 201,
+     "win": 59.204,
+     "avg": -0.111,
+     "se": 0.236,
+     "aw": 2.236,
+     "al": -3.516,
+     "big": 3.483,
+     "e": [
+      null,
+      -0.04,
+      -0.129
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, last 10 made money",
+     "k": 1185,
+     "win": 54.852,
+     "avg": -0.323,
+     "se": 0.24,
+     "aw": 3.12,
+     "al": -4.507,
+     "big": 5.232,
+     "dim": 1,
+     "e": [
+      null,
+      0.138,
+      -0.496
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, last 10 lost money",
+     "k": 925,
+     "win": 52.649,
+     "avg": -0.427,
+     "se": 0.267,
+     "aw": 3.326,
+     "al": -4.599,
+     "big": 4.865,
+     "dim": 1,
+     "e": [
+      0.141,
+      -0.47,
+      -0.414
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trend",
+   "t": "Trading with the trend of the ratio (30 and 50 EMA)",
+   "tag": "No gain from sizing up",
+   "ok": 0,
+   "q": "The base version with the results rule. The trend is the price ratio against its own 30 or 50 EMA at the signal. With the trend means buying the ratio while it is above its EMA, or shorting it while it is below. Also tested: the direction of the 50 EMA over 20 sessions, and following a break of the upper band in an uptrend instead of fading it.",
+   "a": "At a band the ratio has nearly always crossed its EMA already, so only 7 trades went with the 30 EMA and 86 with the 50 EMA. Doubling those left the return per rupee at 0.20%. Doubling trades that go with a rising or falling 50 EMA cut it from 0.16% to 0.13%. Following the breakout lost money.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "All trades",
+     "k": 1197,
+     "win": 59.315,
+     "avg": 0.189,
+     "se": 0.123,
+     "aw": 2.691,
+     "al": -3.458,
+     "big": 2.256,
+     "hi": 1,
+     "e": [
+      0.54,
+      0.333,
+      -0.189
+     ]
+    },
+    {
+     "n": "Ratio vs 30 EMA: with the trend",
+     "k": 7,
+     "win": 57.143,
+     "avg": 0.642,
+     "se": 1.171,
+     "aw": 2.191,
+     "al": -1.424,
+     "big": 0,
+     "e": [
+      0.558,
+      5.952,
+      -1.044
+     ]
+    },
+    {
+     "n": "Ratio vs 30 EMA: against it",
+     "k": 1185,
+     "win": 59.409,
+     "avg": 0.189,
+     "se": 0.124,
+     "aw": 2.694,
+     "al": -3.478,
+     "big": 2.278,
+     "e": [
+      0.554,
+      0.319,
+      -0.183
+     ]
+    },
+    {
+     "n": "Ratio vs 50 EMA: with the trend",
+     "k": 86,
+     "win": 59.302,
+     "avg": 0.299,
+     "se": 0.275,
+     "aw": 2.384,
+     "al": -2.739,
+     "big": 3.488,
+     "e": [
+      0.631,
+      0.338,
+      -0.108
+     ]
+    },
+    {
+     "n": "Ratio vs 50 EMA: against it",
+     "k": 1065,
+     "win": 59.531,
+     "avg": 0.188,
+     "se": 0.137,
+     "aw": 2.711,
+     "al": -3.524,
+     "big": 2.16,
+     "e": [
+      0.626,
+      0.332,
+      -0.193
+     ]
+    },
+    {
+     "n": "Direction of the 50 EMA: with the trend",
+     "k": 497,
+     "win": 58.753,
+     "avg": 0.054,
+     "se": 0.178,
+     "aw": 2.581,
+     "al": -3.545,
+     "big": 2.414,
+     "e": [
+      -0.121,
+      0.035,
+      0.161
+     ]
+    },
+    {
+     "n": "Direction of the 50 EMA: against it",
+     "k": 617,
+     "win": 59.806,
+     "avg": 0.246,
+     "se": 0.184,
+     "aw": 2.719,
+     "al": -3.433,
+     "big": 2.107,
+     "e": [
+      0.952,
+      0.633,
+      -0.442
+     ]
+    },
+    {
+     "n": "Direction: buying the ratio in an uptrend",
+     "k": 240,
+     "win": 57.5,
+     "avg": -0.364,
+     "se": 0.237,
+     "aw": 2.333,
+     "al": -4.014,
+     "big": 2.917,
+     "e": [
+      -0.871,
+      -0.502,
+      0.113
+     ]
+    },
+    {
+     "n": "Direction: shorting it in a downtrend",
+     "k": 257,
+     "win": 59.922,
+     "avg": 0.445,
+     "se": 0.258,
+     "aw": 2.804,
+     "al": -3.081,
+     "big": 1.946,
+     "e": [
+      0.646,
+      0.62,
+      0.198
+     ]
+    },
+    {
+     "n": "Follow the breakout in a 50 EMA trend",
+     "k": 1197,
+     "win": 30.994,
+     "avg": -0.743,
+     "se": 0.138,
+     "aw": 4.622,
+     "al": -3.153,
+     "big": 0.251,
+     "dim": 1,
+     "e": [
+      -1.094,
+      -0.78,
+      -0.505
+     ]
+    }
+   ]
+  },
+  {
    "id": "gap",
    "t": "No trades around results",
    "tag": "A little better, not proven",

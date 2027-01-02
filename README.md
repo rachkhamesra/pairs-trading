@@ -3,14 +3,14 @@
 Mean reversion in related pairs of NSE F&O stocks: a live page and the research behind it. Paper results only, not investment advice.
 
 ## The page
-- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 19 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
-- **Pairs:** 72 pairs chosen by hand on fundamentals, with their record, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
-- **Trades:** every trade since January 2025, with a CSV download.
+- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 20 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
+- **Pairs:** 72 pairs chosen by hand on fundamentals, with their hit rate and result by year and over the last 10 trades, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
+- **Trades:** every trade since January 2024, with a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. The 30 DMA layer is a tag, not a condition.
+Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. Trades are tagged as with or against the ratio's own 30 and 50 EMA; this is not a condition. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
 
 On the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587, and the 30 DMA layer, which helped on 20, did not help there. Settings are in `config/rules.json` and `config/pairs.json`.
 
@@ -40,5 +40,6 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Current list against the earlier 40 | `summary.js` with `lib/bands.js` | `verify12.py` |
 | India VIX and Nifty 50 DMA regimes | `regime.js`, prices in `regime_index.csv` (NSE daily index files) | `verify13.py` |
 | No trades around results | `results_gap.js` | `verify14.py` |
+| Pairs by year, recent form, one-day jumps, 30 and 50 EMA of the ratio | `review.js` | `verify15.py` |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
