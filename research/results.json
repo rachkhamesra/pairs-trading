@@ -1,293 +1,241 @@
 {
  "asof": "2026-12-30",
  "story": {
-  "years": [
-   [
-    "2023",
-    0.03,
-    0.33,
-    435
-   ],
-   [
-    "2024",
-    0.47,
-    0.77,
-    427
-   ],
-   [
-    "2025",
-    0.23,
-    0.53,
-    557
-   ],
-   [
-    "2026",
-    0.06,
-    0.36,
-    625
-   ]
-  ],
-  "all": [
-   0.19,
-   0.09,
-   2044,
-   0.49
-  ],
-  "worst": -19.05,
-  "top23": [
-   [
-    "2023",
-    9.4
-   ],
-   [
-    "2024",
-    1
-   ],
-   [
-    "2025",
-    1.4
-   ],
-   [
-    "2026",
-    1.9
-   ]
-  ],
-  "again": [
-   [
-    "Best 10",
-    2.45
-   ],
-   [
-    "Best 20",
-    1.88
-   ],
-   [
-    "All 99 pairs",
-    1.24
-   ]
-  ],
-  "shock": [
-   [
-    "Strong pair, no results",
-    0.68,
-    129,
-    0.32
-   ],
-   [
-    "Weaker pair, no results",
-    -0.35,
-    135,
-    0.57
-   ],
-   [
-    "Strong pair, off our list",
-    -0.17,
-    401,
-    0.4
-   ]
-  ],
-  "shockStop": 0.09,
-  "resm": [
-   [
-    "No results behind it",
-    0.41,
-    373
-   ],
-   [
-    "Came with results",
-    -0.43,
-    387
-   ]
-  ],
-  "gap": [
-   [
-    "Trade through results",
-    0.15
-   ],
-   [
-    "Stay out, 5 sessions each side",
-    0.23
-   ]
-  ],
-  "sec23": [
-   [
-    "Power equipment",
-    -1.81,
-    14
-   ],
-   [
-    "FMCG",
-    -0.4,
-    140
-   ]
-  ],
-  "y23": [
-   0.03,
-   435
-  ],
-  "n": 1609,
-  "pairs": 99,
-  "win": 56.74331883157241,
-  "avg": 0.23,
+  "pairs": 108,
+  "n": 1741,
+  "win": 57.72544514646755,
+  "avg": 0.26,
   "se": 0.1,
-  "aw": 3.18,
-  "al": -3.65,
+  "aw": 3.15,
+  "al": -3.68,
   "stops": [
    [
     "Moving, 2.5",
-    0.28,
-    22
+    0.21,
+    39
    ],
    [
     "Fixed, 2.5",
-    -0.04,
-    1
+    0.04,
+    0
    ],
    [
     "Fixed, 3",
-    0.05,
-    1
+    0.13,
+    6
    ],
    [
     "Fixed, 3.5",
-    0.18,
-    9
+    0.26,
+    14
    ]
   ],
+  "bob": -15.28,
   "hold": [
    [
     "Sell at the average",
-    0.11,
-    "89 trades"
+    0.31,
+    "132 trades"
    ],
    [
     "Hold to the far band",
-    -0.27,
-    "86 trades"
+    -0.52,
+    "124 trades"
    ],
    [
     "Hold, trailing stop of 1",
-    0.14,
-    "89 trades"
+    0.11,
+    "129 trades"
    ]
   ],
   "band": [
    [
     "1.95",
-    0.23,
-    1609,
+    0.26,
+    1741,
     0.1
    ],
    [
     "2.95",
-    -0.05,
-    237,
-    0.34
+    0.05,
+    254,
+    0.32
    ]
   ],
   "sectors": [
    [
     "Power equipment",
-    1.08,
-    "96 trades"
-   ],
-   [
-    "Life insurance",
-    0.86,
-    "59 trades"
+    1.09,
+    "99 trades"
    ],
    [
     "Capital markets",
-    0.62,
+    0.75,
     "49 trades"
    ],
    [
+    "Life insurance",
+    0.7,
+    "59 trades"
+   ],
+   [
+    "Capital goods",
+    0.59,
+    "80 trades"
+   ],
+   [
     "Defence",
-    0.31,
+    0.38,
     "97 trades"
    ],
    [
     "Large-cap banks",
-    0.3,
-    "191 trades"
+    0.35,
+    "193 trades"
    ],
    [
-    "IT",
-    0.25,
-    "141 trades"
-   ],
-   [
-    "PSU banks",
-    0.12,
-    "162 trades"
-   ],
-   [
-    "FMCG",
-    0.11,
-    "381 trades"
+    "Power utilities",
+    0.29,
+    "87 trades"
    ],
    [
     "Lenders",
-    0.11,
-    "111 trades"
+    0.18,
+    "112 trades"
+   ],
+   [
+    "IT",
+    0.18,
+    "142 trades"
+   ],
+   [
+    "PSU banks",
+    0.1,
+    "163 trades"
+   ],
+   [
+    "FMCG",
+    0.09,
+    "391 trades"
    ],
    [
     "Autos",
     0.03,
-    "160 trades"
-   ],
-   [
-    "Hospitals",
-    -0.06,
-    "34 trades"
+    "162 trades"
    ],
    [
     "Metals",
-    -0.1,
-    "72 trades"
+    -0.04,
+    "73 trades"
    ],
    [
-    "Capital goods",
-    -0.15,
-    "56 trades"
+    "Hospitals",
+    -0.16,
+    "34 trades"
    ],
    [
     "Mid-cap banks (off the list)",
-    -0.17,
-    "432 trades"
+    -0.21,
+    "435 trades"
    ],
    [
     "Real estate (off the list)",
-    -0.48,
+    -0.45,
     "221 trades"
+   ]
+  ],
+  "sec23": [
+   "Power equipment",
+   -1.42,
+   14
+  ],
+  "resm": [
+   [
+    "No results behind it",
+    0.44,
+    407
+   ],
+   [
+    "Came with results",
+    -0.34,
+    404
+   ]
+  ],
+  "gap": [
+   [
+    "Trade through results",
+    0.13
+   ],
+   [
+    "Stay out, 5 sessions each side",
+    0.26
+   ]
+  ],
+  "shock": [
+   [
+    "Strong pair, no results",
+    0.6,
+    146,
+    0.28
+   ],
+   [
+    "Weaker pair, no results",
+    -0.4,
+    140,
+    0.54
+   ],
+   [
+    "Strong pair, off our list",
+    -0.16,
+    404,
+    0.39
+   ]
+  ],
+  "shockStop": -0.02,
+  "top23": [
+   [
+    "2023",
+    10.26
+   ],
+   [
+    "2024",
+    0.68
+   ],
+   [
+    "2025",
+    -0.4
+   ],
+   [
+    "2026",
+    2.45
    ]
   ],
   "top": [
    [
     "2024",
-    16.39
+    18.72
    ],
    [
     "2025",
-    4.24
+    5.35
    ],
    [
     "2026",
-    1.56
+    4.7
    ]
   ],
-  "top20": [
+  "again": [
    [
-    "2024",
-    13.07
+    "Best 10",
+    2.02
    ],
    [
-    "2025",
-    1.91
+    "Best 20",
+    1.26
    ],
    [
-    "2026",
-    -0.3
+    "All 108 pairs",
+    1.41
    ]
   ],
   "rep": [
@@ -295,14 +243,51 @@
    47
   ],
   "stp": [
-   47,
-   24
-  ]
+   49,
+   25
+  ],
+  "fmcg": [
+   6,
+   14
+  ],
+  "years": [
+   [
+    "2023",
+    0.03,
+    0.33,
+    461
+   ],
+   [
+    "2024",
+    0.55,
+    0.85,
+    458
+   ],
+   [
+    "2025",
+    0.24,
+    0.54,
+    592
+   ],
+   [
+    "2026",
+    0.09,
+    0.39,
+    691
+   ]
+  ],
+  "all": [
+   0.21,
+   0.09,
+   2202,
+   0.51
+  ],
+  "worst": -19.05
  },
  "uj": [
-  0.6848812865149381,
-  0.323538774841775,
-  129
+  0.6,
+  0.28,
+  146
  ],
  "now": {
   "n": 108,
