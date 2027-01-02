@@ -57,6 +57,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Why pairs stop working, or start | `breaks.js` | `verify24.py` |
 | The 2.95 band, and stops of 3, 3.5 and 4 | `band2.js` | `verify25.py` |
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
+| Unusual moves in strong pairs | `strongjumps.js` | `verify28.py` |
 | 2023, a year the rules had not seen | `year2023.js` on `data_2023.json` (built by `data_2023.py` from NSE files) | `verify27.py` |
 | Sectors left off, power equipment and defence | `skipped.js` | `verify26.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |

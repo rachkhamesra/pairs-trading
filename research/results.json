@@ -179,7 +179,197 @@
    23
   ]
  },
+ "uj": [
+  0.6141626238818272,
+  0.3071732226223645,
+  123
+ ],
  "tests": [
+  {
+   "id": "strongjumps",
+   "t": "Unusual moves in strong pairs",
+   "tag": "Promising, unproven",
+   "ok": 0,
+   "q": "When the ratio jumps 3 or more standard deviations in a day, away from its average, trade against the move at the next close. Out at the average, or after 20 sessions. The pair’s score is the one known on the day, from trades already closed. 0.3% cost.",
+   "a": "In strong (green) pairs, with no results behind the move, it made +0.61% a trade (±0.31) over 123 trades. Weaker pairs made −0.53%. Moves that came with results lost money: −0.56%. But strong pairs off the list made −0.32%, and a stop took the gain away, so use it as a shortlist, not a rule.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Strong then, no results",
+     "k": 123,
+     "win": 65.041,
+     "avg": 0.614,
+     "se": 0.307,
+     "aw": 3.114,
+     "al": -4.036,
+     "big": 3.252,
+     "hi": 1,
+     "e": [
+      1.702,
+      0.017,
+      0.937
+     ]
+    },
+    {
+     "n": "Strong then, all moves",
+     "k": 237,
+     "win": 59.916,
+     "avg": 0.062,
+     "se": 0.373,
+     "aw": 3.046,
+     "al": -4.397,
+     "big": 3.797,
+     "e": [
+      2.15,
+      -0.595,
+      0.27
+     ]
+    },
+    {
+     "n": "Amber or red then, no results",
+     "k": 140,
+     "win": 57.857,
+     "avg": -0.527,
+     "se": 0.603,
+     "aw": 2.923,
+     "al": -5.263,
+     "big": 6.429,
+     "e": [
+      0.322,
+      -0.489,
+      -0.562
+     ]
+    },
+    {
+     "n": "No score yet",
+     "k": 230,
+     "win": 56.957,
+     "avg": -0.212,
+     "se": 0.527,
+     "aw": 3.576,
+     "al": -5.224,
+     "big": 6.087,
+     "e": [
+      -0.084,
+      -1.292,
+      1.187
+     ]
+    },
+    {
+     "n": "Every unusual move on the list",
+     "k": 760,
+     "win": 58.158,
+     "avg": -0.147,
+     "se": 0.298,
+     "aw": 3.194,
+     "al": -4.792,
+     "big": 5.132,
+     "e": [
+      0.273,
+      -0.599,
+      0.007
+     ]
+    },
+    {
+     "n": "Moves that came with results",
+     "k": 387,
+     "win": 53.747,
+     "avg": -0.56,
+     "se": 0.445,
+     "aw": 3.14,
+     "al": -4.86,
+     "big": 5.685,
+     "e": [
+      -0.234,
+      -1.116,
+      -0.324
+     ]
+    },
+    {
+     "n": "Strong, no results: out after 10 sessions",
+     "k": 123,
+     "win": 56.911,
+     "avg": 0.302,
+     "se": 0.332,
+     "aw": 3.171,
+     "al": -3.488,
+     "big": 1.626,
+     "e": [
+      -0.069,
+      0.131,
+      0.553
+     ]
+    },
+    {
+     "n": "Strong, no results: stop 1.5 SDs further",
+     "k": 123,
+     "win": 52.033,
+     "avg": -0.054,
+     "se": 0.353,
+     "aw": 3.391,
+     "al": -3.792,
+     "big": 0.813,
+     "e": [
+      0.103,
+      -0.328,
+      0.173
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: strong then, no results",
+     "k": 370,
+     "win": 58.919,
+     "avg": -0.318,
+     "se": 0.382,
+     "aw": 3.963,
+     "al": -6.458,
+     "big": 7.838,
+     "dim": 1,
+     "e": [
+      -2.679,
+      0.259,
+      -0.364
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: amber or red then, no results",
+     "k": 755,
+     "win": 62.252,
+     "avg": 0.397,
+     "se": 0.446,
+     "aw": 4.476,
+     "al": -6.33,
+     "big": 8.079,
+     "dim": 1,
+     "e": [
+      2.054,
+      0.678,
+      0.199
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: every unusual move",
+     "k": 3540,
+     "win": 56.638,
+     "avg": -0.408,
+     "se": 0.219,
+     "aw": 4.422,
+     "al": -6.718,
+     "big": 9.887,
+     "dim": 1,
+     "e": [
+      -1.149,
+      -0.192,
+      -0.184
+     ]
+    }
+   ]
+  },
   {
    "id": "y2023",
    "t": "2023: a year the rules had not seen",
