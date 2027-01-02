@@ -10,9 +10,9 @@ Mean reversion in same-sector pairs of NSE F&O stocks: a live page and the resea
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 30-session bands (20 until January 2027). Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. The 30 DMA layer is a tag, not a condition.
+Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. The 30 DMA layer is a tag, not a condition.
 
-On 30 sessions it is about break-even to 30 Dec 2026: −0.01% a trade (±0.23) over 587 trades on the 40 pairs. On 20 sessions it made +0.11% a trade (±0.16) over 684, and the 30 DMA layer helped there but not on 30. Settings are in `config/rules.json` and `config/pairs.json`.
+On the 40 pairs to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587, and the 30 DMA layer, which helped on 20, did not help there. Settings are in `config/rules.json` and `config/pairs.json`.
 
 ## How it updates
 The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026).
