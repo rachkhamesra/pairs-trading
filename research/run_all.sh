@@ -9,4 +9,5 @@ j bb.js; j bb2.js; j bbs.js; j cool.js; j pre.js; j wid.js; j base.js; j one.js
 node -e "const {sim}=require('./bbs.js'),{LIST}=require('./bb.js');require('fs').writeFileSync('t275.json',JSON.stringify(LIST.flatMap(x=>sim(x.a,x.b,{k:1.95,mv:2.75}))))"
 j explorer.js
 for f in book*.py verify*.py; do echo "$f"; python3 "$f" > "logs/$f.txt"; done
-[ -f summary.js ] && node summary.js
+node check_page_rules.js
+node summary.js

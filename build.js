@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // Builds site/ from the market data inside the Daily Tape page. node build.js [page.html or URL]
-const fs=require('fs'),path=require('path'),{run,stock,bands,sma}=require('./lib/bands.js'),J=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8')),r=J('config/rules.json'),L=J('config/pairs.json');
+const fs=require('fs'),path=require('path'),{run,stock,E}=require('./lib/bands.js'),J=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8')),r=J('config/rules.json'),L=J('config/pairs.json');
 const part=(h,id)=>{const k=h.indexOf(`<script id="${id}"`);if(k<0)throw Error(`no "${id}" block: is the source page locked or changed?`);const a=h.indexOf('>',k)+1;return JSON.parse(h.slice(a,h.indexOf('</script>',a)))};
 async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.test(src)){const q=await fetch(src);if(!q.ok)throw Error(`source page: HTTP ${q.status}`);h=await q.text()}else h=fs.readFileSync(src,'utf8');
  const D=part(h,'data'),N=D.dates.length,from=D.dates.findIndex(d=>d>=r.from);if(from<60)throw Error('source history starts too late for the 2025 test');
- const S={},miss=[];for(const s of new Set(L.flatMap(x=>[x.a,x.b]))){const q=D.stocks[s];if(!q){miss.push(s);continue}S[s]=stock(typeof q.a==='string'?JSON.parse(q.a):q.a)}
+ const X=part(h,'sector-data'),S={},miss=[],raw=s=>{const q=D.stocks[s];return q&&(typeof q.a==='string'?JSON.parse(q.a):q.a)};
+ // every stock that has been in F&O, so the page can chart and test any two of them
+ for(const s in D.stocks){const a=raw(s);if(a.oi&&a.oi.some(v=>v!=null))S[s]=stock(a)}for(const s of new Set(L.flatMap(x=>[x.a,x.b])))if(!S[s])miss.push(s);
  const R4=v=>v===v&&v!=null?+(+v).toFixed(4):null,pairs=[];for(const x of L){if(!S[x.a]||!S[x.b])continue;const o=run(S[x.a],S[x.b],r,from),k=c=>({t:c.t,i:c.i,x:c.x,s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:c.due?1:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.tag?1:0});
   pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:o.signal.tag?1:0}:null})}
  if(pairs.length<35)throw Error(`only ${pairs.length} of ${L.length} pairs have data; missing ${miss}`);
- const px={};for(const s in S)px[s]=Array.from(S[s].c,v=>v===v?+v.toFixed(2):null);
- const data={dates:D.dates,from,r,pairs,px,miss,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,'web',f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
- const out=w('page.html').replace('%%CSS%%',()=>w('page.css')).replace('%%DATA%%',()=>js(data)).replace('%%LIB%%',()=>sma.toString()+'\n'+bands.toString()).replace('%%JS%%',()=>w('page.js'));
+ const extra=J('config/results_extra.json'),px={},fo={},gr={},res={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];const e=X.res?.[s]?.length?X.res[s]:extra[s]?.map(x=>D.dates.findIndex(d=>d>=x)).filter(t=>t>=0);if(e)res[s]=e}
+ const data={dates:D.dates,from,r,pairs,px,fo,gr,res,miss,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+ // the page runs the same rule files as this build
+ const lib=`const LIB={};${[['sector_engine','SectorEngine'],['bands'],['tests']].map(([f])=>`(()=>{const module={exports:{}},require=f=>LIB[f.slice(2,-3)];${w(`lib/${f}.js`)}\nLIB.${f}=module.exports})();`).join('\n')}`.replace(/<\/script/g,'<\\/script');
+ const out=w('web/page.html').replace('%%CSS%%',()=>w('web/page.css')).replace('%%DATA%%',()=>js(data)).replace('%%LIB%%',()=>lib).replace('%%JS%%',()=>w('web/page.js'));
  fs.mkdirSync(path.join(__dirname,'site/workbooks'),{recursive:true});fs.writeFileSync(path.join(__dirname,'site/index.html'),out);
  for(const f of fs.readdirSync(path.join(__dirname,'research/workbooks')))fs.copyFileSync(path.join(__dirname,'research/workbooks',f),path.join(__dirname,'site/workbooks',f));
  fs.copyFileSync(path.join(__dirname,'research/pairs_2026.html'),path.join(__dirname,'site/reverted-2026.html'));
- const T=pairs.flatMap(p=>p.t);console.log(`${D.dates[N-1]}: ${pairs.length} pairs, ${T.length} trades, average ${(T.reduce((s,c)=>s+c.p,0)/T.length).toFixed(3)}%, ${pairs.filter(p=>p.sig).length} new signals, ${(out.length/1e6).toFixed(2)} MB${miss.length?', missing '+miss:''}`)}
+ const T=pairs.flatMap(p=>p.t);console.log(`${D.dates[N-1]}: ${Object.keys(S).length} F&O stocks, ${pairs.length} pairs, ${T.length} trades, average ${(T.reduce((s,c)=>s+c.p,0)/T.length).toFixed(3)}%, ${pairs.filter(p=>p.sig).length} new signals, ${(out.length/1e6).toFixed(2)} MB${miss.length?', missing '+miss:''}`)}
 main().catch(e=>{console.error(e.message);process.exit(1)});
