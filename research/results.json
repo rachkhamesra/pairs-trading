@@ -2,9 +2,646 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "trendhold",
+   "t": "Holding trend trades to the far band",
+   "tag": "Live; no gain so far",
+   "ok": 1,
+   "q": "Trades with the ratio’s trend, held until the ratio is 1.95 standard deviations on the other side instead of selling at the average. With the 50 EMA: buying the ratio above it, or shorting below it. 50 and 100 EMA agree: the 50 EMA is above the 100 EMA when buying, or below when shorting. Stops are fixed on the entry day, at 3 or a wider 4.",
+   "a": "With a stop at 3, holding took these trades from −0.05% to −0.86% each. A stop at 4 improves that to −0.44%, still behind selling at the average (+0.07%). There are only about 90 of them, so the whole rule barely changes. Where the 50 and 100 EMA agree, holding with a stop at 4 made +0.21%, but other same-sector pairs lost 0.26% on the same rule.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "The whole rule, every trade out at the average, stop 3",
+     "k": 1192,
+     "win": 51.51,
+     "avg": 0.037,
+     "se": 0.135,
+     "aw": 2.889,
+     "al": -2.994,
+     "big": 0.252,
+     "e": [
+      0.306,
+      -0.073,
+      -0.043
+     ]
+    },
+    {
+     "n": "The whole rule, 50 EMA trades to the far band with a stop at 4",
+     "k": 1162,
+     "win": 50.947,
+     "avg": 0.033,
+     "se": 0.151,
+     "aw": 3.08,
+     "al": -3.132,
+     "big": 0.43,
+     "hi": 1,
+     "e": [
+      0.263,
+      -0.059,
+      -0.036
+     ]
+    },
+    {
+     "n": "With the 50 EMA, stop 3, out at the average",
+     "k": 85,
+     "win": 51.765,
+     "avg": -0.054,
+     "se": 0.353,
+     "aw": 2.231,
+     "al": -2.507,
+     "big": 0,
+     "e": [
+      0.223,
+      -0.201,
+      -0.083
+     ]
+    },
+    {
+     "n": "With the 50 EMA, stop 3, held to the far band",
+     "k": 82,
+     "win": 31.707,
+     "avg": -0.858,
+     "se": 0.506,
+     "aw": 4.294,
+     "al": -3.251,
+     "big": 0,
+     "e": [
+      -1.659,
+      -0.715,
+      -0.35
+     ]
+    },
+    {
+     "n": "With the 50 EMA, stop 4, out at the average",
+     "k": 89,
+     "win": 55.056,
+     "avg": 0.069,
+     "se": 0.397,
+     "aw": 2.693,
+     "al": -3.146,
+     "big": 2.247,
+     "e": [
+      0.583,
+      -0.452,
+      0.357
+     ]
+    },
+    {
+     "n": "With the 50 EMA, stop 4, held to the far band",
+     "k": 86,
+     "win": 41.86,
+     "avg": -0.435,
+     "se": 0.692,
+     "aw": 5.369,
+     "al": -4.614,
+     "big": 3.488,
+     "hi": 1,
+     "e": [
+      -1.036,
+      -0.396,
+      0.126
+     ]
+    },
+    {
+     "n": "50 EMA and 100 EMA agree with the trade, stop 3, out at the average",
+     "k": 488,
+     "win": 49.59,
+     "avg": -0.123,
+     "se": 0.175,
+     "aw": 2.629,
+     "al": -2.83,
+     "big": 0.205,
+     "e": [
+      0.338,
+      -0.628,
+      0.208
+     ]
+    },
+    {
+     "n": "50 EMA and 100 EMA agree with the trade, stop 3, held to the far band",
+     "k": 439,
+     "win": 38.269,
+     "avg": -0.213,
+     "se": 0.266,
+     "aw": 4.928,
+     "al": -3.4,
+     "big": 0.456,
+     "e": [
+      -0.583,
+      -0.688,
+      0.48
+     ]
+    },
+    {
+     "n": "50 EMA and 100 EMA agree with the trade, stop 4, out at the average",
+     "k": 490,
+     "win": 58.367,
+     "avg": 0.079,
+     "se": 0.175,
+     "aw": 2.809,
+     "al": -3.748,
+     "big": 1.837,
+     "e": [
+      0.453,
+      -0.33,
+      0.325
+     ]
+    },
+    {
+     "n": "50 EMA and 100 EMA agree with the trade, stop 4, held to the far band",
+     "k": 427,
+     "win": 49.415,
+     "avg": 0.207,
+     "se": 0.289,
+     "aw": 5.087,
+     "al": -4.559,
+     "big": 2.81,
+     "e": [
+      0.006,
+      -0.288,
+      0.794
+     ]
+    },
+    {
+     "n": "Both, stop 3, out at the average",
+     "k": 76,
+     "win": 53.947,
+     "avg": 0.041,
+     "se": 0.369,
+     "aw": 2.254,
+     "al": -2.552,
+     "big": 0,
+     "e": [
+      0.8,
+      -0.239,
+      -0.083
+     ]
+    },
+    {
+     "n": "Both, stop 3, held to the far band",
+     "k": 74,
+     "win": 32.432,
+     "avg": -0.764,
+     "se": 0.556,
+     "aw": 4.386,
+     "al": -3.236,
+     "big": 0,
+     "e": [
+      -1.824,
+      -0.547,
+      -0.35
+     ]
+    },
+    {
+     "n": "Both, stop 4, out at the average",
+     "k": 79,
+     "win": 58.228,
+     "avg": 0.22,
+     "se": 0.438,
+     "aw": 2.744,
+     "al": -3.299,
+     "big": 2.532,
+     "e": [
+      1.24,
+      -0.411,
+      0.357
+     ]
+    },
+    {
+     "n": "Both, stop 4, held to the far band",
+     "k": 77,
+     "win": 44.156,
+     "avg": -0.11,
+     "se": 0.781,
+     "aw": 5.498,
+     "al": -4.543,
+     "big": 2.597,
+     "e": [
+      -0.427,
+      -0.102,
+      0.126
+     ]
+    },
+    {
+     "n": "With the 50 EMA, stop 4, far band, buying the ratio only",
+     "k": 35,
+     "win": 37.143,
+     "avg": -0.749,
+     "se": 1.244,
+     "aw": 7.17,
+     "al": -5.429,
+     "big": 5.714,
+     "e": [
+      1.105,
+      -1.739,
+      -0.609
+     ]
+    },
+    {
+     "n": "50 EMA and 100 EMA agree with the trade, stop 4, far band, buying the ratio only",
+     "k": 182,
+     "win": 43.956,
+     "avg": -0.298,
+     "se": 0.408,
+     "aw": 5.394,
+     "al": -4.762,
+     "big": 3.846,
+     "e": [
+      -0.128,
+      -0.987,
+      0.334
+     ]
+    },
+    {
+     "n": "Both, stop 4, far band, buying the ratio only",
+     "k": 30,
+     "win": 40,
+     "avg": -0.461,
+     "se": 1.468,
+     "aw": 7.509,
+     "al": -5.774,
+     "big": 6.667,
+     "e": [
+      1.943,
+      -1.288,
+      -0.609
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: With the 50 EMA, stop 4, out at the average",
+     "k": 562,
+     "win": 54.093,
+     "avg": -0.365,
+     "se": 0.255,
+     "aw": 3.571,
+     "al": -5.002,
+     "big": 3.915,
+     "dim": 1,
+     "e": [
+      -0.363,
+      -0.431,
+      -0.293
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: With the 50 EMA, stop 4, held to the far band",
+     "k": 549,
+     "win": 44.627,
+     "avg": -0.106,
+     "se": 0.387,
+     "aw": 7.059,
+     "al": -5.881,
+     "big": 5.282,
+     "dim": 1,
+     "e": [
+      0.074,
+      -0.642,
+      0.299
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 50 EMA and 100 EMA agree with the trade, stop 4, out at the average",
+     "k": 3094,
+     "win": 54.654,
+     "avg": -0.357,
+     "se": 0.168,
+     "aw": 3.794,
+     "al": -5.36,
+     "big": 5.042,
+     "dim": 1,
+     "e": [
+      -0.211,
+      -0.42,
+      -0.375
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 50 EMA and 100 EMA agree with the trade, stop 4, held to the far band",
+     "k": 2747,
+     "win": 45.723,
+     "avg": -0.26,
+     "se": 0.207,
+     "aw": 7.319,
+     "al": -6.645,
+     "big": 9.028,
+     "dim": 1,
+     "e": [
+      -0.069,
+      -0.517,
+      -0.106
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Both, stop 4, out at the average",
+     "k": 489,
+     "win": 54.192,
+     "avg": -0.367,
+     "se": 0.271,
+     "aw": 3.519,
+     "al": -4.964,
+     "big": 3.476,
+     "dim": 1,
+     "e": [
+      -0.438,
+      -0.453,
+      -0.221
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Both, stop 4, held to the far band",
+     "k": 480,
+     "win": 44.375,
+     "avg": -0.169,
+     "se": 0.429,
+     "aw": 6.951,
+     "al": -5.849,
+     "big": 5,
+     "dim": 1,
+     "e": [
+      -0.223,
+      -0.605,
+      0.353
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form4",
+   "t": "Do recent winners keep winning?",
+   "tag": "No sign of it",
+   "ok": 0,
+   "q": "The next trade of a pair, sorted by its form at the time. Won lately: 3 or more of its last 4 finished trades won. Improving or deteriorating: hit rate of the last 4 at least 25 points above or below all before, with the average trade moving the same way. Live rule. Strong record: 10 or more trades, 60% won, in profit.",
+   "a": "Pairs that had won 3 of their last 4 lost 0.29% on the next trade, and the rest made 0.06%. Improving pairs did no better than deteriorating ones, here or in other same-sector pairs. The form views describe the past; they do not pick the next winner.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "3 or more of the last 4 won",
+     "k": 269,
+     "win": 50.929,
+     "avg": -0.288,
+     "se": 0.251,
+     "aw": 2.638,
+     "al": -3.325,
+     "big": 1.115,
+     "hi": 1,
+     "e": [
+      1.05,
+      -0.787,
+      -0.141
+     ]
+    },
+    {
+     "n": "Not: 3 or more of the last 4 won",
+     "k": 613,
+     "win": 50.408,
+     "avg": 0.058,
+     "se": 0.167,
+     "aw": 2.935,
+     "al": -2.867,
+     "big": 0.326,
+     "e": [
+      0.458,
+      0.083,
+      -0.048
+     ]
+    },
+    {
+     "n": "Improving",
+     "k": 114,
+     "win": 52.632,
+     "avg": -0.091,
+     "se": 0.292,
+     "aw": 2.537,
+     "al": -3.011,
+     "big": 0,
+     "hi": 1,
+     "e": [
+      -3.743,
+      0.075,
+      -0.135
+     ]
+    },
+    {
+     "n": "Not: improving",
+     "k": 494,
+     "win": 50.607,
+     "avg": -0.051,
+     "se": 0.207,
+     "aw": 2.697,
+     "al": -2.867,
+     "big": 0.405,
+     "e": [
+      null,
+      -0.385,
+      0.129
+     ]
+    },
+    {
+     "n": "Deteriorating",
+     "k": 149,
+     "win": 51.007,
+     "avg": 0.112,
+     "se": 0.272,
+     "aw": 2.797,
+     "al": -2.683,
+     "big": 0,
+     "hi": 1,
+     "e": [
+      null,
+      0.213,
+      0.038
+     ]
+    },
+    {
+     "n": "Not: deteriorating",
+     "k": 459,
+     "win": 50.98,
+     "avg": -0.114,
+     "se": 0.191,
+     "aw": 2.623,
+     "al": -2.961,
+     "big": 0.436,
+     "e": [
+      -3.743,
+      -0.51,
+      0.092
+     ]
+    },
+    {
+     "n": "60% hit rate over its history",
+     "k": 122,
+     "win": 55.738,
+     "avg": 0.073,
+     "se": 0.372,
+     "aw": 2.499,
+     "al": -2.981,
+     "big": 1.639,
+     "hi": 1,
+     "e": [
+      null,
+      -1.145,
+      0.419
+     ]
+    },
+    {
+     "n": "Not: 60% hit rate over its history",
+     "k": 353,
+     "win": 49.858,
+     "avg": -0.05,
+     "se": 0.174,
+     "aw": 2.66,
+     "al": -2.745,
+     "big": 0,
+     "e": [
+      null,
+      -0.411,
+      0.077
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 3 or more of the last 4 won",
+     "k": 1462,
+     "win": 47.127,
+     "avg": -0.218,
+     "se": 0.14,
+     "aw": 3.907,
+     "al": -3.896,
+     "big": 1.436,
+     "dim": 1,
+     "e": [
+      -0.126,
+      -0.177,
+      -0.286
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Not: 3 or more of the last 4 won",
+     "k": 3541,
+     "win": 47.077,
+     "avg": -0.338,
+     "se": 0.135,
+     "aw": 4.004,
+     "al": -4.2,
+     "big": 2.175,
+     "dim": 1,
+     "e": [
+      -0.036,
+      -0.443,
+      -0.328
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Improving",
+     "k": 712,
+     "win": 46.489,
+     "avg": -0.484,
+     "se": 0.226,
+     "aw": 3.78,
+     "al": -4.188,
+     "big": 2.247,
+     "dim": 1,
+     "e": [
+      -0.284,
+      -0.468,
+      -0.495
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Not: improving",
+     "k": 2317,
+     "win": 47,
+     "avg": -0.282,
+     "se": 0.171,
+     "aw": 3.744,
+     "al": -3.852,
+     "big": 1.554,
+     "dim": 1,
+     "e": [
+      1.131,
+      -0.282,
+      -0.302
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Deteriorating",
+     "k": 739,
+     "win": 47.632,
+     "avg": -0.105,
+     "se": 0.262,
+     "aw": 4.006,
+     "al": -3.845,
+     "big": 1.488,
+     "dim": 1,
+     "e": [
+      1.703,
+      0.105,
+      -0.282
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Not: deteriorating",
+     "k": 2290,
+     "win": 46.638,
+     "avg": -0.401,
+     "se": 0.169,
+     "aw": 3.669,
+     "al": -3.959,
+     "big": 1.79,
+     "dim": 1,
+     "e": [
+      0.548,
+      -0.496,
+      -0.366
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 60% hit rate over its history",
+     "k": 526,
+     "win": 49.049,
+     "avg": -0.019,
+     "se": 0.252,
+     "aw": 3.859,
+     "al": -3.752,
+     "big": 1.711,
+     "dim": 1,
+     "e": [
+      -3.931,
+      0.386,
+      -0.198
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Not: 60% hit rate over its history",
+     "k": 1731,
+     "win": 45.581,
+     "avg": -0.392,
+     "se": 0.22,
+     "aw": 3.686,
+     "al": -3.808,
+     "big": 1.329,
+     "dim": 1,
+     "e": [
+      -2.09,
+      -0.528,
+      -0.346
+     ]
+    }
+   ]
+  },
+  {
    "id": "fixedstop",
    "t": "A stop level fixed on the day of entry",
-   "tag": "The page’s stop now",
+   "tag": "The page’s stop now, at 3",
    "ok": 1,
    "q": "The stop is a ratio level: the entry day’s average plus or minus 3 of that day’s standard deviations. It never moves. Signals already at 2.5 or more are still skipped. Before, it followed the moving bands, so a slow drift could keep losing without reaching it.",
    "a": "It does what a stop should: 3 trades lost more than 10%, against 25 before. But the average trade falls from +0.24% to +0.04%, because 44% of trades are stopped and some of those would have come back. A fixed stop at 2.5 was tighter still and lost 0.07% a trade.",
@@ -686,11 +1323,11 @@
   },
   {
    "id": "trend",
-   "t": "Trading with the trend of the ratio (30 and 50 EMA)",
+   "t": "Trading with the trend of the ratio (50 EMA)",
    "tag": "No gain from sizing up",
    "ok": 0,
-   "q": "The base version with the results rule. The trend is the price ratio against its own 30 or 50 EMA at the signal. With the trend means buying the ratio while it is above its EMA, or shorting it while it is below. Also tested: the direction of the 50 EMA over 20 sessions, and following a break of the upper band in an uptrend instead of fading it.",
-   "a": "At a band the ratio has nearly always crossed its EMA already, so only 7 trades went with the 30 EMA and 86 with the 50 EMA. Doubling those left the return per rupee at 0.20%. Doubling trades that go with a rising or falling 50 EMA cut it from 0.16% to 0.13%. Following the breakout lost money.",
+   "q": "The base version with the results rule. The trend is the price ratio against its own 50 EMA at the signal. With the trend means buying the ratio while it is above the EMA, or shorting it while it is below. Also tested: the direction of the 50 EMA over 20 sessions, and following a break of the upper band in an uptrend instead of fading it.",
+   "a": "At a band the ratio has nearly always crossed its EMA already, so only 86 trades went with it. Doubling those left the return per rupee at 0.20%. Doubling trades that go with a rising or falling 50 EMA cut it from 0.16% to 0.13%. Following the breakout lost money.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -712,36 +1349,6 @@
       0.54,
       0.333,
       -0.189
-     ]
-    },
-    {
-     "n": "Ratio vs 30 EMA: with the trend",
-     "k": 7,
-     "win": 57.143,
-     "avg": 0.642,
-     "se": 1.171,
-     "aw": 2.191,
-     "al": -1.424,
-     "big": 0,
-     "e": [
-      0.558,
-      5.952,
-      -1.044
-     ]
-    },
-    {
-     "n": "Ratio vs 30 EMA: against it",
-     "k": 1185,
-     "win": 59.409,
-     "avg": 0.189,
-     "se": 0.124,
-     "aw": 2.694,
-     "al": -3.478,
-     "big": 2.278,
-     "e": [
-      0.554,
-      0.319,
-      -0.183
      ]
     },
     {
@@ -1323,21 +1930,6 @@
      "hi": 1
     },
     {
-     "n": "72 pairs, 30 DMA layer",
-     "k": 529,
-     "win": 58.412,
-     "avg": 0.296,
-     "se": 0.187,
-     "aw": 2.682,
-     "al": -3.056,
-     "big": 1.512,
-     "e": [
-      0.836,
-      0.271,
-      0.011
-     ]
-    },
-    {
      "n": "Earlier 40 pairs",
      "k": 959,
      "win": 57.56,
@@ -1351,31 +1943,16 @@
       0.149,
       0.069
      ]
-    },
-    {
-     "n": "Earlier 40 pairs, 30 DMA layer",
-     "k": 311,
-     "win": 60.129,
-     "avg": 0.422,
-     "se": 0.207,
-     "aw": 2.601,
-     "al": -2.865,
-     "big": 0.643,
-     "e": [
-      0.131,
-      0.989,
-      0.118
-     ]
     }
    ]
   },
   {
    "id": "lookback",
    "t": "A 30-session lookback instead of 20",
-   "tag": "No better, and the layer stops helping",
+   "tag": "No better",
    "ok": 0,
    "q": "The base version on 40 pairs, with the bands on 30 sessions. In at 1.95, out at the average, stop at 2.5.",
-   "a": "The average trade goes from about +0.1% to about zero, within the margin of error. The 30 DMA layer, which helped on 20 sessions, shows no benefit on 30.",
+   "a": "The average trade goes from about +0.1% to about zero, within the margin of error.",
    "per": "2025–26",
    "h": [
     "2025",
@@ -1398,37 +1975,6 @@
      "hi": false
     },
     {
-     "n": "20 sessions, 30 DMA layer",
-     "k": 215,
-     "win": 61.395,
-     "avg": 0.551,
-     "se": 0.234,
-     "aw": 2.62,
-     "al": -2.738,
-     "big": 0.93,
-     "e": [
-      0.989,
-      0.118
-     ],
-     "hi": false
-    },
-    {
-     "n": "20 sessions, not in the layer",
-     "k": 469,
-     "win": 56.716,
-     "avg": -0.097,
-     "se": 0.205,
-     "aw": 2.86,
-     "al": -3.972,
-     "big": 2.559,
-     "e": [
-      -0.267,
-      0.048
-     ],
-     "hi": false,
-     "dim": 1
-    },
-    {
      "n": "30 sessions, all trades",
      "k": 587,
      "win": 55.366,
@@ -1442,37 +1988,6 @@
       -0.196
      ],
      "hi": true
-    },
-    {
-     "n": "30 sessions, 30 DMA layer",
-     "k": 156,
-     "win": 50.641,
-     "avg": -0.065,
-     "se": 0.461,
-     "aw": 3.602,
-     "al": -3.827,
-     "big": 2.564,
-     "e": [
-      0.095,
-      -0.201
-     ],
-     "hi": false
-    },
-    {
-     "n": "30 sessions, not in the layer",
-     "k": 431,
-     "win": 57.077,
-     "avg": 0.015,
-     "se": 0.226,
-     "aw": 3.181,
-     "al": -4.195,
-     "big": 3.944,
-     "e": [
-      0.234,
-      -0.193
-     ],
-     "hi": false,
-     "dim": 1
     }
    ]
   },
@@ -1481,8 +1996,8 @@
    "t": "The base version, 20 sessions",
    "tag": "About break-even",
    "ok": 1,
-   "q": "40 pairs, in at 1.95, out at the average, stop at 2.5. No spread filter. The 30 DMA is a tag, not a condition.",
-   "a": "This is what the page trades on paper. The tag is where most of the profit came from.",
+   "q": "40 pairs, in at 1.95, out at the average, stop at 2.5 on the moving bands. No spread filter.",
+   "a": "The first version the page traded on paper.",
    "per": "2025–26",
    "h": [
     "2025",
@@ -1503,36 +2018,6 @@
       0.069
      ],
      "hi": true
-    },
-    {
-     "n": "Tagged: expensive stock below its 30 DMA",
-     "k": 215,
-     "win": 61.395,
-     "avg": 0.551,
-     "se": 0.234,
-     "aw": 2.62,
-     "al": -2.738,
-     "big": 0.93,
-     "e": [
-      0.989,
-      0.118
-     ],
-     "hi": false
-    },
-    {
-     "n": "Not tagged",
-     "k": 469,
-     "win": 56.716,
-     "avg": -0.097,
-     "se": 0.205,
-     "aw": 2.86,
-     "al": -3.972,
-     "big": 2.559,
-     "e": [
-      -0.267,
-      0.048
-     ],
-     "hi": false
     }
    ],
    "f": "workbooks/pairs_bollinger_base.xlsx"
@@ -1543,27 +2028,13 @@
    "tag": "Neither adopted",
    "ok": 0,
    "q": "Hold until 1.5 on the opposite side. Trade only when the bands are at least 8% apart. Stop at 2.5.",
-   "a": "Holding on gave back gains. The 8% filter looked better, but most of the gain came from five trades in 2025 and it was flat in 2026.",
+   "a": "Holding on made no clear difference. The 8% filter raised the average from +0.11% to +0.45%, within the margin of error, on fewer than half the trades.",
    "per": "2025–26",
    "h": [
     "2025",
     "2026"
    ],
    "rows": [
-    {
-     "n": "Exit at average, 30 DMA layer",
-     "k": 215,
-     "win": 61.395,
-     "avg": 0.551,
-     "se": 0.234,
-     "aw": 2.62,
-     "al": -2.738,
-     "big": 0.93,
-     "e": [
-      0.989,
-      0.118
-     ]
-    },
     {
      "n": "Exit at average",
      "k": 684,
@@ -1576,21 +2047,6 @@
      "e": [
       0.149,
       0.069
-     ],
-     "dim": 1
-    },
-    {
-     "n": "Hold to 1.5 other side, 30 DMA layer",
-     "k": 162,
-     "win": 54.938,
-     "avg": 0.238,
-     "se": 0.412,
-     "aw": 3.815,
-     "al": -4.124,
-     "big": 2.469,
-     "e": [
-      0.925,
-      -0.484
      ]
     },
     {
@@ -1605,21 +2061,6 @@
      "e": [
       0.636,
       -0.316
-     ],
-     "dim": 1
-    },
-    {
-     "n": "Exit at average, spread 8%+, 30 DMA layer",
-     "k": 69,
-     "win": 62.319,
-     "avg": 1.136,
-     "se": 0.506,
-     "aw": 3.758,
-     "al": -3.2,
-     "big": 1.449,
-     "e": [
-      1.983,
-      0.037
      ]
     },
     {
@@ -1634,21 +2075,6 @@
      "e": [
       0.5,
       0.417
-     ],
-     "dim": 1
-    },
-    {
-     "n": "Hold to 1.5, spread 8%+, 30 DMA layer",
-     "k": 59,
-     "win": 54.237,
-     "avg": 0.826,
-     "se": 0.74,
-     "aw": 5.438,
-     "al": -4.64,
-     "big": 1.695,
-     "e": [
-      1.794,
-      -0.404
      ]
     },
     {
@@ -1663,195 +2089,10 @@
      "e": [
       1.33,
       -0.49
-     ],
-     "dim": 1
+     ]
     }
    ],
    "f": "workbooks/pairs_band_spread.xlsx"
-  },
-  {
-   "id": "results",
-   "t": "Cooldown around results days",
-   "tag": "Hurt with the stop",
-   "ok": 0,
-   "q": "No new entry on either company’s results day or for 10 sessions after. All rows use the 30 DMA layer.",
-   "a": "Trades opened just after results did better than the rest, so the cooldown removed good trades. Getting out before results did not help either.",
-   "per": "2025–26",
-   "h": [
-    "2025",
-    "2026"
-   ],
-   "rows": [
-    {
-     "n": "No results rule, no stop",
-     "k": 249,
-     "win": 65.462,
-     "avg": 0.697,
-     "se": 0.221,
-     "aw": 2.817,
-     "al": -3.321,
-     "big": 1.606,
-     "e": [
-      0.687,
-      0.706
-     ]
-    },
-    {
-     "n": "No entry for 10 sessions after results, no stop",
-     "k": 195,
-     "win": 63.59,
-     "avg": 0.799,
-     "se": 0.223,
-     "aw": 3.098,
-     "al": -3.217,
-     "big": 1.538,
-     "e": [
-      1.181,
-      0.527
-     ]
-    },
-    {
-     "n": "Out before results, no stop",
-     "k": 253,
-     "win": 59.684,
-     "avg": 0.514,
-     "se": 0.193,
-     "aw": 2.786,
-     "al": -2.85,
-     "big": 1.186,
-     "e": [
-      0.489,
-      0.537
-     ]
-    },
-    {
-     "n": "Out before results, no entry 5 sessions before, no stop",
-     "k": 216,
-     "win": 62.037,
-     "avg": 0.542,
-     "se": 0.21,
-     "aw": 2.866,
-     "al": -3.255,
-     "big": 1.389,
-     "e": [
-      0.481,
-      0.595
-     ]
-    },
-    {
-     "n": "Out before results, and the 10-session cooldown, no stop",
-     "k": 191,
-     "win": 59.162,
-     "avg": 0.557,
-     "se": 0.202,
-     "aw": 2.939,
-     "al": -2.895,
-     "big": 1.571,
-     "e": [
-      0.747,
-      0.42
-     ]
-    },
-    {
-     "n": "No entry 10 sessions before results, no stop",
-     "k": 183,
-     "win": 66.667,
-     "avg": 0.829,
-     "se": 0.244,
-     "aw": 2.888,
-     "al": -3.289,
-     "big": 1.093,
-     "e": [
-      0.649,
-      0.975
-     ]
-    },
-    {
-     "n": "No results rule, stop 2.75",
-     "k": 230,
-     "win": 64.783,
-     "avg": 0.689,
-     "se": 0.194,
-     "aw": 2.788,
-     "al": -3.171,
-     "big": 0.87,
-     "e": [
-      0.897,
-      0.499
-     ]
-    },
-    {
-     "n": "No entry for 10 sessions after results, stop 2.75",
-     "k": 182,
-     "win": 62.088,
-     "avg": 0.512,
-     "se": 0.231,
-     "aw": 2.879,
-     "al": -3.364,
-     "big": 1.099,
-     "e": [
-      0.784,
-      0.334
-     ]
-    },
-    {
-     "n": "Out before results, stop 2.75",
-     "k": 232,
-     "win": 58.19,
-     "avg": 0.481,
-     "se": 0.214,
-     "aw": 2.737,
-     "al": -2.661,
-     "big": 0.431,
-     "e": [
-      0.709,
-      0.271
-     ]
-    },
-    {
-     "n": "Out before results, no entry 5 sessions before, stop 2.75",
-     "k": 198,
-     "win": 60.606,
-     "avg": 0.523,
-     "se": 0.235,
-     "aw": 2.81,
-     "al": -2.995,
-     "big": 0.505,
-     "e": [
-      0.764,
-      0.318
-     ]
-    },
-    {
-     "n": "Out before results, and the 10-session cooldown, stop 2.75",
-     "k": 179,
-     "win": 56.425,
-     "avg": 0.318,
-     "se": 0.229,
-     "aw": 2.765,
-     "al": -2.851,
-     "big": 0.559,
-     "e": [
-      0.547,
-      0.164
-     ]
-    },
-    {
-     "n": "No entry 10 sessions before results, stop 2.75",
-     "k": 166,
-     "win": 66.265,
-     "avg": 0.837,
-     "se": 0.239,
-     "aw": 2.851,
-     "al": -3.119,
-     "big": 0.602,
-     "e": [
-      1.016,
-      0.689
-     ]
-    }
-   ],
-   "f": "workbooks/pairs_cooldown.xlsx"
   },
   {
    "id": "bstop",
@@ -1859,111 +2100,13 @@
    "tag": "2.75 was the best stop",
    "ok": 1,
    "q": "In at 1.95. Stops on the moving bands, or at a fixed loss.",
-   "a": "2.25 is inside normal noise and stops trades that would have come back. 2.5, 2.75 and 3 are within the margin of error of each other.",
+   "a": "2.75 did best, but 2.5, 2.75 and 3 are within the margin of error of each other. 2.25 is inside normal noise.",
    "per": "2025–26",
    "h": [
     "2025",
     "2026"
    ],
    "rows": [
-    {
-     "n": "Loss stop 10%, 30 DMA layer",
-     "k": 252,
-     "win": 64.286,
-     "avg": 0.377,
-     "se": 0.304,
-     "aw": 2.769,
-     "al": -3.93,
-     "big": 3.968,
-     "e": [
-      0.241,
-      0.504
-     ]
-    },
-    {
-     "n": "Loss stop 5%, 30 DMA layer",
-     "k": 259,
-     "win": 61.004,
-     "avg": 0.018,
-     "se": 0.263,
-     "aw": 2.786,
-     "al": -4.312,
-     "big": 1.544,
-     "e": [
-      -0.28,
-      0.292
-     ]
-    },
-    {
-     "n": "No stop, 30 DMA layer",
-     "k": 249,
-     "win": 65.462,
-     "avg": 0.697,
-     "se": 0.221,
-     "aw": 2.817,
-     "al": -3.321,
-     "big": 1.606,
-     "e": [
-      0.687,
-      0.706
-     ]
-    },
-    {
-     "n": "Stop 2.25, 30 DMA layer",
-     "k": 165,
-     "win": 56.97,
-     "avg": 0.174,
-     "se": 0.247,
-     "aw": 2.221,
-     "al": -2.538,
-     "big": 1.212,
-     "e": [
-      0.486,
-      -0.106
-     ]
-    },
-    {
-     "n": "Stop 2.5, 30 DMA layer",
-     "k": 215,
-     "win": 61.395,
-     "avg": 0.551,
-     "se": 0.234,
-     "aw": 2.62,
-     "al": -2.738,
-     "big": 0.93,
-     "e": [
-      0.989,
-      0.118
-     ]
-    },
-    {
-     "n": "Stop 2.75, 30 DMA layer",
-     "k": 230,
-     "win": 64.783,
-     "avg": 0.689,
-     "se": 0.194,
-     "aw": 2.788,
-     "al": -3.171,
-     "big": 0.87,
-     "e": [
-      0.897,
-      0.499
-     ]
-    },
-    {
-     "n": "Stop 3, 30 DMA layer",
-     "k": 243,
-     "win": 66.255,
-     "avg": 0.626,
-     "se": 0.176,
-     "aw": 2.724,
-     "al": -3.492,
-     "big": 1.235,
-     "e": [
-      0.808,
-      0.457
-     ]
-    },
     {
      "n": "Loss stop 10%",
      "k": 785,
@@ -1976,8 +2119,7 @@
      "e": [
       -0.158,
       0.084
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "Loss stop 5%",
@@ -1991,8 +2133,7 @@
      "e": [
       -0.101,
       -0.103
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "No stop",
@@ -2006,8 +2147,7 @@
      "e": [
       0.101,
       0.013
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "Stop 2.25",
@@ -2021,8 +2161,7 @@
      "e": [
       -0.204,
       -0.134
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "Stop 2.5",
@@ -2036,8 +2175,7 @@
      "e": [
       0.149,
       0.069
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "Stop 2.75",
@@ -2051,8 +2189,7 @@
      "e": [
       0.226,
       0.142
-     ],
-     "dim": 1
+     ]
     },
     {
      "n": "Stop 3",
@@ -2066,19 +2203,18 @@
      "e": [
       0.157,
       0.098
-     ],
-     "dim": 1
+     ]
     }
    ],
    "f": "workbooks/pairs_bollinger_stops.xlsx"
   },
   {
    "id": "boll",
-   "t": "Bollinger Bands on sector pairs, and the 30 DMA layer",
-   "tag": "The layer helped",
-   "ok": 2,
+   "t": "Bollinger Bands on sector pairs",
+   "tag": "About break-even",
+   "ok": 1,
    "q": "40 pairs chosen on 2024 correlation before the test. In at the band, out at the 20-session average, no stop.",
-   "a": "The bands alone about break even. Trades where the expensive stock was already below its 30 DMA did clearly better. That layer was found in this same data, so it needs a forward test.",
+   "a": "The bands alone about break even on the 40 closely linked pairs, and lose on every same-sector pair and on unrelated ones.",
    "per": "2025–26",
    "h": [
     "2025",
@@ -2101,35 +2237,6 @@
      "hi": false
     },
     {
-     "n": "Expensive stock below its 30 DMA, 1.99",
-     "k": 242,
-     "win": 66.116,
-     "avg": 0.812,
-     "se": 0.237,
-     "aw": 2.885,
-     "al": -3.234,
-     "big": 1.24,
-     "e": [
-      0.694,
-      0.924
-     ]
-    },
-    {
-     "n": "Expensive stock above its 30 DMA, 1.99",
-     "k": 477,
-     "win": 60.797,
-     "avg": -0.231,
-     "se": 0.229,
-     "aw": 3.16,
-     "al": -5.491,
-     "big": 6.709,
-     "e": [
-      -0.072,
-      -0.387
-     ],
-     "dim": 1
-    },
-    {
      "n": "40 pairs, bands at 1.95",
      "k": 743,
      "win": 61.911,
@@ -2143,35 +2250,6 @@
       0.013
      ],
      "hi": true
-    },
-    {
-     "n": "Expensive stock below its 30 DMA, 1.95",
-     "k": 249,
-     "win": 65.462,
-     "avg": 0.697,
-     "se": 0.221,
-     "aw": 2.817,
-     "al": -3.321,
-     "big": 1.606,
-     "e": [
-      0.687,
-      0.706
-     ]
-    },
-    {
-     "n": "Expensive stock above its 30 DMA, 1.95",
-     "k": 494,
-     "win": 60.121,
-     "avg": -0.267,
-     "se": 0.215,
-     "aw": 3.187,
-     "al": -5.474,
-     "big": 6.883,
-     "e": [
-      -0.187,
-      -0.346
-     ],
-     "dim": 1
     },
     {
      "n": "Every same-sector pair, 1.99",
