@@ -3,7 +3,7 @@ const bench=Float64Array.from(X.idx['Nifty 50'],v=>v??NaN),rz={};for(const s in 
 const DROP=new Set(['ADANIGREEN/ADANIENSOL','INDUSTOWER/IDEA','ADANIPORTS/CONCOR']);
 for(const [a,b,k] of pairs){if(k!=='sector')continue;const ok=s=>E.inFo(st[s],N-1)&&E.inFo(st[s],jun-1);if(!ok(a)||!ok(b))continue;const c=E.correl(rz[a],rz[b]);if(c>=.35)(by[X.groups[a]]??=[]).push({a,b,c,g:X.groups[a]})}
 const LIST=Object.values(by).flatMap(L=>L.sort((x,y)=>y.c-x.c).slice(0,2)).filter(x=>!DROP.has(x.a+'/'+x.b)).sort((x,y)=>x.g<y.g?-1:1);
-const unit=(A,B,s,i,x)=>-s*((A.c[x]/A.c[i]-1)-(B.c[x]/B.c[i]-1))*100;
+const {unit,pay,path}=require('../lib/bands.js');
 function sma(v,n){const o=new Float64Array(N).fill(NaN);for(let t=n-1;t<N;t++){let s=0,m=0;for(let k=t-n+1;k<=t;k++)if(v[k]===v[k]){s+=v[k];m++}if(m>=n*.9)o[t]=s/m}return o}
 const own={};for(const s in st)own[s]=sma(Float64Array.from(st[s].c,v=>v??NaN),30);
 function sim(a,b,n,k,lag){const A=st[a],B=st[b],R=Float64Array.from({length:N},(_,t)=>A.c[t]/B.c[t]),m=sma(R,n),z=new Float64Array(N).fill(NaN),d30=sma(R,30),out=[];let c=null;
@@ -11,7 +11,7 @@ function sim(a,b,n,k,lag){const A=st[a],B=st[b],R=Float64Array.from({length:N},(
  const T=N-1;for(let t=n;t<=T;t++){if(R[t]!==R[t])continue;if(c){let how=null;if(!E.inFo(A,t)||!E.inFo(B,t))how='left';else if(c.s*(R[t]-m[t])<=0)how='target';if(how){c.how=how;c.end=how==='left'?t-1:t;c.x=how==='left'?t-1:Math.min(t+lag,T);if(how!=='left'&&(!E.inFo(A,c.x)||!E.inFo(B,c.x)))c.x=t;out.push(c);c=null}}
   else if(Math.abs(z[t])>=k&&Math.abs(z[t-1])<k)c={a,b,t,i:t+lag,s:Math.sign(z[t]),z:z[t]}}
  if(c){c.how='open';c.end=c.x=T;out.push(c)}
- return out.filter(c=>c.t>=y25&&c.t<T&&[A,B].every(q=>E.inFo(q,c.t)&&E.inFo(q,c.t+1))).map(c=>{c.p=(c.i<=c.x?unit(A,B,c.s,c.i,c.x):0)-COST;c.worst=0;for(let j=c.i;j<=c.x;j++)c.worst=Math.min(c.worst,unit(A,B,c.s,c.i,j));c.days=c.end-c.t;const t=c.t,dear=c.s>0?a:b,cheap=c.s>0?b:a,up=s=>st[s].c[t]>own[s][t],rat=c.s*(R[t]-d30[t]),sl=c.s*(d30[t]-d30[t-10]);
+ return out.filter(c=>c.t>=y25&&c.t<T&&[A,B].every(q=>E.inFo(q,c.t)&&E.inFo(q,c.t+1))).map(c=>{{const u=path(A,B,c);c.p=(u.at(-1)??0)-COST;c.worst=Math.min(0,...u)}c.days=c.end-c.t;const t=c.t,dear=c.s>0?a:b,cheap=c.s>0?b:a,up=s=>st[s].c[t]>own[s][t],rat=c.s*(R[t]-d30[t]),sl=c.s*(d30[t]-d30[t-10]);
   c.m1=rat>0&&up(dear)?'against':rat<0&&up(cheap)?'with':'neither'; // as worded: price and ratio both above their 30 DMA
   c.m2=sl>0?'against':sl<0?'with':'neither';                       // is the ratio's 30 DMA itself rising or falling
   c.m3=up(cheap)&&!up(dear)?'with':up(dear)&&!up(cheap)?'against':'neither'; // each stock against its own 30 DMA

@@ -1,5 +1,5 @@
 const fs=require('fs'),S=require('./stops.js'),{LIST,stat,se}=require('./bb.js'),{pairs,st,D,N,E,y25,y26}=S,COST=.3,f=(v,x=2)=>v==null||v!==v?'-':v.toFixed(x),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const unit=(A,B,s,i,x)=>-s*((A.c[x]/A.c[i]-1)-(B.c[x]/B.c[i]-1))*100;const sma=(v,n)=>{const o=new Float64Array(N).fill(NaN);for(let t=n-1;t<N;t++){let s=0,m=0;for(let k=t-n+1;k<=t;k++)if(v[k]===v[k]){s+=v[k];m++}if(m>=n*.9)o[t]=s/m}return o},own={};for(const s in st)own[s]=sma(Float64Array.from(st[s].c,v=>v??NaN),30);
+const {unit,pay,path}=require('../lib/bands.js');const sma=(v,n)=>{const o=new Float64Array(N).fill(NaN);for(let t=n-1;t<N;t++){let s=0,m=0;for(let k=t-n+1;k<=t;k++)if(v[k]===v[k]){s+=v[k];m++}if(m>=n*.9)o[t]=s/m}return o},own={};for(const s in st)own[s]=sma(Float64Array.from(st[s].c,v=>v??NaN),30);
 const cache={};function prep(a,b){return cache[a+b]??=(()=>{const A=st[a],B=st[b],R=Float64Array.from({length:N},(_,t)=>A.c[t]/B.c[t]),m=sma(R,20),z=new Float64Array(N).fill(NaN),sd=new Float64Array(N);for(let t=19;t<N;t++){let q=0,w=0;for(let j=t-19;j<=t;j++)if(R[j]===R[j]){q+=(R[j]-m[t])**2;w++}sd[t]=Math.sqrt(q/w);if(sd[t]>0)z[t]=(R[t]-m[t])/sd[t]}return{R,m,z,sd}})()}
 // r: k entry, mv stop on the moving bands, fz stop on the signal-day bands, pc loss stop %, cap skip signals at or past this, lag
 function sim(a,b,r){const A=st[a],B=st[b],{R,m,z,sd}=prep(a,b),T=N-1,lag=r.lag??1,cap=r.cap??r.mv??r.fz??99,out=[];let c=null;
@@ -8,7 +8,7 @@ function sim(a,b,r){const A=st[a],B=st[b],{R,m,z,sd}=prep(a,b),T=N-1,lag=r.lag??
    if(how){c.how=how;c.end=how==='left'?t-1:t;c.x=how==='left'?t-1:Math.min(t+lag,T);if(how!=='left'&&(!E.inFo(A,c.x)||!E.inFo(B,c.x)))c.x=t;out.push(c);c=null}}
   else if(Math.abs(z[t])>=r.k&&Math.abs(z[t-1])<r.k&&Math.abs(z[t])<cap&&!(r.block&&r.block(a,b,t+lag))&&!(r.wid&&2*r.k*sd[t]/m[t]<r.wid))c={a,b,t,i:t+lag,s:Math.sign(z[t]),z:z[t],m:m[t],sd:sd[t]}}
  if(c){c.how='open';c.end=c.x=T;out.push(c)}
- return out.filter(c=>c.t>=y25&&c.t<T&&[A,B].every(q=>E.inFo(q,c.t)&&E.inFo(q,c.t+1))).map(c=>{c.p=(c.i<=c.x?unit(A,B,c.s,c.i,c.x):0)-COST;c.worst=0;for(let j=c.i;j<=c.x;j++)c.worst=Math.min(c.worst,unit(A,B,c.s,c.i,j));c.days=c.end-c.t;const d=c.s>0?a:b;c.du=st[d].c[c.t]>own[d][c.t];c.xs=c.s*(R[c.x]-c.m)/c.sd;return c})}
+ return out.filter(c=>c.t>=y25&&c.t<T&&[A,B].every(q=>E.inFo(q,c.t)&&E.inFo(q,c.t+1))).map(c=>{{const u=path(A,B,c);c.p=(u.at(-1)??0)-COST;c.worst=Math.min(0,...u)}c.days=c.end-c.t;const d=c.s>0?a:b;c.du=st[d].c[c.t]>own[d][c.t];c.xs=c.s*(R[c.x]-c.m)/c.sd;return c})}
 module.exports={sim,prep,own};
 if(require.main!==module)return;
 const K=1.95,RU=[['No stop',{k:K}],['No stop, skip signals past 2.25',{k:K,cap:2.25}],['Stop 2.25, moving bands (asked)',{k:K,mv:2.25}],['Stop 2.25, signal-day bands',{k:K,fz:2.25}],['Stop 2.25, moving, same-day close',{k:K,mv:2.25,lag:0}],['Stop 2.5, moving bands',{k:K,mv:2.5}],['Stop 2.5, signal-day bands',{k:K,fz:2.5}],['Stop 3, moving bands',{k:K,mv:3}],['Stop 3, signal-day bands',{k:K,fz:3}],['Stop 4, signal-day bands',{k:K,fz:4}],['Loss stop 5%',{k:K,pc:5}],['Loss stop 10%',{k:K,pc:10}]];

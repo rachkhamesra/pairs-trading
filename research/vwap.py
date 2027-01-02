@@ -3,7 +3,7 @@ import requests,csv,json,os,sys,datetime as dt,time
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));B='https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_'
 h=open(H+'/data_2026-12-30.html',encoding='utf-8').read();a=h.index('>',h.index('<script id="data"'))+1;D=json.loads(h[a:h.index('</script>',a)])
-days=[d for d in json.load(open(H+'/data_2023.json'))['dates'] if '2022-12-01'<=d<D['dates'][0]]+D['dates']
+days=sorted({d for d in json.load(open(H+'/data_2023.json'))['dates'] if d>='2022-12-01'}|set(D['dates']))
 OLD={'LTF':'L&TFH','ICICILIFE':'ICICIPRULI','SHRIRAMFIN':'SRTRANSFIN','ETERNAL':'ZOMATO','TMPV':'TATAMOTORS','LTM':'LTIM','UNITDSPR':'MCDOWELL-N','ADANIENSOL':'ADANITRANS','GMRAIRPORT':'GMRINFRA','SAMMAANCAP':'IBULHSGFIN'}   # symbols before a change of name
 W=set(D['stocks'])|set(OLD.values());s=requests.Session()
 def get(d):

@@ -1,6 +1,6 @@
 const fs=require('fs'),S=__dirname+'/',R=require('./rank.js'),{rows,st,D,X,N,T}=R;
 const syms=Object.keys(st),spans=S=>{const o=[];let a=-1;for(let t=0;t<=N;t++){const v=t<N&&S.oi&&S.oi[t]===S.oi[t];if(v&&a<0)a=t;if(!v&&a>=0){o.push([a,t-1]);a=-1}}return o};
-const data={dates:D.dates,nifty:X.idx['Nifty 50'],factors:X.pairs.factors,groups:Object.fromEntries(syms.filter(s=>X.groups[s]).map(s=>[s,X.groups[s]])),fo:D.universes.fo,replay:JSON.parse(fs.readFileSync(S+'config/pair_replay.json')),st:Object.fromEntries(syms.map(s=>[s,{c:Array.from(st[s].c,v=>v===v?+v.toFixed(2):null),f:spans(st[s])}]))};
+const data={dates:D.dates,nifty:X.idx['Nifty 50'],factors:X.pairs.factors,groups:Object.fromEntries(syms.filter(s=>X.groups[s]).map(s=>[s,X.groups[s]])),fo:D.universes.fo,replay:JSON.parse(fs.readFileSync(S+'config/pair_replay.json')),st:Object.fromEntries(syms.map(s=>[s,{c:Array.from(st[s].c,v=>v===v?+v.toFixed(2):null),v:Array.from(st[s].e,(v,t)=>v===v?Math.round((v/st[s].c[t]-1)*1e4):null),f:spans(st[s])}]))};
 const eng=fs.readFileSync(S+'../lib/sector_engine.js','utf8'),out=fs.readFileSync(S+'explorer_template.html','utf8').replace('/*ENGINE*/',()=>eng.replace(/<\/script/g,'<\\/script')).replace('/*DATA*/',()=>JSON.stringify(data).replace(/</g,'\\u003c'));
 fs.writeFileSync(S+'pairs_2026.html',out);
 const q=s=>/[",]/.test(s)?`"${s.replace(/"/g,'""')}"`:s,f1=v=>v===v?v.toFixed(1):'';

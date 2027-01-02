@@ -3,6 +3,7 @@ const fs=require('fs'),{run,calm,stock}=require('../lib/bands.js'),{V,all,cur:li
 // the list as it stood then, so a later change of pairs does not change this test
 const F=__dirname+'/pairs_99.json',cur=JSON.parse(fs.readFileSync(F)).filter(x=>!x.watch),Q={window:20,entry:1.95,stop:3.5,fixed:true,max:2.5,far:'e50',farStop:4,trail:1,target:0,cost:.3,results:5},B={...Q,entry:2.95,max:4,stop:4};
 const D=JSON.parse(fs.readFileSync(__dirname+'/data_2023.json')),d=D.dates,st={},RES={};for(const s in D.stocks){const x=D.stocks[s];st[s]=stock({c:x.c,oi:x.fo.map(v=>v?1:null)});RES[s]=x.res.map(r=>d.findIndex(y=>y>=r)).filter(i=>i>=0)}
+require('./prices.js').attach(st,d);
 const sim=(L,q)=>L.filter(x=>st[x.a]&&st[x.b]).flatMap(x=>run(st[x.a],st[x.b],calm(q,RES[x.a],RES[x.b]),0).trades.filter(c=>d[c.t].startsWith('2023')).map(c=>({...c,k:x.a+'/'+x.b,sec:x.sector,y:'2023',mo:d[c.t].slice(0,7)})));
 const t23=sim(cur,Q),w23=sim(cur,B),in23=new Set(cur.filter(x=>{const a=D.stocks[x.a],b=D.stocks[x.b];return a&&b&&d.some((y,i)=>y.startsWith('2023')&&a.fo[i]&&b.fo[i])}).map(x=>x.a+'/'+x.b));
 const T=all(cur,Q),W=all(cur,B),K=scores(cur,go(cur,LIVE),'2099');

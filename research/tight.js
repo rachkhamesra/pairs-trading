@@ -1,6 +1,6 @@
 // entry 2.5, one position, exit at the signal-day average, Z measured with the signal-day average and SD. How tight a stop, and other ways out early.
 const fs=require('fs'),S=require('./stops.js'),{pairs,st,D,N,E,y25,y26,COST}=S,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
-const unit=(A,B,s,i,x)=>-s*((A.c[x]/A.c[i]-1)-(B.c[x]/B.c[i]-1))*100;
+const {unit,pay,path}=require('../lib/bands.js');
 // r: sp stop Z, lag 1 next close / 0 same close, cut: leave if losing after this many sessions, be: once Z is back to this, the stop moves to the signal Z, turn: enter when Z falls back under 2.5
 function sim(a,b,z,r,T=N-1){const A=st[a],B=st[b],L=z.lr,Z=z.z,out=[],lag=r.lag??1;let c=null;
  for(let t=1;t<=T;t++){if(!E.ok(L[t]))continue;
@@ -9,7 +9,7 @@ function sim(a,b,z,r,T=N-1){const A=st[a],B=st[b],L=z.lr,Z=z.z,out=[],lag=r.lag?
    if(how){c.end=how==='left'?t-1:t;c.how=how;c.x=how==='left'?t-1:Math.min(t+lag,T);if(how!=='left'&&(!E.inFo(A,c.x)||!E.inFo(B,c.x)))c.x=t;out.push(c);c=null}}
   else{const v=Math.abs(Z[t]),u=Math.abs(Z[t-1]),go=r.turn?u>=2.5&&v<2.5&&v>0&&Math.sign(Z[t])===Math.sign(Z[t-1]):v>=2.5&&u<2.5&&v<r.sp;if(go)c={a,b,t,i:t+lag,s:Math.sign(Z[t]),mu:z.mu[t],sd:(L[t]-z.mu[t])/Z[t],z:Z[t],sp:r.sp}}}
  if(c){c.end=T;c.how='open';c.x=T;out.push(c)}
- return out.filter(c=>c.t<T&&E.inFo(A,c.t)&&E.inFo(B,c.t)&&E.inFo(A,c.t+1)&&E.inFo(B,c.t+1)).map(c=>{c.p=(c.i<=c.x?unit(A,B,c.s,c.i,c.x):0)-COST;c.days=c.end-c.t;c.zx=c.s*(L[c.x]-c.mu)/c.sd;c.zi=c.s*(L[c.i]-c.mu)/c.sd;c.worst=0;for(let k=c.i;k<=c.x;k++)c.worst=Math.min(c.worst,unit(A,B,c.s,c.i,k));return c})}
+ return out.filter(c=>c.t<T&&E.inFo(A,c.t)&&E.inFo(B,c.t)&&E.inFo(A,c.t+1)&&E.inFo(B,c.t+1)).map(c=>{c.p=pay(A,B,c)-COST;c.days=c.end-c.t;c.zx=c.s*(L[c.x]-c.mu)/c.sd;c.zi=c.s*(L[c.i]-c.mu)/c.sd;c.worst=Math.min(0,...path(A,B,c));return c})}
 function stat(t){const A=avg(t.map(e=>e.p)),m={};for(const e of t)(m[D.dates[e.t].slice(0,7)]??=[]).push(e.p);const k=Object.values(m),w=t.filter(e=>e.p>0),l=t.filter(e=>e.p<=0),aw=avg(w.map(e=>e.p)),al=avg(l.map(e=>e.p)),h=q=>t.filter(e=>e.how===q).length/t.length*100,sx=t.filter(e=>e.how==='stopped');
  return {n:t.length,avg:A,se:Math.sqrt(k.reduce((s,v)=>s+v.reduce((x,p)=>x+p-A,0)**2,0)*k.length/(k.length-1))/t.length,win:w.length/t.length*100,need:-al/(aw-al)*100,aw,al,target:h('target'),stop:h('stopped'),other:h('cut')+h('gave back'),time:h('time'),open:h('open'),days:avg(t.map(e=>e.days)),big:t.filter(e=>e.p<=-10).length/t.length*100,zx:avg(sx.map(e=>e.zx)),stopAvg:avg(sx.map(e=>e.p)),zi:avg(t.map(e=>e.zi))}}
 const RULES=[['Stop 2.75',{sp:2.75}],['Stop 3 (asked)',{sp:3}],['Stop 3.25',{sp:3.25}],['Stop 3.5 (before)',{sp:3.5}],['Stop 4',{sp:4}],['No stop',{sp:99}],['Stop 3, same-day close',{sp:3,lag:0}],['Stop 3.5, same-day close',{sp:3.5,lag:0}],['Stop 3, cut losers after 5',{sp:3,cut:5}],['Stop 3, cut losers after 10',{sp:3,cut:10}],['Stop 3.5, cut losers after 5',{sp:3.5,cut:5}],['Stop 3.5, cut losers after 10',{sp:3.5,cut:10}],['Stop 3, protect once at 1',{sp:3,be:1}],['Stop 3.5, protect once at 1',{sp:3.5,be:1}],['Wait for turn, stop 3',{sp:3,turn:1}],['Wait for turn, stop 3.5',{sp:3.5,turn:1}]];

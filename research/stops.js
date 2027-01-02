@@ -9,8 +9,8 @@ function sim(a,b,z,r,from,to,T){const A=st[a],B=st[b],L=z.lr,out=[];let c=null;
    if(how){c.end=how==='left'?t-1:t;c.how=how;c.x=how==='left'?t-1:Math.min(t+1,T);if(how!=='left'&&(!E.inFo(A,c.x)||!E.inFo(B,c.x)))c.x=t;out.push(c);c=null}}
   else if(Math.abs(z.z[t])>=r.en&&Math.abs(z.z[t-1])<r.en){if(Math.abs(z.z[t])>=(r.zs||r.fz||1e9))continue;const s=Math.sign(z.z[t]);c={t,s,mu:z.mu[t],sd:(L[t]-z.mu[t])/z.z[t],z:z.z[t],a,b}}}
  if(c){c.end=T;c.how='open';c.x=T;out.push(c)}
- return out.filter(c=>c.t>=from&&c.t<=to&&c.t<T&&E.inFo(A,c.t)&&E.inFo(B,c.t)&&E.inFo(A,c.t+1)&&E.inFo(B,c.t+1)).map(c=>{const i=c.t+1;c.p=-COST;c.worst=0;c.days=c.end-c.t;if(i<=c.x&&E.inFo(A,i)&&E.inFo(B,i)){for(let j=i;j<=c.x;j++)c.worst=Math.min(c.worst,pnl(A,B,c,j));c.p=pnl(A,B,c,c.x)-COST}return c})}
-const pnl=(A,B,c,j)=>{const i=c.t+1;return -c.s*((A.c[j]/A.c[i]-1)-(B.c[j]/B.c[i]-1))*100};
+ return out.filter(c=>c.t>=from&&c.t<=to&&c.t<T&&E.inFo(A,c.t)&&E.inFo(B,c.t)&&E.inFo(A,c.t+1)&&E.inFo(B,c.t+1)).map(c=>{const i=c.t+1;c.p=-COST;c.worst=0;c.days=c.end-c.t;if(i<=c.x&&E.inFo(A,i)&&E.inFo(B,i)){const u=path(A,B,{...c,i});c.worst=Math.min(0,...u);c.p=(u.at(-1)??0)-COST}return c})}
+const {unit,path}=require('../lib/bands.js'),pnl=(A,B,c,j)=>unit(A,B,c.s,c.t+1,j);
 const names=Object.keys(st),pairs=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)pairs.push([names[i],names[j],kin(names[i],names[j])]);
 const RULES=[['2.0, no stop',{en:2,days:60}],['2.0, stop 3',{en:2,zs:3,days:60}],['2.0, stop 3.5',{en:2,zs:3.5,days:60}],['2.0, stop 4',{en:2,zs:4,days:60}],['2.5, no stop',{en:2.5,days:60}],['2.5, stop 3  <- asked',{en:2.5,zs:3,days:60}],['2.5, stop 3.5',{en:2.5,zs:3.5,days:60}],['2.5, stop 4',{en:2.5,zs:4,days:60}],['2.5, frozen stop 3.5',{en:2.5,fz:3.5,days:60}],['2.5, frozen stop 4',{en:2.5,fz:4,days:60}],['2.5, loss stop 5%',{en:2.5,pc:5,days:60}],['2.5, loss stop 10%',{en:2.5,pc:10,days:60}],['2.5, no stop, 20 days',{en:2.5,days:20}],['2.5, stop 3, 20 days',{en:2.5,zs:3,days:20}],['3.0, no stop',{en:3,days:60}]];
 module.exports={sim,pairs,RULES,st,D,N,E,y25,y26,COST,kin,names,X};

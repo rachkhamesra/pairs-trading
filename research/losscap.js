@@ -1,9 +1,9 @@
 // The same trades with a cap on the loss in %, or sized by how far away the stop is.
-const {go,SETS}=require('./runaway.js'),y3=require('./year2023.js'),ms=require('./minscore.js'),{oth}=require('./band2.js'),{unit,E}=require('../lib/bands.js'),{stat}=y3,f=(v,n=2)=>v.toFixed(n),by={};for(const c of ms.L)by[c.k+c.td]=c.v;
+const {go,SETS}=require('./runaway.js'),y3=require('./year2023.js'),ms=require('./minscore.js'),{oth}=require('./band2.js'),{unit,pay,E}=require('../lib/bands.js'),{stat}=y3,f=(v,n=2)=>v.toFixed(n),by={};for(const c of ms.L)by[c.k+c.td]=c.v;
 const nw=q=>q.map(({w,...c})=>c),base=nw(go(y3.cur)),live=base.filter(c=>{const v=by[c.k+c.td];return v==null||v>=4}),O=nw(go(oth,{},undefined,[SETS[1]]));
 const px=c=>{const q=SETS[c.y==='2023'?0:1],[a,b]=c.k.split('/');return[q.st[a],q.st[b]]};
 // out at the next close once the close shows a loss of X% or more
-const cap=(q,X)=>q.map(c=>{const [A,B]=px(c);for(let t=c.i+1;t<c.x;t++)if(unit(A,B,c.s,c.i,t)<=-X)return{...c,p:unit(A,B,c.s,c.i,t+1)-.3,cut:1};return c});
+const cap=(q,X)=>q.map(c=>{const [A,B]=px(c);for(let t=c.i+1;t<c.x;t++)if(unit(A,B,c.s,c.i,t)<=-X)return{...c,p:pay(A,B,{s:c.s,i:c.i,x:t+1,end:t,how:'cut'})-.3,cut:1};return c});
 // stop distance at entry, in % of the ratio; scaled so the average size is 1
 const dist=c=>{const [A,B]=px(c),r=A.c[c.i]/B.c[c.i];return Math.abs(c.lv/r-1)*100},size=q=>{const w=q.map(c=>1/Math.max(dist(c),2)),m=w.reduce((a,b)=>a+b,0)/w.length;return q.map((c,i)=>({...c,p:c.p*w[i]/m,w:w[i]/m}))};
 // full size, cut down only when the stop is more than X% away

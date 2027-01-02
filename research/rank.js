@@ -1,6 +1,7 @@
 const fs=require('fs'),E=require('../lib/sector_engine.js');
 const h=fs.readFileSync(__dirname+'/data_2026-12-30.html','utf8'),part=id=>{const a=h.indexOf('>',h.indexOf(`<script id="${id}"`))+1;return JSON.parse(h.slice(a,h.indexOf('</script>',a)))},D=part('data'),X=part('sector-data'),N=D.dates.length,T=N-1,st={};
 for(const s of X.pairs.fo){const a=JSON.parse(D.stocks[s].a);st[s]=E.stock({c:a.c,h:a.c,l:a.c,dq:[],oi:a.oi})}
+require('./prices.js').attach(st,D.dates);
 const bench=Float64Array.from(X.idx['Nifty 50'],v=>v??NaN),y=k=>D.dates.findIndex(d=>d.startsWith(k)),f=y('2026'),p=y('2025'),COST=.3;
 const shared=(a,b)=>X.pairs.factors.filter(g=>g[2].includes(a)&&g[2].includes(b)).map(g=>g[0]),kin=(a,b)=>X.groups[a]&&X.groups[a]===X.groups[b]?['sector',X.groups[a]]:(g=>g.length?['factor',g.join('; ')]:['none',''])(shared(a,b));
 const rz={};const F=Object.keys(st).filter(s=>{for(let t=f;t<=T;t++)if(E.inFo(st[s],t))return true}),rows=[];for(const s of F)rz[s]=E.residual(st[s],bench,f,T);
