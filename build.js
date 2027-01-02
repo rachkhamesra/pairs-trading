@@ -18,7 +18,12 @@ async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.te
  const px={},fo={},gr={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];}
  // groups tested pair by pair without being on the list; the page runs the live rule on them
  const tested=J('config/tested.json').map(x=>{const q=x.stocks.filter(s=>S[s]);return{t:x.t,L:q.flatMap((a,i)=>q.slice(i+1).map(b=>[a,b]))}});
- const data={dates:D.dates,from,r,pairs,px,fo,gr,res,next,miss,radar,tested,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+ // trades entered in 2023, from NSE's own files. For the Trades tab only: sessions count back from -1, the last one before the page's data starts
+ const Y=J('research/data_2023.json'),y0=Y.dates.findIndex(d=>d>=D.dates[0]),yf=Y.dates.findIndex(d=>d>='2023-01-01'),yS={},yR={};for(const s in Y.stocks){const q=Y.stocks[s];yS[s]=stock({c:q.c,oi:q.fo.map(v=>v?1:null)});yR[s]=q.res.map(d=>Y.dates.findIndex(x=>x>=d)).filter(t=>t>=0)}
+ // the page's calendar leaves out the special Saturday session of 20 January 2024: a trade closed then is dated the session before
+ const at=t=>t<y0?t-y0:D.dates.findLastIndex(d=>d<=Y.dates[t]);
+ const y3={dates:Y.dates.slice(yf,y0),t:[r,{...r,...r.alt}].map(q=>{const o={};for(const p of pairs)if(yS[p.a]&&yS[p.b]){const t=run(yS[p.a],yS[p.b],calm(q,yR[p.a],yR[p.b]),yf).trades.filter(c=>c.t<y0&&c.how!=='open').map(c=>({t:at(c.t),i:at(c.i),x:at(c.x),s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.e50==null?null:+c.e50,e:c.cross==null?null:+c.cross}));if(t.length)o[p.a+'~'+p.b]=t}return o})};
+ const data={dates:D.dates,from,r,pairs,y3,px,fo,gr,res,next,miss,radar,tested,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
  // the page runs the same rule files as this build
  const lib=`const LIB={};${[['sector_engine','SectorEngine'],['bands'],['tests']].map(([f])=>`(()=>{const module={exports:{}},require=f=>LIB[f.slice(2,-3)];${w(`lib/${f}.js`)}\nLIB.${f}=module.exports})();`).join('\n')}`.replace(/<\/script/g,'<\\/script');
  const out=w('web/page.html').replace('%%CSS%%',()=>w('web/page.css')).replace('%%DATA%%',()=>js(data)).replace('%%LIB%%',()=>lib).replace('%%JS%%',()=>w('web/page.js'));

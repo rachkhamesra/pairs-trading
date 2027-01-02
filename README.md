@@ -5,7 +5,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 ## The page
 - **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 25 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
 - **Pairs:** 99 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
-- **Trades:** a summary of every trade since January 2024 (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
+- **Trades:** a summary of every trade since January 2023 (2023 comes from `research/data_2023.json` and is used on this tab only; scores use trades from 2024, except “end 2023”) (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Story:** what the tests taught, in nine short panels. Its figures come from `research/summary.js`.
 - **Rules:** the rules and their limits.
