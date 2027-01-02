@@ -2,6 +2,315 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "list70",
+   "t": "Pair changes: IT split by size, BSE with Angel One",
+   "tag": "The page’s list now",
+   "ok": 1,
+   "q": "Coforge / Infosys and Persistent / Infosys removed, because one side is mid-cap and the other large-cap. BSE / CDSL replaced by BSE / Angel One.",
+   "a": "The average rises from +0.19% to +0.24%. This swap was made after seeing the results, so the old trades cannot show that it will help. It also dropped the best pair, Persistent / Infosys.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "72 pairs, before",
+     "k": 1197,
+     "win": 59.315,
+     "avg": 0.189,
+     "se": 0.123,
+     "aw": 2.691,
+     "al": -3.458,
+     "big": 2.256,
+     "e": [
+      0.54,
+      0.333,
+      -0.189
+     ]
+    },
+    {
+     "n": "70 pairs, now",
+     "k": 1165,
+     "win": 59.571,
+     "avg": 0.24,
+     "se": 0.116,
+     "aw": 2.684,
+     "al": -3.362,
+     "big": 2.146,
+     "hi": 1,
+     "e": [
+      0.505,
+      0.37,
+      -0.066
+     ]
+    },
+    {
+     "n": "Removed: COFORGE / INFY",
+     "k": 17,
+     "win": 41.176,
+     "avg": -1.909,
+     "se": 1.458,
+     "aw": 3.625,
+     "al": -5.784,
+     "big": 5.882,
+     "e": [
+      0.103,
+      -3.077,
+      -3.478
+     ],
+     "dim": 1
+    },
+    {
+     "n": "Removed: PERSISTENT / INFY",
+     "k": 19,
+     "win": 73.684,
+     "avg": 2.516,
+     "se": 1.11,
+     "aw": 4.706,
+     "al": -3.617,
+     "big": 0,
+     "e": [
+      0.762,
+      4.459,
+      1.825
+     ],
+     "dim": 1
+    },
+    {
+     "n": "Removed: BSE / CDSL",
+     "k": 12,
+     "win": 41.667,
+     "avg": -3.421,
+     "se": 2.609,
+     "aw": 4.429,
+     "al": -9.028,
+     "big": 16.667,
+     "e": [
+      0.465,
+      1.241,
+      -7.823
+     ],
+     "dim": 1
+    },
+    {
+     "n": "Added: BSE / ANGELONE",
+     "k": 16,
+     "win": 62.5,
+     "avg": 1.664,
+     "se": 1.918,
+     "aw": 6.536,
+     "al": -6.455,
+     "big": 6.25,
+     "e": [
+      -5.804,
+      5.231,
+      0.231
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trending",
+   "t": "Stop trading a pair whose ratio keeps trending",
+   "tag": "Made it worse",
+   "ok": 0,
+   "q": "No entry while the ratio keeps making new highs or lows. The main version was set before looking: 3 or more new 60-session highs (or lows) in the last 20 sessions. 72-pair list, results rule on.",
+   "a": "The average trade fell from +0.19% to +0.06%. The trades it skips did better than the ones it keeps, on this list and in other same-sector pairs. It did help the biggest losers, but took more from the good pairs.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "No trend rule",
+     "k": 1197,
+     "win": 59.315,
+     "avg": 0.189,
+     "se": 0.123,
+     "aw": 2.691,
+     "al": -3.458,
+     "big": 2.256,
+     "e": [
+      0.54,
+      0.333,
+      -0.189
+     ]
+    },
+    {
+     "n": "Pause after 3 new 60-session extremes in 20",
+     "k": 801,
+     "win": 58.052,
+     "avg": 0.058,
+     "se": 0.137,
+     "aw": 2.59,
+     "al": -3.445,
+     "big": 2.122,
+     "hi": 1,
+     "e": [
+      0.454,
+      0.125,
+      -0.341
+     ]
+    },
+    {
+     "n": "Same, but still trade with the trend",
+     "k": 936,
+     "win": 58.654,
+     "avg": 0.096,
+     "se": 0.131,
+     "aw": 2.585,
+     "al": -3.434,
+     "big": 2.03,
+     "e": [
+      0.483,
+      0.134,
+      -0.233
+     ]
+    },
+    {
+     "n": "Same, and close open trades against it",
+     "k": 801,
+     "win": 53.808,
+     "avg": 0.065,
+     "se": 0.131,
+     "aw": 2.489,
+     "al": -2.759,
+     "big": 1.124,
+     "e": [
+      0.446,
+      -0.137,
+      -0.043
+     ]
+    },
+    {
+     "n": "2 extremes in 20",
+     "k": 665,
+     "win": 59.248,
+     "avg": 0.159,
+     "se": 0.142,
+     "aw": 2.533,
+     "al": -3.293,
+     "big": 1.805,
+     "e": [
+      0.515,
+      0.209,
+      -0.207
+     ]
+    },
+    {
+     "n": "5 extremes in 20",
+     "k": 1004,
+     "win": 58.665,
+     "avg": 0.118,
+     "se": 0.136,
+     "aw": 2.659,
+     "al": -3.489,
+     "big": 2.49,
+     "e": [
+      0.508,
+      0.314,
+      -0.379
+     ]
+    },
+    {
+     "n": "At a 60-session high or low that day",
+     "k": 762,
+     "win": 60.892,
+     "avg": 0.227,
+     "se": 0.147,
+     "aw": 2.552,
+     "al": -3.392,
+     "big": 1.969,
+     "e": [
+      0.573,
+      0.184,
+      -0.005
+     ]
+    },
+    {
+     "n": "Without the rule: signal against a trending ratio",
+     "k": 265,
+     "win": 61.887,
+     "avg": 0.534,
+     "se": 0.273,
+     "aw": 3.053,
+     "al": -3.557,
+     "big": 3.019,
+     "e": [
+      0.835,
+      1.144,
+      -0.041
+     ]
+    },
+    {
+     "n": "Without the rule: signal with a trending ratio",
+     "k": 150,
+     "win": 62,
+     "avg": 0.352,
+     "se": 0.262,
+     "aw": 2.563,
+     "al": -3.254,
+     "big": 1.333,
+     "e": [
+      0.517,
+      0.371,
+      0.277
+     ]
+    },
+    {
+     "n": "Without the rule: ratio not trending",
+     "k": 782,
+     "win": 57.928,
+     "avg": 0.041,
+     "se": 0.144,
+     "aw": 2.586,
+     "al": -3.462,
+     "big": 2.174,
+     "e": [
+      0.456,
+      0.093,
+      -0.361
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: no trend rule",
+     "k": 7312,
+     "win": 55.375,
+     "avg": -0.333,
+     "se": 0.134,
+     "aw": 3.514,
+     "al": -5.107,
+     "big": 5.894,
+     "dim": 1,
+     "e": [
+      -0.215,
+      -0.314,
+      -0.443
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: pause after 3 new 60-session extremes in 20",
+     "k": 4826,
+     "win": 54.434,
+     "avg": -0.473,
+     "se": 0.143,
+     "aw": 3.375,
+     "al": -5.071,
+     "big": 5.843,
+     "dim": 1,
+     "e": [
+      -0.488,
+      -0.311,
+      -0.632
+     ]
+    }
+   ]
+  },
+  {
    "id": "jumps",
    "t": "Unusual one-day moves in the ratio",
    "tag": "A flag, not a signal",
@@ -394,7 +703,7 @@
    "t": "No trades around results",
    "tag": "A little better, not proven",
    "ok": 1,
-   "q": "The base version on the current list, with no entry from 5 sessions before either company reports to 5 sessions after. Also tested: one side only, and closing open trades 5 sessions before results.",
+   "q": "The base version on the 72-pair list, with no entry from 5 sessions before either company reports to 5 sessions after. Also tested: one side only, and closing open trades 5 sessions before results.",
    "a": "The average trade rises from +0.11% to +0.19%, within the margin of error, and 2026 gets worse. Closing open trades early gives the gain back. Other same-sector pairs do not improve.",
    "per": "2024–26",
    "h": [
@@ -570,7 +879,7 @@
    "t": "India VIX and the Nifty 50 DMA",
    "tag": "Better below the 50 DMA; VIX no help",
    "ok": 1,
-   "q": "The base version on the current list, split by India VIX (14) and Nifty against its 50 DMA at the close of the signal. Good and bad are the top and bottom 24 pairs by three-year total, so their averages are good and bad by construction; only the gap between regimes is informative.",
+   "q": "The base version on the 72-pair list, split by India VIX (14) and Nifty against its 50 DMA at the close of the signal. Good and bad are the top and bottom 24 pairs by three-year total, so their averages are good and bad by construction; only the gap between regimes is informative.",
    "a": "Trades did better with Nifty below its 50 DMA in all three years, and in other same-sector pairs too, but the gap on this list is within the margin of error. VIX above or below 14 made no reliable difference.",
    "per": "2024–26",
    "h": [
@@ -834,8 +1143,8 @@
    "t": "A list chosen on fundamentals",
    "tag": "Still about break-even",
    "ok": 1,
-   "q": "The base version on the 72 pairs now on the page, against the earlier 40 that were picked on 2024 correlation.",
-   "a": "Over three years the current list makes about +0.1% a trade, within the margin of error, and the average falls each year. The earlier 40 are about zero.",
+   "q": "The base version on 72 pairs chosen on fundamentals, as the list first stood, against the earlier 40 that were picked on 2024 correlation.",
+   "a": "Over three years they make about +0.1% a trade, within the margin of error, and the average falls each year. The earlier 40 are about zero.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -844,7 +1153,7 @@
    ],
    "rows": [
     {
-     "n": "Current list",
+     "n": "72 pairs",
      "k": 1644,
      "win": 57.36,
      "avg": 0.107,
@@ -860,7 +1169,7 @@
      "hi": 1
     },
     {
-     "n": "Current list, 30 DMA layer",
+     "n": "72 pairs, 30 DMA layer",
      "k": 529,
      "win": 58.412,
      "avg": 0.296,

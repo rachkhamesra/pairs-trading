@@ -4,7 +4,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 
 ## The page
 - **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 20 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
-- **Pairs:** 72 pairs chosen by hand on fundamentals, with their hit rate and result by year and over the last 10 trades, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
+- **Pairs:** 70 pairs chosen by hand on fundamentals, with their hit rate and result by year and over the last 10 trades, price ratio and bands, Z-score with extremes, rebased prices and rolling correlation.
 - **Trades:** every trade since January 2024, with a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Rules:** the rules and their limits.
@@ -41,5 +41,8 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | India VIX and Nifty 50 DMA regimes | `regime.js`, prices in `regime_index.csv` (NSE daily index files) | `verify13.py` |
 | No trades around results | `results_gap.js` | `verify14.py` |
 | Pairs by year, recent form, one-day jumps, 30 and 50 EMA of the ratio | `review.js` | `verify15.py` |
+| Stop trading pairs whose ratio keeps trending, and the 70-pair list | `trending.js` | `verify16.py` |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
+
+Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. The page uses `config/pairs.json`.

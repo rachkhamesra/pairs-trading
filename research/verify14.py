@@ -7,7 +7,7 @@ for s in X['pairs']['fo']: q=json.loads(D['stocks'][s]['a']); C[s]=np.array(q['c
 f=X['pairs']['factors']; prs={tuple(sorted((a,b))) for _,_,L in f for a in L for b in L if a!=b and a in C and b in C}; G=X['groups']; prs|={tuple(sorted((a,b))) for a in C for b in C if a<b and G.get(a) and G.get(a)==G.get(b)}
 L_=json.load(open('bb.json'))['list']; f25=next(i for i,x in enumerate(d) if x>='2025')
 import os
-CUR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../config/pairs.json')))
+CUR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pairs_72.json')))
 RES={k:list(x) for k,x in X['res'].items()}; RES['MCX']=[next(i for i,y in enumerate(d) if y>=x) for x in json.load(open('../config/results_extra.json'))['MCX']]
 for nm,lo,hi in (('No rule',None,None),('5 before to 5 after',5,5),('5 before',5,0),('5 after',-1,5)):
     LS=CUR

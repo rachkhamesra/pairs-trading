@@ -2,7 +2,7 @@
 const fs=require('fs'),{st,D,pairs}=require('./stops.js'),{run}=require('../lib/bands.js'),R={window:20,entry:1.95,stop:2.5,target:0,cost:.3,dma:30},dt=D.dates;
 const ix=fs.readFileSync(__dirname+'/regime_index.csv','utf8').trim().split('\n').slice(1).map(l=>l.split(',')),at=new Map(ix.map((r,i)=>[r[0],i])),nf=ix.map(r=>+r[1]),vx=dt.map(d=>+ix[at.get(d)][2]),
  up=dt.map(d=>{const i=at.get(d);return nf[i]>nf.slice(i-49,i+1).reduce((a,b)=>a+b)/50});
-const cur=JSON.parse(fs.readFileSync(__dirname+'/../config/pairs.json')),sum=a=>a.reduce((x,y)=>x+y,0),T=L=>L.flatMap(x=>run(st[x.a],st[x.b],R,0).trades.map(c=>({...c,k:x.a+'/'+x.b,y:dt[c.t].slice(0,4),mo:dt[c.t].slice(0,7),v:vx[c.t],u:up[c.t]})));
+const cur=JSON.parse(fs.readFileSync(__dirname+'/pairs_72.json')),sum=a=>a.reduce((x,y)=>x+y,0),T=L=>L.flatMap(x=>run(st[x.a],st[x.b],R,0).trades.map(c=>({...c,k:x.a+'/'+x.b,y:dt[c.t].slice(0,4),mo:dt[c.t].slice(0,7),v:vx[c.t],u:up[c.t]})));
 // standard errors clustered by signal month
 const cl=(q,f)=>{const m={};for(const c of q)m[c.mo]=(m[c.mo]||0)+f(c);const k=Object.values(m);return Math.sqrt(sum(k.map(x=>x*x))*k.length/(k.length-1))},
  stat=q=>{const n=q.length;if(n<2)return{n};const a=sum(q.map(c=>c.p))/n;return{n,win:q.filter(c=>c.p>0).length/n*100,avg:a,se:cl(q,c=>c.p-a)/n,tot:a*n,back:q.filter(c=>c.how==='target').length/n*100,stop:q.filter(c=>c.how==='stopped').length/n*100,days:sum(q.map(c=>c.days))/n,w:sum(q.filter(c=>c.p>0).map(c=>c.p))/(q.filter(c=>c.p>0).length||1),l:sum(q.filter(c=>c.p<=0).map(c=>c.p))/(q.filter(c=>c.p<=0).length||1),months:new Set(q.map(c=>c.mo)).size}},

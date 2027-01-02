@@ -7,7 +7,7 @@ for s in X['pairs']['fo']: q=json.loads(D['stocks'][s]['a']); C[s]=np.array(q['c
 f=X['pairs']['factors']; prs={tuple(sorted((a,b))) for _,_,L in f for a in L for b in L if a!=b and a in C and b in C}; G=X['groups']; prs|={tuple(sorted((a,b))) for a in C for b in C if a<b and G.get(a) and G.get(a)==G.get(b)}
 L_=json.load(open('bb.json'))['list']; f25=next(i for i,x in enumerate(d) if x>='2025')
 import os
-CUR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../config/pairs.json')))
+CUR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pairs_72.json')))
 for nm,LS in (('Current list',CUR),):
     n=20
     P=[];U=[]
