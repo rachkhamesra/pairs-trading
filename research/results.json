@@ -2,6 +2,83 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "list",
+   "t": "A list chosen on fundamentals",
+   "tag": "Still about break-even",
+   "ok": 1,
+   "q": "The base version on the 72 pairs now on the page, against the earlier 40 that were picked on 2024 correlation.",
+   "a": "Over three years the current list makes about +0.1% a trade, within the margin of error, and the average falls each year. The earlier 40 are about zero.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Current list",
+     "k": 1644,
+     "win": 57.36,
+     "avg": 0.107,
+     "se": 0.097,
+     "aw": 2.814,
+     "al": -3.536,
+     "big": 2.311,
+     "e": [
+      0.398,
+      0.088,
+      -0.074
+     ],
+     "hi": 1
+    },
+    {
+     "n": "Current list, 30 DMA layer",
+     "k": 529,
+     "win": 58.412,
+     "avg": 0.296,
+     "se": 0.187,
+     "aw": 2.682,
+     "al": -3.056,
+     "big": 1.512,
+     "e": [
+      0.836,
+      0.271,
+      0.011
+     ]
+    },
+    {
+     "n": "Earlier 40 pairs",
+     "k": 959,
+     "win": 57.56,
+     "avg": 0.033,
+     "se": 0.131,
+     "aw": 2.779,
+     "al": -3.692,
+     "big": 2.294,
+     "e": [
+      -0.152,
+      0.149,
+      0.069
+     ]
+    },
+    {
+     "n": "Earlier 40 pairs, 30 DMA layer",
+     "k": 311,
+     "win": 60.129,
+     "avg": 0.422,
+     "se": 0.207,
+     "aw": 2.601,
+     "al": -2.865,
+     "big": 0.643,
+     "e": [
+      0.131,
+      0.989,
+      0.118
+     ]
+    }
+   ]
+  },
+  {
    "id": "lookback",
    "t": "A 30-session lookback instead of 20",
    "tag": "No better, and the layer stops helping",
