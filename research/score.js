@@ -1,6 +1,6 @@
 // Does the 1 to 10 score of a pair say anything about its later trades? And how would the best pairs have done, picked with hindsight or only on what was known?
-const {go,oth}=require('./trendhold.js'),{stat}=require('./regime.js'),{D}=require('./stops.js'),{score,light}=require('../lib/tests.js'),e=c=>c.e50===true,LIVE={hold:e,stop:c=>e(c)?4:3.5,trail:1};
-const cur=require('../config/pairs.json').filter(x=>!x.watch),key=x=>x.a+'/'+x.b,Y=['2024','2025','2026'],yr=c=>c.y;
+const {go,oth:all}=require('./trendhold.js'),{stat}=require('./regime.js'),{D}=require('./stops.js'),{score,light}=require('../lib/tests.js'),e=c=>c.e50===true,LIVE={hold:e,stop:c=>e(c)?4:3.5,trail:1};
+const cur=require('../config/pairs.json').filter(x=>!x.watch),key=x=>x.a+'/'+x.b,Y=['2024','2025','2026'],yr=c=>c.y,oth=all.filter(x=>!cur.some(y=>y.a===x.a&&y.b===x.b||y.a===x.b&&y.b===x.a));
 // scores of every pair from trades closed before a date
 function scores(L,Q,cut){const m=new Map(L.map(x=>[key(x),[]]));for(const c of Q)if(c.how!=='open'&&D.dates[c.x]<cut)m.get(c.k).push(c);return[...m].map(([k,t])=>{const s=score(t,yr);return{k,n:t.length,v:s&&s.v,raw:s?s.q.reduce((a,b)=>a+b,0):-1}}).filter(x=>x.v!=null).sort((a,b)=>b.raw-a.raw||(a.k<b.k?-1:1))}
 const inn=(Q,K,y)=>{const S=new Set(K.map(x=>x.k));return Q.filter(c=>S.has(c.k)&&(!y||y.includes(c.y)))};

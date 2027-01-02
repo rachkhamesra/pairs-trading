@@ -3,7 +3,7 @@ import json,os,numpy as np,pandas as pd
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 h=open('data_2026-12-30.html',encoding='utf-8').read()
 def part(i): a=h.index('>',h.index(f'<script id="{i}"'))+1; return json.loads(h[a:h.index('</script>',a)])
-D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); P=json.load(open('../config/pairs.json')); O={frozenset((q['a'],q['b'])):q for q in P}; GR=[g for g in json.load(open('../config/tested.json')) if 'bank' in g['t'].lower()]; SEC=[]
+D,X=part('data'),part('sector-data'); d=D['dates']; N=len(d); P=json.load(open('pairs_84.json')); O={frozenset((q['a'],q['b'])):q for q in P}; GR=[g for g in json.load(open('../config/tested.json')) if 'bank' in g['t'].lower()]; SEC=[]
 for g in GR:
     for i,a in enumerate(g['stocks']):
         for b in g['stocks'][i+1:]:

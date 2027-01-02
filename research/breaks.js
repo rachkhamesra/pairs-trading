@@ -1,5 +1,5 @@
 // What do pairs that stop working, or start working, from one year to the next have in common? before: known at the end of the first year. during: only seen in the second year.
-const {go,oth}=require('./trendhold.js'),{st,D}=require('./stops.js'),{cur,LIVE,scores,inn,stat}=require('./score.js'),{bands}=require('../lib/bands.js'),Y=['2024','2025','2026'];
+const {go}=require('./trendhold.js'),{st,D}=require('./stops.js'),{cur,oth,LIVE,scores,inn,stat}=require('./score.js'),{bands}=require('../lib/bands.js'),Y=['2024','2025','2026'];
 const span=y=>{const a=D.dates.findIndex(d=>d.startsWith(y));return[a,D.dates.findLastIndex(d=>d.startsWith(y))]},mean=v=>v.reduce((s,x)=>s+x,0)/v.length,sd=v=>{const m=mean(v);return Math.sqrt(mean(v.map(x=>(x-m)**2)))};
 const SP=Object.fromEntries(Y.map(y=>[y,span(y)])),BC={};
 function feat(a,b,y){const A=st[a].c,B=st[b].c,z=BC[a+b]??=bands(st[a],st[b],20),[i0,i1]=SP[y],x=[],w=[],l=[],wd=[];for(let t=i0;t<=i1;t++){const p=A[t]/A[t-1]-1,q=B[t]/B[t-1]-1;if(p===p&&q===q){x.push(p);w.push(q);l.push(Math.log(A[t]/B[t]));if(z.sd[t]>0)wd.push(4*z.sd[t]/z.m[t]*100)}}if(l.length<120)return null;

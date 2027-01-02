@@ -2,7 +2,7 @@
 const {go}=require('./trendhold.js'),{stat}=require('./regime.js'),e=c=>c.e50===true,LIVE={hold:e,stop:c=>e(c)?4:3,trail:1};
 const [psu,large,mid]=require('../config/tested.json').filter(x=>/bank/i.test(x.t)).map(x=>x.stocks),G={psu,large,mid};
 // a pair already on the page's list keeps the order it has there
-const cfg=require('../config/pairs.json'),on=(a,b)=>cfg.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a),all=g=>G[g].flatMap((a,i)=>G[g].slice(i+1).map(b=>{const l=on(a,b);return{a:l?l.a:a,b:l?l.b:b,sector:g,listed:!!l}}));
+const cfg=require('./pairs_84.json'),on=(a,b)=>cfg.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a),all=g=>G[g].flatMap((a,i)=>G[g].slice(i+1).map(b=>{const l=on(a,b);return{a:l?l.a:a,b:l?l.b:b,sector:g,listed:!!l}}));
 const run=L=>go(L,LIVE),flip=L=>L.map(x=>({...x,a:x.b,b:x.a}));
 module.exports={G,all,run,flip,stat};
 if(require.main===module){const f=(v,d=2)=>v==null||v!==v?'-':v.toFixed(d),ln=(n,q)=>{const s=stat(q);return n.padEnd(32)+[s.n,f(s.win,0)+'%',f(s.avg),'±'+f(s.se),'tot',f(s.tot,1),'worst',q.length?f(Math.min(...q.map(c=>c.p)),1):'-','|',['2024','2025','2026'].map(y=>f(stat(q.filter(c=>c.y===y)).avg)).join(' ')].join(' ')};

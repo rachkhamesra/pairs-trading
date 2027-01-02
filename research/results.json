@@ -1,13 +1,13 @@
 {
  "asof": "2026-12-30",
  "story": {
-  "n": 1434,
-  "pairs": 84,
-  "win": 54.88145048814504,
-  "avg": 0.14,
+  "n": 1510,
+  "pairs": 89,
+  "win": 55.16556291390729,
+  "avg": 0.18,
   "se": 0.11,
-  "aw": 3.09,
-  "al": -3.44,
+  "aw": 3.16,
+  "al": -3.48,
   "stops": [
    [
     "Moving, 2.5",
@@ -50,18 +50,23 @@
   "band": [
    [
     "1.95",
-    0.14,
-    1434,
+    0.18,
+    1510,
     0.11
    ],
    [
     "2.95",
-    -0.06,
-    220,
-    0.33
+    -0.16,
+    230,
+    0.35
    ]
   ],
   "sectors": [
+   [
+    "Power equipment",
+    0.94,
+    "96 trades"
+   ],
    [
     "Life insurance",
     0.71,
@@ -103,11 +108,6 @@
     "380 trades"
    ],
    [
-    "Capital goods",
-    0.01,
-    "76 trades"
-   ],
-   [
     "Autos",
     -0.07,
     "160 trades"
@@ -116,6 +116,11 @@
     "Mid-cap banks (off the list)",
     -0.27,
     "431 trades"
+   ],
+   [
+    "Capital goods",
+    -0.37,
+    "56 trades"
    ],
    [
     "Hospitals",
@@ -131,34 +136,34 @@
   "top": [
    [
     "2024",
-    14.27
+    15.63
    ],
    [
     "2025",
-    2.81
+    2.18
    ],
    [
     "2026",
-    -0.32
+    0.85
    ]
   ],
   "top20": [
    [
     "2024",
-    10.5
+    11.8
    ],
    [
     "2025",
-    1.75
+    1.94
    ],
    [
     "2026",
-    -0.05
+    1.19
    ]
   ],
   "rep": [
-   46,
-   45
+   47,
+   46
   ],
   "stp": [
    47,
@@ -167,12 +172,541 @@
  },
  "tests": [
   {
+   "id": "list89",
+   "t": "Power equipment added to the list",
+   "tag": "The page’s list now",
+   "ok": 1,
+   "q": "The live rule before and after the other five pairs of BHEL, CG Power, Siemens and ABB went on. Siemens / ABB was there already and moved from Capital goods to this group.",
+   "a": "The average goes from +0.14% to +0.18%. The five new pairs made +0.90%. Of more than 20 groups tried, this was the best with enough trades to judge. It was picked after seeing these results, and its edge shrank each year, so part of it is probably luck.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "84 pairs, before",
+     "k": 1434,
+     "win": 54.881,
+     "avg": 0.144,
+     "se": 0.114,
+     "aw": 3.093,
+     "al": -3.444,
+     "big": 0.628,
+     "e": [
+      0.3,
+      0.202,
+      -0.03
+     ]
+    },
+    {
+     "n": "89 pairs, now",
+     "k": 1510,
+     "win": 55.166,
+     "avg": 0.182,
+     "se": 0.11,
+     "aw": 3.159,
+     "al": -3.481,
+     "big": 0.728,
+     "hi": 1,
+     "e": [
+      0.382,
+      0.222,
+      -0.007
+     ]
+    },
+    {
+     "n": "The five new pairs",
+     "k": 76,
+     "win": 60.526,
+     "avg": 0.899,
+     "se": 0.659,
+     "aw": 4.279,
+     "al": -4.282,
+     "big": 2.632,
+     "e": [
+      2.443,
+      0.54,
+      0.427
+     ]
+    },
+    {
+     "n": "Added: BHEL / CGPOWER",
+     "k": 14,
+     "win": 64.286,
+     "avg": 0.273,
+     "se": 1.621,
+     "aw": 3.619,
+     "al": -5.751,
+     "big": 14.286,
+     "dim": 1,
+     "e": [
+      null,
+      2.232,
+      -2.34
+     ]
+    },
+    {
+     "n": "Added: BHEL / SIEMENS",
+     "k": 18,
+     "win": 77.778,
+     "avg": 2.875,
+     "se": 1.185,
+     "aw": 4.84,
+     "al": -4.004,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      3.681,
+      0.494,
+      3.387
+     ]
+    },
+    {
+     "n": "Added: BHEL / ABB",
+     "k": 16,
+     "win": 43.75,
+     "avg": 0.131,
+     "se": 1.371,
+     "aw": 6.209,
+     "al": -4.595,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.843,
+      -3.533,
+      2.067
+     ]
+    },
+    {
+     "n": "Added: CGPOWER / SIEMENS",
+     "k": 13,
+     "win": 69.231,
+     "avg": 1.04,
+     "se": 1.344,
+     "aw": 3.629,
+     "al": -4.784,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      1.191,
+      0.865
+     ]
+    },
+    {
+     "n": "Added: CGPOWER / ABB",
+     "k": 15,
+     "win": 46.667,
+     "avg": -0.189,
+     "se": 0.896,
+     "aw": 2.911,
+     "al": -2.901,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      3.746,
+      0.362,
+      -1.967
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skipped",
+   "t": "Sectors left off the list",
+   "tag": "None clearly worth adding",
+   "ok": 0,
+   "q": "The live rule on every pair inside each group of like businesses that the list did not cover, oil and gas aside. Groups share a few stocks and pairs with the list. All are under “Tested” on the Pairs tab.",
+   "a": "Of 11 groups with 50 or more trades still off the list, the best made +0.17% a trade. Auto components, specialty and agrochemicals and telecom lost in every year. The groups with under 30 trades are too small to judge, good or bad.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Power equipment (now on the list), 6 pairs",
+     "k": 96,
+     "win": 60.417,
+     "avg": 0.936,
+     "se": 0.523,
+     "aw": 4.034,
+     "al": -3.791,
+     "big": 2.083,
+     "hi": 1,
+     "e": [
+      2.251,
+      0.861,
+      0.155
+     ]
+    },
+    {
+     "n": "Defence, 10 pairs",
+     "k": 97,
+     "win": 55.67,
+     "avg": 0.168,
+     "se": 0.457,
+     "aw": 3.709,
+     "al": -4.279,
+     "big": 0,
+     "e": [
+      0.435,
+      0.219,
+      0.126
+     ]
+    },
+    {
+     "n": "Cement, 15 pairs",
+     "k": 216,
+     "win": 53.241,
+     "avg": 0.071,
+     "se": 0.41,
+     "aw": 3.393,
+     "al": -3.711,
+     "big": 1.389,
+     "e": [
+      0.26,
+      0.372,
+      -0.542
+     ]
+    },
+    {
+     "n": "Mining and metals, 10 pairs",
+     "k": 152,
+     "win": 53.947,
+     "avg": 0.053,
+     "se": 0.388,
+     "aw": 4.207,
+     "al": -4.813,
+     "big": 4.605,
+     "e": [
+      -1.517,
+      0.804,
+      0.049
+     ]
+    },
+    {
+     "n": "Internet and fintech, 15 pairs",
+     "k": 174,
+     "win": 53.448,
+     "avg": -0.016,
+     "se": 0.696,
+     "aw": 5.655,
+     "al": -6.528,
+     "big": 6.897,
+     "e": [
+      -1.423,
+      0.159,
+      -0.056
+     ]
+    },
+    {
+     "n": "Pharma, 55 pairs",
+     "k": 974,
+     "win": 52.259,
+     "avg": -0.07,
+     "se": 0.322,
+     "aw": 3.744,
+     "al": -4.245,
+     "big": 1.848,
+     "e": [
+      0.563,
+      -0.186,
+      -0.416
+     ]
+    },
+    {
+     "n": "Consumer electricals, 6 pairs",
+     "k": 87,
+     "win": 50.575,
+     "avg": -0.181,
+     "se": 0.667,
+     "aw": 3.822,
+     "al": -4.277,
+     "big": 0,
+     "e": [
+      -0.079,
+      -1.398,
+      0.665
+     ]
+    },
+    {
+     "n": "Renewables, 10 pairs",
+     "k": 76,
+     "win": 50,
+     "avg": -0.487,
+     "se": 0.823,
+     "aw": 5.19,
+     "al": -6.164,
+     "big": 6.579,
+     "e": [
+      null,
+      0.212,
+      -0.659
+     ]
+    },
+    {
+     "n": "Power financiers, 3 pairs",
+     "k": 33,
+     "win": 48.485,
+     "avg": -0.538,
+     "se": 0.504,
+     "aw": 1.594,
+     "al": -2.545,
+     "big": 0,
+     "e": [
+      -1.125,
+      0.104,
+      -0.817
+     ]
+    },
+    {
+     "n": "Specialty and agrochemicals, 10 pairs",
+     "k": 107,
+     "win": 50.467,
+     "avg": -0.723,
+     "se": 0.661,
+     "aw": 4.249,
+     "al": -5.789,
+     "big": 7.477,
+     "e": [
+      -0.448,
+      -1.381,
+      -0.723
+     ]
+    },
+    {
+     "n": "Electronics manufacturing, 6 pairs",
+     "k": 59,
+     "win": 52.542,
+     "avg": -0.816,
+     "se": 0.94,
+     "aw": 4.88,
+     "al": -7.122,
+     "big": 8.475,
+     "e": [
+      null,
+      -1.926,
+      -0.202
+     ]
+    },
+    {
+     "n": "Pipes, 3 pairs",
+     "k": 34,
+     "win": 50,
+     "avg": -0.828,
+     "se": 0.923,
+     "aw": 5.021,
+     "al": -6.677,
+     "big": 11.765,
+     "e": [
+      -0.06,
+      -1.548,
+      0.245
+     ]
+    },
+    {
+     "n": "Auto components, 15 pairs",
+     "k": 209,
+     "win": 45.933,
+     "avg": -0.886,
+     "se": 0.523,
+     "aw": 4.231,
+     "al": -5.234,
+     "big": 4.306,
+     "e": [
+      -1.554,
+      -0.027,
+      -1.531
+     ]
+    },
+    {
+     "n": "Telecom, 3 pairs",
+     "k": 57,
+     "win": 42.105,
+     "avg": -1.91,
+     "se": 0.932,
+     "aw": 4.172,
+     "al": -6.333,
+     "big": 10.526,
+     "e": [
+      -0.9,
+      -0.466,
+      -5.122
+     ]
+    },
+    {
+     "n": "Retail, 1 pair (few trades)",
+     "k": 15,
+     "win": 53.333,
+     "avg": 2.148,
+     "se": 2.071,
+     "aw": 8.475,
+     "al": -5.082,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      13.501,
+      -1.812,
+      3.699
+     ]
+    },
+    {
+     "n": "Jewellery, 1 pair (few trades)",
+     "k": 17,
+     "win": 52.941,
+     "avg": 1.464,
+     "se": 2.494,
+     "aw": 7.322,
+     "al": -5.126,
+     "big": 11.765,
+     "dim": 1,
+     "e": [
+      13.096,
+      -1.656,
+      3.814
+     ]
+    },
+    {
+     "n": "Engineering R&D, 1 pair (few trades)",
+     "k": 12,
+     "win": 66.667,
+     "avg": 1.269,
+     "se": 0.668,
+     "aw": 2.972,
+     "al": -2.138,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.033,
+      1.881,
+      0.782
+     ]
+    },
+    {
+     "n": "Housing finance, 1 pair (few trades)",
+     "k": 13,
+     "win": 53.846,
+     "avg": 0.026,
+     "se": 1.268,
+     "aw": 3.195,
+     "al": -3.67,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      0.654,
+      -0.511
+     ]
+    },
+    {
+     "n": "Private power, 3 pairs (few trades)",
+     "k": 26,
+     "win": 65.385,
+     "avg": -0.218,
+     "se": 1.157,
+     "aw": 2.868,
+     "al": -6.047,
+     "big": 7.692,
+     "dim": 1,
+     "e": [
+      null,
+      -1.033,
+      0.083
+     ]
+    },
+    {
+     "n": "Ports and logistics, 1 pair (few trades)",
+     "k": 20,
+     "win": 60,
+     "avg": -0.388,
+     "se": 1.277,
+     "aw": 3.437,
+     "al": -6.124,
+     "big": 5,
+     "dim": 1,
+     "e": [
+      -0.123,
+      0.928,
+      -1.441
+     ]
+    },
+    {
+     "n": "Gold loans, 1 pair (few trades)",
+     "k": 19,
+     "win": 47.368,
+     "avg": -0.452,
+     "se": 1.476,
+     "aw": 4.845,
+     "al": -5.218,
+     "big": 5.263,
+     "dim": 1,
+     "e": [
+      -3.038,
+      1.695,
+      0.42
+     ]
+    },
+    {
+     "n": "Paints and adhesives, 1 pair (few trades)",
+     "k": 18,
+     "win": 38.889,
+     "avg": -0.932,
+     "se": 0.618,
+     "aw": 1.66,
+     "al": -2.582,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -1.446,
+      -0.3,
+      -1.051
+     ]
+    },
+    {
+     "n": "Railways and construction, 1 pair (few trades)",
+     "k": 12,
+     "win": 41.667,
+     "avg": -1.015,
+     "se": 1.062,
+     "aw": 2.906,
+     "al": -3.816,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      -0.406,
+      -1.32
+     ]
+    },
+    {
+     "n": "Contract drug makers, 1 pair (few trades)",
+     "k": 19,
+     "win": 47.368,
+     "avg": -1.706,
+     "se": 1.562,
+     "aw": 4.406,
+     "al": -7.207,
+     "big": 10.526,
+     "dim": 1,
+     "e": [
+      -0.931,
+      -3.207,
+      -0.73
+     ]
+    }
+   ]
+  },
+  {
    "id": "stop35",
    "t": "The fixed stop moved from 3 to 3.5",
    "tag": "Live now; small gain",
    "ok": 1,
    "q": "The 1.95 band with the stop on the entry day at 3, 3.5 or 4 of that day’s standard deviations. Trades with the 50 EMA keep their stop at 4.",
-   "a": "The average trade goes from +0.09% to +0.14% and the hit rate from 52% to 55%. The price is bigger losses: 9 trades lost over 10%, against 6, and the worst lost 13.6%, against 11.7%. The gain is within the margin of error, and the choice was made after seeing these results.",
+   "a": "The average trade goes from +0.10% to +0.18% and the hit rate from 52% to 55%. The price is bigger losses: 11 trades lost over 10%, against 6, and the worst lost 13.6%, against 11.7%. The gain is within the margin of error, and the choice was made after seeing these results.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -182,96 +716,96 @@
    "rows": [
     {
      "n": "1.95 band, stop 3 (4 with the 50 EMA), the rule before",
-     "k": 1439,
-     "win": 51.633,
-     "avg": 0.089,
-     "se": 0.117,
-     "aw": 3.03,
-     "al": -3.05,
-     "big": 0.417,
+     "k": 1517,
+     "win": 51.681,
+     "avg": 0.104,
+     "se": 0.107,
+     "aw": 3.081,
+     "al": -3.08,
+     "big": 0.396,
      "e": [
-      0.355,
-      0.037,
-      -0.067
+      0.394,
+      0.033,
+      -0.05
      ]
     },
     {
      "n": "1.95 band (stop 3.5, or 4 with the 50 EMA)",
-     "k": 1434,
-     "win": 54.881,
-     "avg": 0.144,
-     "se": 0.114,
-     "aw": 3.093,
-     "al": -3.444,
-     "big": 0.628,
+     "k": 1510,
+     "win": 55.166,
+     "avg": 0.182,
+     "se": 0.11,
+     "aw": 3.159,
+     "al": -3.481,
+     "big": 0.728,
      "hi": 1,
      "e": [
-      0.3,
-      0.202,
-      -0.03
+      0.382,
+      0.222,
+      -0.007
      ]
     },
     {
      "n": "1.95 band, stop 4 for every trade",
-     "k": 1412,
-     "win": 57.578,
-     "avg": 0.165,
-     "se": 0.114,
-     "aw": 3.051,
-     "al": -3.751,
-     "big": 1.346,
+     "k": 1487,
+     "win": 57.7,
+     "avg": 0.202,
+     "se": 0.113,
+     "aw": 3.115,
+     "al": -3.771,
+     "big": 1.345,
      "e": [
-      0.269,
-      0.226,
-      0.029
+      0.363,
+      0.242,
+      0.044
      ]
     },
     {
      "n": "Other same-sector pairs: 1.95 band, stop 3 (4 with the 50 EMA), the rule before",
-     "k": 7582,
-     "win": 47.217,
-     "avg": -0.285,
-     "se": 0.096,
-     "aw": 4.046,
-     "al": -4.16,
-     "big": 2.269,
+     "k": 7255,
+     "win": 47.099,
+     "avg": -0.301,
+     "se": 0.1,
+     "aw": 4.067,
+     "al": -4.189,
+     "big": 2.343,
      "dim": 1,
      "e": [
-      -0.073,
-      -0.378,
-      -0.351
+      -0.097,
+      -0.413,
+      -0.339
      ]
     },
     {
      "n": "Other same-sector pairs: 1.95 band (stop 3.5, or 4 with the 50 EMA)",
-     "k": 7470,
-     "win": 51.017,
-     "avg": -0.229,
-     "se": 0.115,
-     "aw": 4.064,
-     "al": -4.7,
-     "big": 3.588,
+     "k": 7143,
+     "win": 51.015,
+     "avg": -0.24,
+     "se": 0.121,
+     "aw": 4.081,
+     "al": -4.739,
+     "big": 3.696,
      "dim": 1,
      "e": [
-      -0.029,
-      -0.28,
-      -0.328
+      -0.028,
+      -0.317,
+      -0.319
      ]
     },
     {
      "n": "Other same-sector pairs: 1.95 band, stop 4 for every trade",
-     "k": 7341,
-     "win": 53.821,
-     "avg": -0.284,
-     "se": 0.129,
-     "aw": 4.018,
-     "al": -5.297,
-     "big": 4.877,
+     "k": 7017,
+     "win": 53.741,
+     "avg": -0.303,
+     "se": 0.136,
+     "aw": 4.035,
+     "al": -5.342,
+     "big": 5.045,
      "dim": 1,
      "e": [
-      -0.084,
-      -0.316,
-      -0.401
+      -0.1,
+      -0.358,
+      -0.398
      ]
     }
    ]
@@ -282,7 +816,7 @@
    "tag": "Few trades, no gain",
    "ok": 0,
    "q": "The page’s second band. A signal is the first close 2.95 or more standard deviations from the 20-session average. The stop is 4 of the entry day’s standard deviations for every trade. All else is as on the 1.95 band.",
-   "a": "It gives 220 trades in place of 1,434 and averages −0.06%, against +0.14%. Keeping the 1.95 band and moving every stop to 4 made +0.17%. None of these is clearly different from zero or from the others.",
+   "a": "It gives 230 trades in place of 1,510 and averages −0.16%, against +0.18%. Keeping the 1.95 band and moving every stop to 4 made +0.20%. None of these is clearly different from zero or from the others.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -292,96 +826,96 @@
    "rows": [
     {
      "n": "1.95 band (stop 3.5, or 4 with the 50 EMA)",
-     "k": 1434,
-     "win": 54.881,
-     "avg": 0.144,
-     "se": 0.114,
-     "aw": 3.093,
-     "al": -3.444,
-     "big": 0.628,
+     "k": 1510,
+     "win": 55.166,
+     "avg": 0.182,
+     "se": 0.11,
+     "aw": 3.159,
+     "al": -3.481,
+     "big": 0.728,
      "e": [
-      0.3,
-      0.202,
-      -0.03
+      0.382,
+      0.222,
+      -0.007
      ]
     },
     {
      "n": "2.95 band, stop 4 for every trade",
-     "k": 220,
-     "win": 51.818,
-     "avg": -0.056,
-     "se": 0.331,
-     "aw": 3.598,
-     "al": -3.986,
-     "big": 0.909,
+     "k": 230,
+     "win": 50.87,
+     "avg": -0.164,
+     "se": 0.35,
+     "aw": 3.645,
+     "al": -4.108,
+     "big": 0.87,
      "hi": 1,
      "e": [
-      0.483,
-      -0.466,
-      0.044
+      0.159,
+      -0.556,
+      0.05
      ]
     },
     {
      "n": "1.95 band, stop 4 for every trade",
-     "k": 1412,
-     "win": 57.578,
-     "avg": 0.165,
-     "se": 0.114,
-     "aw": 3.051,
-     "al": -3.751,
-     "big": 1.346,
+     "k": 1487,
+     "win": 57.7,
+     "avg": 0.202,
+     "se": 0.113,
+     "aw": 3.115,
+     "al": -3.771,
+     "big": 1.345,
      "e": [
-      0.269,
-      0.226,
-      0.029
+      0.363,
+      0.242,
+      0.044
      ]
     },
     {
      "n": "Other same-sector pairs: 1.95 band (stop 3.5, or 4 with the 50 EMA)",
-     "k": 7470,
-     "win": 51.017,
-     "avg": -0.229,
-     "se": 0.115,
-     "aw": 4.064,
-     "al": -4.7,
-     "big": 3.588,
+     "k": 7143,
+     "win": 51.015,
+     "avg": -0.24,
+     "se": 0.121,
+     "aw": 4.081,
+     "al": -4.739,
+     "big": 3.696,
      "dim": 1,
      "e": [
-      -0.029,
-      -0.28,
-      -0.328
+      -0.028,
+      -0.317,
+      -0.319
      ]
     },
     {
      "n": "Other same-sector pairs: 2.95 band, stop 4 for every trade",
-     "k": 1215,
-     "win": 51.358,
-     "avg": 0.023,
-     "se": 0.317,
-     "aw": 5.051,
-     "al": -5.285,
-     "big": 5.267,
+     "k": 1159,
+     "win": 51.337,
+     "avg": 0.014,
+     "se": 0.34,
+     "aw": 5.087,
+     "al": -5.337,
+     "big": 5.522,
      "dim": 1,
      "e": [
-      -0.09,
-      0.023,
-      0.101
+      -0.092,
+      0.008,
+      0.096
      ]
     },
     {
      "n": "Other same-sector pairs: 1.95 band, stop 4 for every trade",
-     "k": 7341,
-     "win": 53.821,
-     "avg": -0.284,
-     "se": 0.129,
-     "aw": 4.018,
-     "al": -5.297,
-     "big": 4.877,
+     "k": 7017,
+     "win": 53.741,
+     "avg": -0.303,
+     "se": 0.136,
+     "aw": 4.035,
+     "al": -5.342,
+     "big": 5.045,
      "dim": 1,
      "e": [
-      -0.084,
-      -0.316,
-      -0.401
+      -0.1,
+      -0.358,
+      -0.398
      ]
     }
    ]
@@ -392,7 +926,7 @@
    "tag": "Mostly not predictable",
    "ok": 0,
    "q": "Each pair’s average trade in one year against the next, 2024 to 2025 and 2025 to 2026, with at least 3 trades in both. Checked before the year: correlation, how far the ratio had moved, its range, whether it trended, daily moves and band width.",
-   "a": "On the list, 57% of good pairs stayed good and 44% of bad ones turned good. On 600 year-to-year cases from other same-sector pairs it was 46% and 45%, so a good year told nothing about the next. Nothing measured beforehand separated the pairs that broke. During the year, 47% of their trades were stopped, against 22% for pairs that kept working.",
+   "a": "On the list, 56% of good pairs stayed good and 45% of bad ones turned good. On 569 year-to-year cases from other same-sector pairs it was 47% and 46%, so a good year told nothing about the next. Nothing measured beforehand separated the pairs that broke. During the year, 47% of their trades were stopped, against 22% for pairs that kept working.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -402,92 +936,92 @@
    "rows": [
     {
      "n": "Top 10 as of today",
-     "k": 182,
-     "win": 70.33,
-     "avg": 1.4,
-     "se": 0.249,
-     "aw": 3.272,
-     "al": -3.037,
+     "k": 179,
+     "win": 70.95,
+     "avg": 1.622,
+     "se": 0.266,
+     "aw": 3.567,
+     "al": -3.127,
      "big": 0,
      "e": [
-      1.654,
-      1.523,
-      1.085
+      2.264,
+      1.595,
+      1.135
      ]
     },
     {
      "n": "Top 10 as of end of 2024",
-     "k": 205,
-     "win": 62.927,
-     "avg": 0.817,
-     "se": 0.297,
-     "aw": 2.979,
-     "al": -2.852,
-     "big": 0.488,
+     "k": 206,
+     "win": 64.078,
+     "avg": 0.905,
+     "se": 0.289,
+     "aw": 3.063,
+     "al": -2.943,
+     "big": 0.485,
      "e": [
-      2.068,
-      0.407,
-      -0.048
+      2.233,
+      0.32,
+      0.125
      ]
     },
     {
      "n": "Top 10 as of end of 2025",
-     "k": 186,
-     "win": 68.817,
-     "avg": 1.313,
-     "se": 0.335,
-     "aw": 3.236,
-     "al": -2.933,
+     "k": 182,
+     "win": 69.231,
+     "avg": 1.524,
+     "se": 0.33,
+     "aw": 3.493,
+     "al": -2.907,
      "big": 0,
      "e": [
-      2.449,
-      1.388,
-      0.185
+      2.668,
+      1.547,
+      0.374
      ]
     },
     {
      "n": "Top 20 as of today",
-     "k": 359,
-     "win": 66.852,
-     "avg": 1.266,
-     "se": 0.237,
-     "aw": 3.398,
-     "al": -3.035,
+     "k": 357,
+     "win": 68.347,
+     "avg": 1.34,
+     "se": 0.235,
+     "aw": 3.388,
+     "al": -3.082,
      "big": 0,
      "e": [
-      1.713,
-      1.285,
-      0.906
+      1.962,
+      1.157,
+      1.044
      ]
     },
     {
      "n": "Top 20 as of end of 2024",
-     "k": 402,
-     "win": 59.95,
-     "avg": 0.607,
-     "se": 0.234,
-     "aw": 3.075,
-     "al": -3.088,
-     "big": 0.249,
+     "k": 403,
+     "win": 61.042,
+     "avg": 0.741,
+     "se": 0.227,
+     "aw": 3.189,
+     "al": -3.095,
+     "big": 0.248,
      "e": [
-      1.522,
-      0.255,
-      -0.008
+      1.698,
+      0.289,
+      0.183
      ]
     },
     {
      "n": "Top 20 as of end of 2025",
-     "k": 361,
-     "win": 65.374,
-     "avg": 1.159,
-     "se": 0.242,
-     "aw": 3.361,
-     "al": -2.999,
-     "big": 0,
+     "k": 360,
+     "win": 66.944,
+     "avg": 1.232,
+     "se": 0.219,
+     "aw": 3.345,
+     "al": -3.046,
+     "big": 0.556,
      "e": [
-      1.836,
-      1.371,
-      0.335
+      2.027,
+      1.359,
+      0.391
      ]
     }
    ]
@@ -498,7 +1032,7 @@
    "tag": "Mostly hindsight",
    "ok": 0,
    "q": "Each pair gets 1 to 10 from its finished trades. Green is 7 or more, amber 4 to 6, red 3 or less. First with scores from the whole history, then with only what was known before the year being tested.",
-   "a": "Chosen with hindsight, the ten best pairs made +1.40% a trade and were in profit every year. Chosen beforehand, the top ten made +0.41% in 2025 and +0.18% in 2026. Green pairs did slightly better than red ones in both years, here and in other same-sector pairs in 2026, but the gap is too small to rely on.",
+   "a": "Chosen with hindsight, the ten best pairs made +1.62% a trade and were in profit every year. Chosen beforehand, the top ten made +0.32% in 2025 and +0.37% in 2026. Green pairs did slightly better than red ones in both years, here and in other same-sector pairs in 2026, but the gap is too small to rely on.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -508,47 +1042,47 @@
    "rows": [
     {
      "n": "Hindsight: top 10",
-     "k": 182,
-     "win": 70.33,
-     "avg": 1.4,
-     "se": 0.249,
-     "aw": 3.272,
-     "al": -3.037,
+     "k": 179,
+     "win": 70.95,
+     "avg": 1.622,
+     "se": 0.266,
+     "aw": 3.567,
+     "al": -3.127,
      "big": 0,
      "e": [
-      1.654,
-      1.523,
-      1.085
+      2.264,
+      1.595,
+      1.135
      ]
     },
     {
      "n": "Hindsight: green",
-     "k": 578,
-     "win": 64.36,
-     "avg": 1.04,
-     "se": 0.177,
-     "aw": 3.332,
-     "al": -3.098,
-     "big": 0.173,
+     "k": 609,
+     "win": 64.86,
+     "avg": 1.094,
+     "se": 0.175,
+     "aw": 3.392,
+     "al": -3.146,
+     "big": 0.164,
      "e": [
-      1.216,
-      1.208,
-      0.742
+      1.333,
+      1.195,
+      0.816
      ]
     },
     {
      "n": "Hindsight: amber",
-     "k": 503,
-     "win": 52.883,
-     "avg": 0.028,
-     "se": 0.155,
-     "aw": 2.926,
-     "al": -3.225,
-     "big": 0.596,
+     "k": 548,
+     "win": 52.737,
+     "avg": 0.031,
+     "se": 0.163,
+     "aw": 3.026,
+     "al": -3.311,
+     "big": 0.912,
      "e": [
-      0.213,
-      -0.024,
-      -0.079
+      0.262,
+      0.015,
+      -0.142
      ]
     },
     {
@@ -568,46 +1102,46 @@
     },
     {
      "n": "Known at end of 2024, top 10",
-     "k": 69,
-     "win": 62.319,
-     "avg": 0.407,
-     "se": 0.403,
-     "aw": 2.582,
-     "al": -3.189,
-     "big": 1.449,
+     "k": 68,
+     "win": 63.235,
+     "avg": 0.32,
+     "se": 0.322,
+     "aw": 2.494,
+     "al": -3.42,
+     "big": 1.471,
      "e": [
       null,
-      0.407,
+      0.32,
       null
      ]
     },
     {
      "n": "Known at end of 2024, green",
-     "k": 130,
-     "win": 58.462,
-     "avg": 0.283,
-     "se": 0.372,
-     "aw": 2.872,
-     "al": -3.361,
-     "big": 0.769,
+     "k": 134,
+     "win": 58.955,
+     "avg": 0.289,
+     "se": 0.336,
+     "aw": 2.846,
+     "al": -3.384,
+     "big": 0.746,
      "e": [
       null,
-      0.283,
+      0.289,
       null
      ]
     },
     {
      "n": "Known at end of 2024, amber",
-     "k": 72,
-     "win": 48.611,
-     "avg": -0.204,
-     "se": 0.343,
-     "aw": 2.944,
-     "al": -3.182,
-     "big": 1.389,
+     "k": 76,
+     "win": 47.368,
+     "avg": -0.379,
+     "se": 0.356,
+     "aw": 2.935,
+     "al": -3.362,
+     "big": 1.316,
      "e": [
       null,
-      -0.204,
+      -0.379,
       null
      ]
     },
@@ -628,32 +1162,32 @@
     },
     {
      "n": "Known at end of 2025, top 10",
-     "k": 61,
-     "win": 54.098,
-     "avg": 0.185,
-     "se": 0.504,
-     "aw": 2.131,
-     "al": -2.109,
+     "k": 59,
+     "win": 54.237,
+     "avg": 0.374,
+     "se": 0.471,
+     "aw": 2.574,
+     "al": -2.234,
      "big": 0,
      "e": [
       null,
       null,
-      0.185
+      0.374
      ]
     },
     {
      "n": "Known at end of 2025, green",
-     "k": 207,
-     "win": 55.072,
-     "avg": 0.223,
-     "se": 0.292,
-     "aw": 2.708,
-     "al": -2.824,
-     "big": 0.483,
+     "k": 230,
+     "win": 55.217,
+     "avg": 0.208,
+     "se": 0.245,
+     "aw": 2.744,
+     "al": -2.92,
+     "big": 0.87,
      "e": [
       null,
       null,
-      0.223
+      0.208
      ]
     },
     {
@@ -673,49 +1207,49 @@
     },
     {
      "n": "Known at end of 2025, red",
-     "k": 105,
-     "win": 47.619,
-     "avg": -0.286,
-     "se": 0.363,
-     "aw": 2.922,
-     "al": -3.202,
-     "big": 0.952,
+     "k": 110,
+     "win": 48.182,
+     "avg": -0.179,
+     "se": 0.407,
+     "aw": 3.065,
+     "al": -3.194,
+     "big": 0.909,
      "e": [
       null,
       null,
-      -0.286
+      -0.179
      ]
     },
     {
      "n": "Other same-sector pairs, end of 2025, green",
-     "k": 684,
-     "win": 49.123,
-     "avg": -0.218,
-     "se": 0.285,
-     "aw": 3.962,
-     "al": -4.253,
-     "big": 3.07,
+     "k": 637,
+     "win": 49.608,
+     "avg": -0.174,
+     "se": 0.317,
+     "aw": 4.034,
+     "al": -4.316,
+     "big": 2.983,
      "dim": 1,
      "e": [
       null,
       null,
-      -0.218
+      -0.174
      ]
     },
     {
      "n": "Other same-sector pairs, end of 2025, red",
-     "k": 660,
-     "win": 47.879,
-     "avg": -0.381,
-     "se": 0.37,
-     "aw": 3.829,
-     "al": -4.25,
-     "big": 2.424,
+     "k": 624,
+     "win": 47.436,
+     "avg": -0.429,
+     "se": 0.363,
+     "aw": 3.881,
+     "al": -4.319,
+     "big": 2.564,
      "dim": 1,
      "e": [
       null,
       null,
-      -0.381
+      -0.429
      ]
     }
    ]
@@ -723,7 +1257,7 @@
   {
    "id": "list84",
    "t": "Large-cap banks added to the list",
-   "tag": "The page’s list now",
+   "tag": "Power equipment added since",
    "ok": 1,
    "q": "The live rule before and after all ten pairs of HDFC Bank, ICICI Bank, Axis Bank, Kotak Bank and SBI went on. Run with the stop at 3, the rule at the time.",
    "a": "The average goes from +0.03% to +0.09%. The pairs were added after seeing these results, so the old trades cannot show that it will help. They lost money in 2026.",
