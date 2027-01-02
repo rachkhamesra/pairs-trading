@@ -73,5 +73,15 @@
 {"a":"JINDALSTEL","b":"JSWSTEEL","sector":"Metals","corr2024":0.54,"picked":1},
 {"a":"HINDALCO","b":"NATIONALUM","sector":"Metals","corr2024":0.48,"picked":1},
 {"a":"ASHOKLEY","b":"SHRIRAMFIN","sector":"Autos","corr2024":0.18,"picked":1},
-{"a":"ASHOKLEY","b":"TMCV","sector":"Autos","picked":1,"watch":"TMCV joins F&O on 27 January 2027, subject to NSE’s eligibility check"}
+{"a":"ASHOKLEY","b":"TMCV","sector":"Autos","picked":1,"watch":"TMCV joins F&O on 27 January 2027, subject to NSE’s eligibility check"},
+{"a":"HDFCBANK","b":"ICICIBANK","sector":"Large-cap banks","corr2024":0.41,"picked":1},
+{"a":"HDFCBANK","b":"AXISBANK","sector":"Large-cap banks","corr2024":0.46,"picked":1},
+{"a":"HDFCBANK","b":"KOTAKBANK","sector":"Large-cap banks","corr2024":0.38,"picked":1},
+{"a":"HDFCBANK","b":"SBIN","sector":"Large-cap banks","corr2024":0.36,"picked":1},
+{"a":"ICICIBANK","b":"AXISBANK","sector":"Large-cap banks","corr2024":0.64,"picked":1},
+{"a":"ICICIBANK","b":"KOTAKBANK","sector":"Large-cap banks","corr2024":0.43,"picked":1},
+{"a":"ICICIBANK","b":"SBIN","sector":"Large-cap banks","corr2024":0.5,"picked":1},
+{"a":"AXISBANK","b":"KOTAKBANK","sector":"Large-cap banks","corr2024":0.29,"picked":1},
+{"a":"AXISBANK","b":"SBIN","sector":"Large-cap banks","corr2024":0.52,"picked":1},
+{"a":"KOTAKBANK","b":"SBIN","sector":"Large-cap banks","corr2024":0.25,"picked":1}
 ]

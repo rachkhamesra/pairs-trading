@@ -2,9 +2,216 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "list84",
+   "t": "Large-cap banks added to the list",
+   "tag": "The page’s list now",
+   "ok": 1,
+   "q": "The live rule before and after all ten pairs of HDFC Bank, ICICI Bank, Axis Bank, Kotak Bank and SBI went on.",
+   "a": "The average goes from +0.03% to +0.09%. The pairs were added after seeing these results, so the old trades cannot show that it will help. They lost money in 2026.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "74 pairs, before",
+     "k": 1251,
+     "win": 50.839,
+     "avg": 0.032,
+     "se": 0.129,
+     "aw": 3.021,
+     "al": -3.059,
+     "big": 0.48,
+     "e": [
+      0.214,
+      -0.059,
+      -0.015
+     ]
+    },
+    {
+     "n": "84 pairs, now",
+     "k": 1439,
+     "win": 51.633,
+     "avg": 0.089,
+     "se": 0.117,
+     "aw": 3.03,
+     "al": -3.05,
+     "big": 0.417,
+     "hi": 1,
+     "e": [
+      0.355,
+      0.037,
+      -0.067
+     ]
+    },
+    {
+     "n": "Added: HDFCBANK / ICICIBANK",
+     "k": 15,
+     "win": 80,
+     "avg": 1.039,
+     "se": 0.756,
+     "aw": 2.147,
+     "al": -3.394,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      1.115,
+      2.323,
+      -1.68
+     ]
+    },
+    {
+     "n": "Added: HDFCBANK / AXISBANK",
+     "k": 22,
+     "win": 63.636,
+     "avg": 1.719,
+     "se": 0.655,
+     "aw": 3.691,
+     "al": -1.734,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      2.379,
+      1.82,
+      0.609
+     ]
+    },
+    {
+     "n": "Added: HDFCBANK / KOTAKBANK",
+     "k": 20,
+     "win": 35,
+     "avg": -0.579,
+     "se": 1.058,
+     "aw": 4.723,
+     "al": -3.435,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      1.887,
+      -1.283,
+      -2.443
+     ]
+    },
+    {
+     "n": "Added: HDFCBANK / SBIN",
+     "k": 16,
+     "win": 62.5,
+     "avg": 1.553,
+     "se": 1.08,
+     "aw": 4.416,
+     "al": -3.219,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      2.013,
+      0.541,
+      1.719
+     ]
+    },
+    {
+     "n": "Added: ICICIBANK / AXISBANK",
+     "k": 18,
+     "win": 55.556,
+     "avg": -0.145,
+     "se": 0.575,
+     "aw": 2.082,
+     "al": -2.929,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.641,
+      -0.939,
+      -0.141
+     ]
+    },
+    {
+     "n": "Added: ICICIBANK / KOTAKBANK",
+     "k": 23,
+     "win": 47.826,
+     "avg": 0.024,
+     "se": 0.893,
+     "aw": 3.429,
+     "al": -3.097,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.404,
+      0.098,
+      -0.459
+     ]
+    },
+    {
+     "n": "Added: ICICIBANK / SBIN",
+     "k": 19,
+     "win": 68.421,
+     "avg": 0.962,
+     "se": 0.635,
+     "aw": 2.716,
+     "al": -2.838,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -0.353,
+      2.698,
+      0.165
+     ]
+    },
+    {
+     "n": "Added: AXISBANK / KOTAKBANK",
+     "k": 21,
+     "win": 57.143,
+     "avg": 0.169,
+     "se": 0.672,
+     "aw": 2.386,
+     "al": -2.788,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.411,
+      0.444,
+      -0.345
+     ]
+    },
+    {
+     "n": "Added: AXISBANK / SBIN",
+     "k": 17,
+     "win": 52.941,
+     "avg": -0.698,
+     "se": 1.008,
+     "aw": 2.164,
+     "al": -3.918,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.525,
+      -0.101,
+      -3.422
+     ]
+    },
+    {
+     "n": "Added: KOTAKBANK / SBIN",
+     "k": 17,
+     "win": 52.941,
+     "avg": 0.837,
+     "se": 0.838,
+     "aw": 3.74,
+     "al": -2.429,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      1.115,
+      1.749,
+      0.207
+     ]
+    }
+   ]
+  },
+  {
    "id": "banks",
    "t": "Banks: PSU, large-cap and mid-cap",
-   "tag": "Tested, not added",
+   "tag": "Large-cap pairs added",
    "ok": 0,
    "q": "The live rule on every pair inside each group. SBI is in both the PSU and the large-cap group. Bank of Maharashtra and Karur Vysya joined F&O only in the second half of 2026.",
    "a": "Large-cap banks did best at +0.47% a trade, but lost in 2026. The PSU pairs left off the list made −0.23%, against +0.20% for the ten on it. Mid-cap banks made −0.35%, with the largest single losses. No group is clearly different from zero.",
@@ -240,7 +447,7 @@
   {
    "id": "autos",
    "t": "Two-wheelers with two-wheelers, four-wheelers with four-wheelers",
-   "tag": "The page’s list now",
+   "tag": "Large-cap banks added since",
    "ok": 1,
    "q": "The live rule on every pair of TVS, Hero, Bajaj Auto and Eicher, and of Maruti, Mahindra and Hyundai. Hyundai has been in F&O only since April 2026.",
    "a": "The 8 new pairs average −0.42% a trade. The whole list goes from +0.08% to +0.03%.",

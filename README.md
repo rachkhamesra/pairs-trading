@@ -4,7 +4,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 
 ## The page
 - **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 24 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
-- **Pairs:** 74 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
+- **Pairs:** 84 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
 - **Trades:** a summary of every trade since January 2024 (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Rules:** the rules and their limits.
@@ -12,7 +12,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 ## Base rule
 Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. Trades that go with the ratio's own 50 EMA (buying above it, shorting below it) are held past the average, up to the far band 1.95 on the other side, with a stop at 4. Once such a trade has closed past the average, a trailing stop takes over: out at the next close after the ratio gives back 1 standard deviation (of the day it crossed) from its best close since. The stop is a ratio level set on the entry day, 3 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. A second tag says whether the 50 EMA is on the trade's side of the 100 EMA; it is only a filter on the page. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
 
-On the page's 74 pairs for 2024 to 2026 it makes +0.03% a trade (±0.13) over 1,251 trades. Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
+On the page's 84 pairs for 2024 to 2026 it makes +0.09% a trade (±0.12) over 1,439 trades. Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
 
 With that earlier stop, on the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587. The 30-day average filter in the earliest scripts and workbooks is no longer used. Settings are in `config/rules.json` and `config/pairs.json`.
 
@@ -54,4 +54,4 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
 
-Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself. `config/tested.json` names groups that are tested pair by pair without being on the list. `config/avoid.json` names the groups marked “Don’t trade”.
+Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added and `pairs_74.json` the one before the large-cap banks. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself. `config/tested.json` names groups that are tested pair by pair without being on the list. `config/avoid.json` names the groups marked “Don’t trade”.
