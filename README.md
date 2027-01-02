@@ -3,16 +3,18 @@
 Mean reversion in related pairs of NSE F&O stocks: a live page and the research behind it. Paper results only, not investment advice.
 
 ## The page
-- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 20 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
+- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 21 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
 - **Pairs:** 70 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 10 trades, the four charts and its trades. Filter by sector, year or trend; CSV download.
 - **Trades:** a summary of every trade since January 2024 (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. Trades are tagged as with or against the ratio's own 30 and 50 EMA; this is not a condition. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
+Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. The stop is a ratio level set on the entry day, 2.5 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. Trades are tagged as with or against the ratio's own 30 and 50 EMA; this is not a condition. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
 
-On the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587, and the 30 DMA layer, which helped on 20, did not help there. Settings are in `config/rules.json` and `config/pairs.json`.
+On the page's 70 pairs for 2024 to 2026 it makes −0.07% a trade (±0.11) over 1,132 trades. Until 2 January 2027 the stop followed the moving bands, which made +0.24% (±0.12) but let losses run past 20%.
+
+With that earlier stop, on the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587, and the 30 DMA layer, which helped on 20, did not help there. Settings are in `config/rules.json` and `config/pairs.json`.
 
 ## How it updates
 The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026: add its dates by hand after each quarter). The next announced date comes from the source page.
@@ -42,6 +44,8 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | No trades around results | `results_gap.js` | `verify14.py` |
 | Pairs by year, recent form, one-day jumps, 30 and 50 EMA of the ratio | `review.js` | `verify15.py` |
 | Stop trading pairs whose ratio keeps trending, and the 70-pair list | `trending.js` | `verify16.py` |
+| A stop level fixed on the entry day | `fixedstop.js` | `verify17.py` |
+| A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
 

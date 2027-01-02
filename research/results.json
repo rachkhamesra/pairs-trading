@@ -2,6 +2,160 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "fixedstop",
+   "t": "A stop level fixed on the day of entry",
+   "tag": "The page’s stop now",
+   "ok": 1,
+   "q": "The stop is a ratio level: the entry day’s average plus or minus 2.5 of that day’s standard deviations. It never moves. Before, it followed the moving bands, so a slow drift could keep losing without reaching it.",
+   "a": "It does what a stop should: no trade lost more than 10%, against 25 before. But the average trade falls from +0.24% to −0.07%, because half the trades are stopped and some of those would have come back.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Stop on the moving bands, 2.5",
+     "k": 1165,
+     "win": 59.571,
+     "avg": 0.24,
+     "se": 0.116,
+     "aw": 2.684,
+     "al": -3.362,
+     "big": 2.146,
+     "e": [
+      0.505,
+      0.37,
+      -0.066
+     ]
+    },
+    {
+     "n": "Fixed on entry day, 2.5",
+     "k": 1132,
+     "win": 46.908,
+     "avg": -0.07,
+     "se": 0.112,
+     "aw": 2.8,
+     "al": -2.606,
+     "big": 0,
+     "hi": 1,
+     "e": [
+      0.148,
+      -0.104,
+      -0.187
+     ]
+    },
+    {
+     "n": "Fixed on signal day, 2.5",
+     "k": 1325,
+     "win": 47.396,
+     "avg": -0.073,
+     "se": 0.094,
+     "aw": 2.251,
+     "al": -2.167,
+     "big": 0,
+     "e": [
+      0.141,
+      -0.198,
+      -0.095
+     ]
+    },
+    {
+     "n": "Fixed on entry day, 3",
+     "k": 1192,
+     "win": 51.51,
+     "avg": 0.037,
+     "se": 0.135,
+     "aw": 2.889,
+     "al": -2.994,
+     "big": 0.252,
+     "e": [
+      0.306,
+      -0.073,
+      -0.043
+     ]
+    },
+    {
+     "n": "Fixed on entry day, 3.5",
+     "k": 1187,
+     "win": 55.855,
+     "avg": 0.148,
+     "se": 0.133,
+     "aw": 2.975,
+     "al": -3.429,
+     "big": 0.674,
+     "e": [
+      0.361,
+      0.155,
+      -0.003
+     ]
+    },
+    {
+     "n": "Fixed on entry day, 4",
+     "k": 1170,
+     "win": 58.205,
+     "avg": 0.122,
+     "se": 0.126,
+     "aw": 2.946,
+     "al": -3.811,
+     "big": 1.624,
+     "e": [
+      0.293,
+      0.125,
+      0.004
+     ]
+    },
+    {
+     "n": "Fixed stop 2.5 and fixed target",
+     "k": 1071,
+     "win": 42.484,
+     "avg": -0.193,
+     "se": 0.125,
+     "aw": 3.397,
+     "al": -2.844,
+     "big": 0.187,
+     "e": [
+      -0.034,
+      -0.214,
+      -0.277
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Stop on the moving bands, 2.5",
+     "k": 7312,
+     "win": 55.375,
+     "avg": -0.333,
+     "se": 0.134,
+     "aw": 3.514,
+     "al": -5.107,
+     "big": 5.894,
+     "dim": 1,
+     "e": [
+      -0.215,
+      -0.314,
+      -0.443
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Fixed on entry day, 2.5",
+     "k": 7297,
+     "win": 43.347,
+     "avg": -0.316,
+     "se": 0.082,
+     "aw": 3.707,
+     "al": -3.393,
+     "big": 1.233,
+     "dim": 1,
+     "e": [
+      -0.231,
+      -0.327,
+      -0.367
+     ]
+    }
+   ]
+  },
+  {
    "id": "list70",
    "t": "Pair changes: IT split by size, BSE with Angel One",
    "tag": "The page’s list now",
