@@ -2,9 +2,344 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "trail",
+   "t": "A trailing stop once past the average",
+   "tag": "Live; safer, no clear gain",
+   "ok": 1,
+   "q": "When the ratio closes past its rolling average the trade is kept, and sold when the ratio gives back 1 standard deviation from its best close since. The size of that step is set on the day it crossed. Stop before that: 4 for trades with the 50 EMA, 3 for the rest.",
+   "a": "For trades with the 50 EMA it lifts holding on from −0.44% to −0.02% a trade, about level with selling at the average (+0.07%). Used on every trade it makes no clear difference: a lower hit rate with bigger wins.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "With the 50 EMA: sell at the average",
+     "k": 89,
+     "win": 55.056,
+     "avg": 0.069,
+     "se": 0.397,
+     "aw": 2.693,
+     "al": -3.146,
+     "big": 2.247,
+     "e": [
+      0.583,
+      -0.452,
+      0.357
+     ]
+    },
+    {
+     "n": "With the 50 EMA: far band, no trailing stop",
+     "k": 86,
+     "win": 41.86,
+     "avg": -0.435,
+     "se": 0.692,
+     "aw": 5.369,
+     "al": -4.614,
+     "big": 3.488,
+     "e": [
+      -1.036,
+      -0.396,
+      0.126
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 1 SD, out at the far band",
+     "k": 89,
+     "win": 44.944,
+     "avg": -0.018,
+     "se": 0.497,
+     "aw": 3.741,
+     "al": -3.087,
+     "big": 2.247,
+     "hi": 1,
+     "e": [
+      0.224,
+      -0.534,
+      0.558
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 1 SD, no far band exit",
+     "k": 89,
+     "win": 43.82,
+     "avg": 0.063,
+     "se": 0.545,
+     "aw": 4.078,
+     "al": -3.069,
+     "big": 2.247,
+     "e": [
+      0.03,
+      -0.452,
+      0.934
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 0.5 SD, out at the far band",
+     "k": 89,
+     "win": 48.315,
+     "avg": 0.11,
+     "se": 0.499,
+     "aw": 3.594,
+     "al": -3.147,
+     "big": 2.247,
+     "e": [
+      0.474,
+      -0.564,
+      0.809
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 1.5 SD, out at the far band",
+     "k": 87,
+     "win": 40.23,
+     "avg": -0.126,
+     "se": 0.478,
+     "aw": 4.13,
+     "al": -2.991,
+     "big": 2.299,
+     "e": [
+      0.164,
+      -0.583,
+      0.334
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 1 on the rolling SD",
+     "k": 89,
+     "win": 44.944,
+     "avg": -0.025,
+     "se": 0.497,
+     "aw": 3.715,
+     "al": -3.077,
+     "big": 2.247,
+     "e": [
+      0.099,
+      -0.534,
+      0.67
+     ]
+    },
+    {
+     "n": "With the 50 EMA: trail 1 on the Z-score",
+     "k": 89,
+     "win": 44.944,
+     "avg": -0.14,
+     "se": 0.481,
+     "aw": 3.529,
+     "al": -3.135,
+     "big": 2.247,
+     "e": [
+      0.075,
+      -0.728,
+      0.583
+     ]
+    },
+    {
+     "n": "With the 50 EMA: out 1 SD back past the average",
+     "k": 88,
+     "win": 39.773,
+     "avg": -0.189,
+     "se": 0.485,
+     "aw": 4.369,
+     "al": -3.199,
+     "big": 2.273,
+     "e": [
+      -0.088,
+      -0.572,
+      0.328
+     ]
+    },
+    {
+     "n": "Every trade: sell at the average",
+     "k": 1192,
+     "win": 51.846,
+     "avg": 0.053,
+     "se": 0.14,
+     "aw": 2.928,
+     "al": -3.041,
+     "big": 0.419,
+     "e": [
+      0.338,
+      -0.081,
+      -0.015
+     ]
+    },
+    {
+     "n": "Every trade: far band, no trailing stop",
+     "k": 959,
+     "win": 43.379,
+     "avg": 0.076,
+     "se": 0.189,
+     "aw": 5.113,
+     "al": -3.783,
+     "big": 1.147,
+     "e": [
+      0.386,
+      0.03,
+      -0.087
+     ]
+    },
+    {
+     "n": "Every trade: trail 1 SD, out at the far band",
+     "k": 1091,
+     "win": 45.646,
+     "avg": 0.064,
+     "se": 0.157,
+     "aw": 3.645,
+     "al": -2.943,
+     "big": 0.458,
+     "e": [
+      0.231,
+      -0.007,
+      0.015
+     ]
+    },
+    {
+     "n": "Every trade: trail 1 SD, no far band exit",
+     "k": 1064,
+     "win": 44.455,
+     "avg": 0.006,
+     "se": 0.162,
+     "aw": 3.631,
+     "al": -2.895,
+     "big": 0.47,
+     "e": [
+      0.096,
+      0.05,
+      -0.098
+     ]
+    },
+    {
+     "n": "Every trade: trail 0.5 SD, out at the far band",
+     "k": 1127,
+     "win": 47.915,
+     "avg": 0.083,
+     "se": 0.159,
+     "aw": 3.35,
+     "al": -2.922,
+     "big": 0.444,
+     "e": [
+      0.205,
+      -0.006,
+      0.082
+     ]
+    },
+    {
+     "n": "Every trade: trail 1.5 SD, out at the far band",
+     "k": 1067,
+     "win": 42.83,
+     "avg": 0.082,
+     "se": 0.161,
+     "aw": 4.087,
+     "al": -2.919,
+     "big": 0.469,
+     "e": [
+      -0.009,
+      0.042,
+      0.182
+     ]
+    },
+    {
+     "n": "Every trade: trail 1 on the rolling SD",
+     "k": 1100,
+     "win": 45.818,
+     "avg": 0.081,
+     "se": 0.166,
+     "aw": 3.618,
+     "al": -2.911,
+     "big": 0.545,
+     "e": [
+      0.309,
+      -0.029,
+      0.026
+     ]
+    },
+    {
+     "n": "Every trade: trail 1 on the Z-score",
+     "k": 1092,
+     "win": 45.696,
+     "avg": 0.091,
+     "se": 0.161,
+     "aw": 3.703,
+     "al": -2.949,
+     "big": 0.458,
+     "e": [
+      0.267,
+      0.014,
+      0.04
+     ]
+    },
+    {
+     "n": "Every trade: out 1 SD back past the average",
+     "k": 1059,
+     "win": 41.171,
+     "avg": 0.082,
+     "se": 0.16,
+     "aw": 4.407,
+     "al": -2.945,
+     "big": 0.567,
+     "e": [
+      0.031,
+      0.095,
+      0.105
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, with the 50 EMA: sell at the average",
+     "k": 562,
+     "win": 54.093,
+     "avg": -0.365,
+     "se": 0.255,
+     "aw": 3.571,
+     "al": -5.002,
+     "big": 3.915,
+     "dim": 1,
+     "e": [
+      -0.363,
+      -0.431,
+      -0.293
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, with the 50 EMA: far band, no trailing stop",
+     "k": 549,
+     "win": 44.627,
+     "avg": -0.106,
+     "se": 0.387,
+     "aw": 7.059,
+     "al": -5.881,
+     "big": 5.282,
+     "dim": 1,
+     "e": [
+      0.074,
+      -0.642,
+      0.299
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, with the 50 EMA: trail 1 SD, out at the far band",
+     "k": 560,
+     "win": 44.107,
+     "avg": -0.322,
+     "se": 0.273,
+     "aw": 5.224,
+     "al": -4.698,
+     "big": 4.286,
+     "dim": 1,
+     "e": [
+      -0.1,
+      -0.401,
+      -0.468
+     ]
+    }
+   ]
+  },
+  {
    "id": "trendhold",
    "t": "Holding trend trades to the far band",
-   "tag": "Live; no gain so far",
+   "tag": "Needed a trailing stop",
    "ok": 1,
    "q": "Trades with the ratio’s trend, held until the ratio is 1.95 standard deviations on the other side instead of selling at the average. With the 50 EMA: buying the ratio above it, or shorting below it. 50 and 100 EMA agree: the 50 EMA is above the 100 EMA when buying, or below when shorting. Stops are fixed on the entry day, at 3 or a wider 4.",
    "a": "With a stop at 3, holding took these trades from −0.05% to −0.86% each. A stop at 4 improves that to −0.44%, still behind selling at the average (+0.07%). There are only about 90 of them, so the whole rule barely changes. Where the 50 and 100 EMA agree, holding with a stop at 4 made +0.21%, but other same-sector pairs lost 0.26% on the same rule.",
@@ -31,7 +366,7 @@
      ]
     },
     {
-     "n": "The whole rule, 50 EMA trades to the far band with a stop at 4",
+     "n": "The whole rule, 50 EMA trades to the far band with a stop at 4, no trailing stop",
      "k": 1162,
      "win": 50.947,
      "avg": 0.033,
@@ -376,7 +711,7 @@
    "tag": "No sign of it",
    "ok": 0,
    "q": "The next trade of a pair, sorted by its form at the time. Won lately: 3 or more of its last 4 finished trades won. Improving or deteriorating: hit rate of the last 4 at least 25 points above or below all before, with the average trade moving the same way. Live rule. Strong record: 10 or more trades, 60% won, in profit.",
-   "a": "Pairs that had won 3 of their last 4 lost 0.29% on the next trade, and the rest made 0.06%. Improving pairs did no better than deteriorating ones, here or in other same-sector pairs. The form views describe the past; they do not pick the next winner.",
+   "a": "Pairs that had won 3 of their last 4 lost 0.29% on the next trade, and the rest made 0.07%. Improving pairs did no better than deteriorating ones, here or in other same-sector pairs. The form views describe the past; they do not pick the next winner.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -386,254 +721,254 @@
    "rows": [
     {
      "n": "3 or more of the last 4 won",
-     "k": 269,
-     "win": 50.929,
-     "avg": -0.288,
-     "se": 0.251,
-     "aw": 2.638,
-     "al": -3.325,
-     "big": 1.115,
+     "k": 278,
+     "win": 50.719,
+     "avg": -0.292,
+     "se": 0.223,
+     "aw": 2.604,
+     "al": -3.273,
+     "big": 1.079,
      "hi": 1,
      "e": [
-      1.05,
-      -0.787,
-      -0.141
+      0.556,
+      -0.691,
+      -0.151
      ]
     },
     {
      "n": "Not: 3 or more of the last 4 won",
-     "k": 613,
-     "win": 50.408,
-     "avg": 0.058,
-     "se": 0.167,
-     "aw": 2.935,
-     "al": -2.867,
-     "big": 0.326,
+     "k": 626,
+     "win": 50.319,
+     "avg": 0.071,
+     "se": 0.159,
+     "aw": 2.86,
+     "al": -2.754,
+     "big": 0.319,
      "e": [
-      0.458,
-      0.083,
-      -0.048
+      0.779,
+      -0.004,
+      -0.027
      ]
     },
     {
      "n": "Improving",
-     "k": 114,
-     "win": 52.632,
-     "avg": -0.091,
-     "se": 0.292,
-     "aw": 2.537,
-     "al": -3.011,
+     "k": 126,
+     "win": 53.175,
+     "avg": -0.132,
+     "se": 0.29,
+     "aw": 2.458,
+     "al": -3.075,
      "big": 0,
      "hi": 1,
      "e": [
       -3.743,
-      0.075,
-      -0.135
+      -0.053,
+      -0.136
      ]
     },
     {
      "n": "Not: improving",
-     "k": 494,
-     "win": 50.607,
-     "avg": -0.051,
-     "se": 0.207,
-     "aw": 2.697,
-     "al": -2.867,
-     "big": 0.405,
+     "k": 504,
+     "win": 50.198,
+     "avg": -0.047,
+     "se": 0.187,
+     "aw": 2.615,
+     "al": -2.73,
+     "big": 0.397,
      "e": [
-      null,
-      -0.385,
-      0.129
+      1.716,
+      -0.388,
+      0.135
      ]
     },
     {
      "n": "Deteriorating",
-     "k": 149,
-     "win": 51.007,
-     "avg": 0.112,
-     "se": 0.272,
-     "aw": 2.797,
-     "al": -2.683,
+     "k": 156,
+     "win": 50,
+     "avg": 0.137,
+     "se": 0.238,
+     "aw": 2.704,
+     "al": -2.43,
      "big": 0,
      "hi": 1,
      "e": [
-      null,
-      0.213,
-      0.038
+      1.68,
+      0.116,
+      0.135
      ]
     },
     {
      "n": "Not: deteriorating",
-     "k": 459,
-     "win": 50.98,
-     "avg": -0.114,
-     "se": 0.191,
-     "aw": 2.623,
-     "al": -2.961,
-     "big": 0.436,
+     "k": 474,
+     "win": 51.055,
+     "avg": -0.13,
+     "se": 0.182,
+     "aw": 2.543,
+     "al": -2.918,
+     "big": 0.422,
      "e": [
-      -3.743,
-      -0.51,
-      0.092
+      -0.995,
+      -0.49,
+      0.068
      ]
     },
     {
      "n": "60% hit rate over its history",
-     "k": 122,
-     "win": 55.738,
-     "avg": 0.073,
-     "se": 0.372,
-     "aw": 2.499,
-     "al": -2.981,
-     "big": 1.639,
+     "k": 119,
+     "win": 55.462,
+     "avg": 0.087,
+     "se": 0.371,
+     "aw": 2.486,
+     "al": -2.901,
+     "big": 1.681,
      "hi": 1,
      "e": [
       null,
-      -1.145,
-      0.419
+      -1.008,
+      0.408
      ]
     },
     {
      "n": "Not: 60% hit rate over its history",
-     "k": 353,
-     "win": 49.858,
-     "avg": -0.05,
-     "se": 0.174,
-     "aw": 2.66,
-     "al": -2.745,
+     "k": 377,
+     "win": 50.398,
+     "avg": -0.015,
+     "se": 0.159,
+     "aw": 2.601,
+     "al": -2.673,
      "big": 0,
      "e": [
       null,
-      -0.411,
-      0.077
+      -0.28,
+      0.092
      ]
     },
     {
      "n": "Other same-sector pairs: 3 or more of the last 4 won",
-     "k": 1462,
-     "win": 47.127,
-     "avg": -0.218,
-     "se": 0.14,
-     "aw": 3.907,
-     "al": -3.896,
-     "big": 1.436,
+     "k": 1488,
+     "win": 46.976,
+     "avg": -0.204,
+     "se": 0.153,
+     "aw": 3.885,
+     "al": -3.827,
+     "big": 1.613,
      "dim": 1,
      "e": [
-      -0.126,
-      -0.177,
-      -0.286
+      -0.04,
+      -0.101,
+      -0.354
      ]
     },
     {
      "n": "Other same-sector pairs: Not: 3 or more of the last 4 won",
-     "k": 3541,
-     "win": 47.077,
-     "avg": -0.338,
-     "se": 0.135,
-     "aw": 4.004,
-     "al": -4.2,
-     "big": 2.175,
+     "k": 3598,
+     "win": 46.943,
+     "avg": -0.341,
+     "se": 0.137,
+     "aw": 3.887,
+     "al": -4.082,
+     "big": 1.973,
      "dim": 1,
      "e": [
       -0.036,
-      -0.443,
-      -0.328
+      -0.426,
+      -0.351
      ]
     },
     {
      "n": "Other same-sector pairs: Improving",
-     "k": 712,
-     "win": 46.489,
-     "avg": -0.484,
-     "se": 0.226,
-     "aw": 3.78,
-     "al": -4.188,
-     "big": 2.247,
+     "k": 725,
+     "win": 45.793,
+     "avg": -0.507,
+     "se": 0.208,
+     "aw": 3.75,
+     "al": -4.104,
+     "big": 2.345,
      "dim": 1,
      "e": [
-      -0.284,
-      -0.468,
-      -0.495
+      0.718,
+      -0.47,
+      -0.545
      ]
     },
     {
      "n": "Other same-sector pairs: Not: improving",
-     "k": 2317,
-     "win": 47,
-     "avg": -0.282,
-     "se": 0.171,
-     "aw": 3.744,
-     "al": -3.852,
-     "big": 1.554,
+     "k": 2381,
+     "win": 47.039,
+     "avg": -0.263,
+     "se": 0.174,
+     "aw": 3.66,
+     "al": -3.747,
+     "big": 1.47,
      "dim": 1,
      "e": [
-      1.131,
-      -0.282,
-      -0.302
+      1.596,
+      -0.188,
+      -0.334
      ]
     },
     {
      "n": "Other same-sector pairs: Deteriorating",
-     "k": 739,
-     "win": 47.632,
-     "avg": -0.105,
-     "se": 0.262,
-     "aw": 4.006,
-     "al": -3.845,
-     "big": 1.488,
+     "k": 773,
+     "win": 48.124,
+     "avg": -0.041,
+     "se": 0.273,
+     "aw": 3.984,
+     "al": -3.776,
+     "big": 1.682,
      "dim": 1,
      "e": [
-      1.703,
-      0.105,
-      -0.282
+      2.511,
+      0.192,
+      -0.254
      ]
     },
     {
      "n": "Other same-sector pairs: Not: deteriorating",
-     "k": 2290,
-     "win": 46.638,
-     "avg": -0.401,
-     "se": 0.169,
-     "aw": 3.669,
-     "al": -3.959,
-     "big": 1.79,
+     "k": 2333,
+     "win": 46.292,
+     "avg": -0.412,
+     "se": 0.159,
+     "aw": 3.576,
+     "al": -3.85,
+     "big": 1.672,
      "dim": 1,
      "e": [
-      0.548,
-      -0.496,
-      -0.366
+      0.954,
+      -0.432,
+      -0.421
      ]
     },
     {
      "n": "Other same-sector pairs: 60% hit rate over its history",
-     "k": 526,
-     "win": 49.049,
-     "avg": -0.019,
-     "se": 0.252,
-     "aw": 3.859,
-     "al": -3.752,
-     "big": 1.711,
+     "k": 551,
+     "win": 49.728,
+     "avg": 0.03,
+     "se": 0.226,
+     "aw": 3.725,
+     "al": -3.626,
+     "big": 1.815,
      "dim": 1,
      "e": [
       -3.931,
-      0.386,
-      -0.198
+      0.539,
+      -0.216
      ]
     },
     {
      "n": "Other same-sector pairs: Not: 60% hit rate over its history",
-     "k": 1731,
-     "win": 45.581,
-     "avg": -0.392,
-     "se": 0.22,
-     "aw": 3.686,
-     "al": -3.808,
-     "big": 1.329,
+     "k": 1780,
+     "win": 45.225,
+     "avg": -0.403,
+     "se": 0.214,
+     "aw": 3.618,
+     "al": -3.723,
+     "big": 1.292,
      "dim": 1,
      "e": [
       -2.09,
-      -0.528,
-      -0.346
+      -0.465,
+      -0.38
      ]
     }
    ]

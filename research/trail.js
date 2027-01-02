@@ -1,0 +1,7 @@
+// Past the average: hold on with a tight trailing stop. Uses trendhold.js.
+const {go,cur,oth}=require('./trendhold.js'),{stat,diff}=require('./regime.js'),e5=c=>c.e50===true,k4=c=>e5(c)?4:3,f=(v,d=2)=>v==null||v!==v?'-':v.toFixed(d);
+const V=[['Sell at the average',()=>false,{}],['Far band, no trailing stop',()=>true,{}],['Trail 1 SD, out at the far band',()=>true,{trail:1}],['Trail 1 SD, no far band exit',()=>true,{trail:1,cap:false}],['Trail 0.5 SD, out at the far band',()=>true,{trail:.5}],['Trail 1.5 SD, out at the far band',()=>true,{trail:1.5}],['Trail 1 on the rolling SD',()=>true,{trail:1,mode:'roll'}],['Trail 1 on the Z-score',()=>true,{trail:1,mode:'z'}],['Out 1 SD back past the average',()=>true,{trail:1,mode:'avg'}]];
+// g: 'e50' only those trades; 'rule' the whole live rule, holding only those; 'all' every trade held
+const A=(g,h,o)=>g==='e50'?{only:e5,hold:h,stop:k4,...o}:g==='rule'?{hold:c=>h()&&e5(c),stop:k4,...o}:{hold:h,stop:k4,...o};
+module.exports={V,A,go,cur,oth};
+if(require.main===module)for(const [n,L] of [['70',cur],['OTHER',oth]])for(const g of ['e50','rule','all']){console.log('\n'+n,g);for(const [m,h,o] of V){const q=go(L,A(g,h,o)),s=stat(q),p=q.map(c=>c.p),sh=x=>f(q.filter(c=>c.how===x).length/q.length*100,0);console.log(m.padEnd(36),s.n,f(s.win,0)+'%',f(s.avg),'±'+f(s.se),'w',f(s.w,1),'l',f(s.l,1),'worst',f(Math.min(...p),1),'days',f(s.days,1),`far ${sh('target')} trail ${sh('trail')} stop ${sh('stopped')}`,'|',['2024','2025','2026'].map(y=>f(stat(q.filter(c=>c.y===y)).avg)).join(' '))}}

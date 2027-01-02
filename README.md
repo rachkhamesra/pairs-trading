@@ -10,9 +10,9 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. Trades that go with the ratio's own 50 EMA (buying above it, shorting below it) are held to the far band instead, 1.95 on the other side, with a stop at 4. The stop is a ratio level set on the entry day, 3 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. A second tag says whether the 50 EMA is on the trade's side of the 100 EMA; it is only a filter on the page. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
+Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. Trades that go with the ratio's own 50 EMA (buying above it, shorting below it) are held past the average, up to the far band 1.95 on the other side, with a stop at 4. Once such a trade has closed past the average, a trailing stop takes over: out at the next close after the ratio gives back 1 standard deviation (of the day it crossed) from its best close since. The stop is a ratio level set on the entry day, 3 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. A second tag says whether the 50 EMA is on the trade's side of the 100 EMA; it is only a filter on the page. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
 
-On the page's 70 pairs for 2024 to 2026 it makes +0.03% a trade (±0.15) over 1,162 trades. Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
+On the page's 70 pairs for 2024 to 2026 it makes +0.03% a trade (±0.14) over 1,184 trades. Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
 
 With that earlier stop, on the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587. The 30-day average filter in the earliest scripts and workbooks is no longer used. Settings are in `config/rules.json` and `config/pairs.json`.
 
@@ -46,6 +46,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Stop trading pairs whose ratio keeps trending, and the 70-pair list | `trending.js` | `verify16.py` |
 | A stop level fixed on the entry day | `fixedstop.js` | `verify17.py` |
 | Trend trades held to the far band, 50 over 100 EMA, recent form | `trendhold.js`, `form.js` | `verify18.py` |
+| Trailing stop once past the average | `trail.js` | `verify19.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
