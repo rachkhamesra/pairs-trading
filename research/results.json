@@ -2,6 +2,242 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "banks",
+   "t": "Banks: PSU, large-cap and mid-cap",
+   "tag": "Tested, not added",
+   "ok": 0,
+   "q": "The live rule on every pair inside each group. SBI is in both the PSU and the large-cap group. Bank of Maharashtra and Karur Vysya joined F&O only in the second half of 2026.",
+   "a": "Large-cap banks did best at +0.47% a trade, but lost in 2026. The PSU pairs left off the list made −0.23%, against +0.20% for the ten on it. Mid-cap banks made −0.35%, with the largest single losses. No group is clearly different from zero.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "PSU banks, all 28 pairs",
+     "k": 348,
+     "win": 50.575,
+     "avg": -0.023,
+     "se": 0.269,
+     "aw": 2.838,
+     "al": -2.951,
+     "big": 0.575,
+     "e": [
+      -0.469,
+      0.421,
+      -0.242
+     ]
+    },
+    {
+     "n": "PSU pairs on the list",
+     "k": 165,
+     "win": 50.303,
+     "avg": 0.205,
+     "se": 0.34,
+     "aw": 3.111,
+     "al": -2.737,
+     "big": 0.606,
+     "hi": 1,
+     "e": [
+      -0.559,
+      0.612,
+      0.028
+     ]
+    },
+    {
+     "n": "PSU pairs left out",
+     "k": 183,
+     "win": 50.82,
+     "avg": -0.228,
+     "se": 0.304,
+     "aw": 2.595,
+     "al": -3.145,
+     "big": 0.546,
+     "e": [
+      -0.409,
+      0.206,
+      -0.464
+     ]
+    },
+    {
+     "n": "PSU pairs with SBI",
+     "k": 109,
+     "win": 56.881,
+     "avg": 0.182,
+     "se": 0.392,
+     "aw": 2.635,
+     "al": -3.055,
+     "big": 0.917,
+     "dim": 1,
+     "e": [
+      -0.397,
+      1.358,
+      -0.399
+     ]
+    },
+    {
+     "n": "PSU pairs with Bank of India",
+     "k": 77,
+     "win": 45.455,
+     "avg": -0.595,
+     "se": 0.374,
+     "aw": 2.271,
+     "al": -2.983,
+     "big": 1.299,
+     "dim": 1,
+     "e": [
+      0.383,
+      -0.991,
+      -0.448
+     ]
+    },
+    {
+     "n": "Large-cap banks, all 10 pairs",
+     "k": 188,
+     "win": 56.915,
+     "avg": 0.472,
+     "se": 0.34,
+     "aw": 3.087,
+     "al": -2.982,
+     "big": 0,
+     "e": [
+      1.09,
+      0.759,
+      -0.444
+     ]
+    },
+    {
+     "n": "Large-cap pairs with HDFCBANK",
+     "k": 73,
+     "win": 58.904,
+     "avg": 0.913,
+     "se": 0.56,
+     "aw": 3.597,
+     "al": -2.934,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      1.91,
+      0.919,
+      -0.471
+     ]
+    },
+    {
+     "n": "Large-cap pairs with ICICIBANK",
+     "k": 75,
+     "win": 61.333,
+     "avg": 0.424,
+     "se": 0.424,
+     "aw": 2.6,
+     "al": -3.028,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.471,
+      1.197,
+      -0.334
+     ]
+    },
+    {
+     "n": "Large-cap pairs with AXISBANK",
+     "k": 78,
+     "win": 57.692,
+     "avg": 0.344,
+     "se": 0.408,
+     "aw": 2.68,
+     "al": -2.841,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      1.131,
+      0.381,
+      -0.543
+     ]
+    },
+    {
+     "n": "Large-cap pairs with KOTAKBANK",
+     "k": 81,
+     "win": 48.148,
+     "avg": 0.083,
+     "se": 0.448,
+     "aw": 3.412,
+     "al": -3.008,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.887,
+      0.116,
+      -0.718
+     ]
+    },
+    {
+     "n": "Large-cap pairs with SBIN",
+     "k": 69,
+     "win": 59.42,
+     "avg": 0.659,
+     "se": 0.457,
+     "aw": 3.234,
+     "al": -3.111,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.933,
+      1.184,
+      -0.095
+     ]
+    },
+    {
+     "n": "Mid-cap banks, all 36 pairs",
+     "k": 435,
+     "win": 45.287,
+     "avg": -0.352,
+     "se": 0.505,
+     "aw": 4.601,
+     "al": -4.452,
+     "big": 2.759,
+     "e": [
+      0.534,
+      -0.212,
+      -1.216
+     ]
+    },
+    {
+     "n": "Mid-cap pairs without IndusInd",
+     "k": 301,
+     "win": 50.498,
+     "avg": 0.305,
+     "se": 0.543,
+     "aw": 4.72,
+     "al": -4.199,
+     "big": 1.993,
+     "dim": 1,
+     "e": [
+      1.296,
+      0.605,
+      -0.87
+     ]
+    },
+    {
+     "n": "Mid-cap pairs with IndusInd",
+     "k": 134,
+     "win": 33.582,
+     "avg": -1.827,
+     "se": 0.697,
+     "aw": 4.199,
+     "al": -4.874,
+     "big": 4.478,
+     "dim": 1,
+     "e": [
+      -1.2,
+      -2.379,
+      -1.884
+     ]
+    }
+   ]
+  },
+  {
    "id": "autos",
    "t": "Two-wheelers with two-wheelers, four-wheelers with four-wheelers",
    "tag": "The page’s list now",

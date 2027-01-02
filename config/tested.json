@@ -1,0 +1,5 @@
+[
+ {"t": "PSU banks", "stocks": ["BANKBARODA", "CANBK", "PNB", "UNIONBANK", "INDIANB", "SBIN", "BANKINDIA", "MAHABANK"]},
+ {"t": "Large-cap banks", "stocks": ["HDFCBANK", "ICICIBANK", "AXISBANK", "KOTAKBANK", "SBIN"]},
+ {"t": "Mid-cap banks", "stocks": ["INDUSINDBK", "FEDERALBNK", "IDFCFIRSTB", "AUBANK", "YESBANK", "BANDHANBNK", "RBLBANK", "CUB", "KARURVYSYA"]}
+]
