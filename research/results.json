@@ -2,6 +2,234 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "score",
+   "t": "Picking the best pairs by score",
+   "tag": "Hindsight only",
+   "ok": 0,
+   "q": "Each pair gets 1 to 10 from its finished trades. Green is 7 or more, amber 4 to 6, red 3 or less. First with scores from the whole history, then with only what was known before the year being tested.",
+   "a": "Chosen with hindsight, the ten best pairs made +1.36% a trade and were in profit every year. Chosen beforehand, the top ten made +0.15% in 2025 and +0.03% in 2026. The score sums up the past; it did not find next year’s winners.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Hindsight: top 10",
+     "k": 175,
+     "win": 68.571,
+     "avg": 1.358,
+     "se": 0.27,
+     "aw": 3.291,
+     "al": -2.858,
+     "big": 0,
+     "e": [
+      1.934,
+      1.349,
+      0.898
+     ]
+    },
+    {
+     "n": "Hindsight: green",
+     "k": 594,
+     "win": 61.785,
+     "avg": 0.895,
+     "se": 0.118,
+     "aw": 3.147,
+     "al": -2.746,
+     "big": 0.168,
+     "e": [
+      1.255,
+      0.81,
+      0.705
+     ]
+    },
+    {
+     "n": "Hindsight: amber",
+     "k": 496,
+     "win": 48.992,
+     "avg": -0.066,
+     "se": 0.189,
+     "aw": 2.942,
+     "al": -2.956,
+     "big": 0.403,
+     "e": [
+      0.166,
+      -0.066,
+      -0.26
+     ]
+    },
+    {
+     "n": "Hindsight: red",
+     "k": 335,
+     "win": 37.313,
+     "avg": -1.093,
+     "se": 0.208,
+     "aw": 2.845,
+     "al": -3.436,
+     "big": 0.896,
+     "e": [
+      -0.888,
+      -1.175,
+      -1.177
+     ]
+    },
+    {
+     "n": "Known at end of 2024, top 10",
+     "k": 70,
+     "win": 52.857,
+     "avg": 0.147,
+     "se": 0.436,
+     "aw": 2.996,
+     "al": -3.046,
+     "big": 1.429,
+     "e": [
+      null,
+      0.147,
+      null
+     ]
+    },
+    {
+     "n": "Known at end of 2024, green",
+     "k": 143,
+     "win": 49.65,
+     "avg": -0.102,
+     "se": 0.405,
+     "aw": 2.778,
+     "al": -2.942,
+     "big": 0.699,
+     "e": [
+      null,
+      -0.102,
+      null
+     ]
+    },
+    {
+     "n": "Known at end of 2024, amber",
+     "k": 55,
+     "win": 54.545,
+     "avg": 0.034,
+     "se": 0.406,
+     "aw": 2.251,
+     "al": -2.626,
+     "big": 0,
+     "e": [
+      null,
+      0.034,
+      null
+     ]
+    },
+    {
+     "n": "Known at end of 2024, red",
+     "k": 80,
+     "win": 45,
+     "avg": -0.061,
+     "se": 0.408,
+     "aw": 3.466,
+     "al": -2.947,
+     "big": 1.25,
+     "e": [
+      null,
+      -0.061,
+      null
+     ]
+    },
+    {
+     "n": "Known at end of 2025, top 10",
+     "k": 57,
+     "win": 43.86,
+     "avg": 0.028,
+     "se": 0.668,
+     "aw": 2.891,
+     "al": -2.21,
+     "big": 1.754,
+     "e": [
+      null,
+      null,
+      0.028
+     ]
+    },
+    {
+     "n": "Known at end of 2025, green",
+     "k": 195,
+     "win": 52.308,
+     "avg": 0.085,
+     "se": 0.339,
+     "aw": 2.578,
+     "al": -2.648,
+     "big": 1.026,
+     "e": [
+      null,
+      null,
+      0.085
+     ]
+    },
+    {
+     "n": "Known at end of 2025, amber",
+     "k": 132,
+     "win": 56.818,
+     "avg": 0.181,
+     "se": 0.257,
+     "aw": 2.545,
+     "al": -2.929,
+     "big": 0,
+     "e": [
+      null,
+      null,
+      0.181
+     ]
+    },
+    {
+     "n": "Known at end of 2025, red",
+     "k": 121,
+     "win": 43.802,
+     "avg": -0.378,
+     "se": 0.279,
+     "aw": 2.664,
+     "al": -2.749,
+     "big": 0,
+     "e": [
+      null,
+      null,
+      -0.378
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, end of 2025, green",
+     "k": 600,
+     "win": 47.667,
+     "avg": -0.157,
+     "se": 0.28,
+     "aw": 3.926,
+     "al": -3.876,
+     "big": 2.167,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      -0.157
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, end of 2025, red",
+     "k": 750,
+     "win": 44.933,
+     "avg": -0.393,
+     "se": 0.393,
+     "aw": 3.89,
+     "al": -3.888,
+     "big": 1.333,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      -0.393
+     ]
+    }
+   ]
+  },
+  {
    "id": "list84",
    "t": "Large-cap banks added to the list",
    "tag": "The page’s list now",

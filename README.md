@@ -48,10 +48,11 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Trend trades held to the far band, 50 over 100 EMA, recent form | `trendhold.js`, `form.js` | `verify18.py` |
 | Trailing stop once past the average | `trail.js` | `verify19.py` |
 | The page's list now | `summary.js` | `verify20.py` |
-| Pairs marked “Don’t trade” | `config/avoid.json` | `verify21.py` |
+| Real estate and Eicher pairs | the page | `verify21.py` |
+| Score, and the best pairs with and without hindsight | `score.js` | `verify23.py` |
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.
 
-Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added and `pairs_74.json` the one before the large-cap banks. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself. `config/tested.json` names groups that are tested pair by pair without being on the list. `config/avoid.json` names the groups marked “Don’t trade”.
+Tests from before 2 January 2027's pair changes use the list as it first stood, in `research/pairs_72.json`. Tests from then until real estate and BSE / MCX came off use `research/pairs_70.json`; `pairs_66.json` is the list before the auto pairs were added and `pairs_74.json` the one before the large-cap banks. The page uses `config/pairs.json`. A pair marked `watch` there is left out until both stocks have F&O data, then starts by itself. `config/tested.json` names groups that are tested pair by pair without being on the list. Each pair gets a score from 1 to 10 (`score` in `lib/tests.js`).

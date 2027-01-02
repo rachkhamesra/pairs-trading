@@ -16,11 +16,9 @@ async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.te
   pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,f:x.picked||0,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:G(o.signal.e50),e:G(o.signal.cross),v:R4(o.signal.lv*1e3)/1e3}:null,skip:o.skip&&{z:R4(o.skip.z)}})}
  if(pairs.length<35)throw Error(`only ${pairs.length} of ${L.length} pairs have data; missing ${miss}`);
  const px={},fo={},gr={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];}
- // pairs that have not worked: the page runs the live rule on them and marks them wherever they appear
- const avoid=J('config/avoid.json').map(x=>{const q=x.sector?Object.keys(gr).filter(s=>gr[s]===x.sector).sort():0;return{t:x.t,why:x.why,L:(q?q.flatMap((a,i)=>q.slice(i+1).map(b=>[a,b])):x.with.map(b=>x.first?[x.stock,b]:[b,x.stock])).filter(([a,b])=>S[a]&&S[b])}});
  // groups tested pair by pair without being on the list; the page runs the live rule on them
  const tested=J('config/tested.json').map(x=>{const q=x.stocks.filter(s=>S[s]);return{t:x.t,L:q.flatMap((a,i)=>q.slice(i+1).map(b=>[a,b]))}});
- const data={dates:D.dates,from,r,pairs,px,fo,gr,res,next,miss,radar,avoid,tested,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+ const data={dates:D.dates,from,r,pairs,px,fo,gr,res,next,miss,radar,tested,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
  // the page runs the same rule files as this build
  const lib=`const LIB={};${[['sector_engine','SectorEngine'],['bands'],['tests']].map(([f])=>`(()=>{const module={exports:{}},require=f=>LIB[f.slice(2,-3)];${w(`lib/${f}.js`)}\nLIB.${f}=module.exports})();`).join('\n')}`.replace(/<\/script/g,'<\\/script');
  const out=w('web/page.html').replace('%%CSS%%',()=>w('web/page.css')).replace('%%DATA%%',()=>js(data)).replace('%%LIB%%',()=>lib).replace('%%JS%%',()=>w('web/page.js'));

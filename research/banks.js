@@ -1,6 +1,6 @@
 // Every pair inside three groups of banks, on the live rule. SBI is in both the PSU and the large-cap group.
 const {go}=require('./trendhold.js'),{stat}=require('./regime.js'),e=c=>c.e50===true,LIVE={hold:e,stop:c=>e(c)?4:3,trail:1};
-const [psu,large,mid]=require('../config/tested.json').map(x=>x.stocks),G={psu,large,mid};
+const [psu,large,mid]=require('../config/tested.json').filter(x=>/bank/i.test(x.t)).map(x=>x.stocks),G={psu,large,mid};
 // a pair already on the page's list keeps the order it has there
 const cfg=require('../config/pairs.json'),on=(a,b)=>cfg.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a),all=g=>G[g].flatMap((a,i)=>G[g].slice(i+1).map(b=>{const l=on(a,b);return{a:l?l.a:a,b:l?l.b:b,sector:g,listed:!!l}}));
 const run=L=>go(L,LIVE),flip=L=>L.map(x=>({...x,a:x.b,b:x.a}));

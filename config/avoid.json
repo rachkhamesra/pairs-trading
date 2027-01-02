@@ -1,5 +1,0 @@
-[
- {"t": "Real estate pairs", "sector": "Real estate", "why": "Every pair of the real estate stocks in F&O. None of them is on the list."},
- {"t": "Eicher Motors pairs", "stock": "EICHERMOT", "with": ["TVSMOTOR", "HEROMOTOCO", "BAJAJ-AUTO"], "why": "Kept on the list as a record, so their trades still count in the totals."},
- {"t": "IndusInd Bank pairs", "stock": "INDUSINDBK", "first": 1, "with": ["FEDERALBNK", "IDFCFIRSTB", "AUBANK", "YESBANK", "BANDHANBNK", "RBLBANK", "CUB", "KARURVYSYA"], "why": "Every pair of IndusInd with another mid-cap bank. None of them is on the list."}
-]
