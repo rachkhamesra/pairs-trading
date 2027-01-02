@@ -15,7 +15,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 The 2.95 band (stop at 4, `alt` in `config/rules.json`) lost money in testing, so it is a research view only. It is worked out in the browser with the same code, and the page goes back to 1.95 on reload.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. The stop is a ratio level set on the entry day, 3.5 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. The ratio's 50 and 100 EMA are labels and filters on the page; they do not change a trade. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
+Price ratio on 20-session bands. The signal is the first close 1.95 or more standard deviations from its average (skipped at 2.5 or more). Orders are spread over the next session: entry and exit are priced at each stock's volume-weighted average for that day (VWAP), the session after the signal, after the ratio closes back at the moving average, or after it closes past the stop. The stop is a ratio level set on the entry day, 3.5 of that day's standard deviations from that day's average, and it never moves. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. The ratio's 50 and 100 EMA are labels and filters on the page; they do not change a trade. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
 
 On the 99 pairs the list had on 2 January 2027 it made, for 2023 to 2026, +0.16% a trade (±0.10) over 2,059 trades. Until 2 January 2027 trades with the 50 EMA were held past the average to the far band (stop 4, trailing stop 1), which made +0.14%. That version is frozen in `research/band2.js`, and the Story and the older tests use it (`farStop` and `trail` in `config/rules.json` are kept only for it). Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
 
@@ -68,6 +68,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | One account with slots | `nav.js`, `lib/nav.js` | `verify32.py` |
 | 2023, a year the rules had not seen | `year2023.js` on `data_2023.json` (built by `data_2023.py` from NSE files) | `verify27.py` |
 | Sectors left off, power equipment and defence | `skipped.js` | `verify26.py` |
+| Orders spread over the next day (VWAP), how the page prices trades | `vwap.js` on `vwap.json` (built by `vwap.py` from NSE files) | `verify33.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 
 `summary.js` collects the figures for the Research tab into `results.json`.

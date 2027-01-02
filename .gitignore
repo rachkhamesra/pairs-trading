@@ -5,3 +5,4 @@ research/*.json
 !research/pairs_[0-9][0-9].json
 !research/data_2023.json
 __pycache__/
+!research/vwap.json

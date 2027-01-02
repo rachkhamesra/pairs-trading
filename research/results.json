@@ -306,12 +306,12 @@
  ],
  "now": {
   "n": 108,
-  "avg": 0.17279185743455672,
-  "se": 0.09368996071939814,
-  "lo": 0.9500605629721992,
-  "hi": 4.076288687345242,
-  "mid": 2.373593199047064,
-  "ten": 2.916660915514724
+  "avg": 0.2140794862280161,
+  "se": 0.0927784554811914,
+  "lo": 1.5596336275269795,
+  "hi": 4.555901875046553,
+  "mid": 3.100223613936315,
+  "ten": 3.3171912720661334
  },
  "simple": [
   0.15926609121988383,
@@ -329,6 +329,120 @@
   "−0.05%"
  ],
  "tests": [
+  {
+   "id": "vwap",
+   "t": "Orders spread over the next day (VWAP)",
+   "tag": "How the page prices trades now",
+   "ok": 1,
+   "q": "The signal still comes at a close. Instead of dealing at the next close, both stocks are bought and sold at their volume-weighted average price for that day, from NSE’s daily file. NSE does not publish a time-weighted average; the average of open, high, low and close, a rough stand-in for one, gave almost the same result.",
+   "a": "The average trade goes from +0.17% at the next close to +0.21%. Most of the gain is on the way in: ratios tend to start back during the day after the signal. The gap is small, but it is the more realistic price for an order worked through the day. Wider stops did not clearly beat 3.5 on either price.",
+   "per": "2023–26",
+   "h": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Next day’s VWAP (live rule)",
+     "k": 2202,
+     "win": 57.266,
+     "avg": 0.214,
+     "se": 0.093,
+     "aw": 3.086,
+     "al": -3.634,
+     "big": 0.908,
+     "hi": 1,
+     "e": [
+      0.03,
+      0.55,
+      0.24,
+      0.09
+     ]
+    },
+    {
+     "n": "Next close (before)",
+     "k": 2195,
+     "win": 55.672,
+     "avg": 0.173,
+     "se": 0.094,
+     "aw": 3.099,
+     "al": -3.502,
+     "big": 0.911,
+     "e": [
+      -0.01,
+      0.48,
+      0.23,
+      0.05
+     ]
+    },
+    {
+     "n": "VWAP, stop 4",
+     "k": 2159,
+     "win": 60.259,
+     "avg": 0.212,
+     "se": 0.095,
+     "aw": 3.026,
+     "al": -4.056,
+     "big": 1.528,
+     "e": [
+      0.05,
+      0.56,
+      0.21,
+      0.1
+     ]
+    },
+    {
+     "n": "Next close, stop 4",
+     "k": 2159,
+     "win": 58.175,
+     "avg": 0.168,
+     "se": 0.096,
+     "aw": 3.065,
+     "al": -3.862,
+     "big": 1.714,
+     "e": [
+      0.02,
+      0.46,
+      0.18,
+      0.06
+     ]
+    },
+    {
+     "n": "VWAP, stop 5",
+     "k": 2104,
+     "win": 63.878,
+     "avg": 0.239,
+     "se": 0.118,
+     "aw": 2.957,
+     "al": -4.568,
+     "big": 2.757,
+     "e": [
+      0.15,
+      0.67,
+      0.29,
+      -0.03
+     ]
+    },
+    {
+     "n": "Next close, stop 5",
+     "k": 2104,
+     "win": 61.312,
+     "avg": 0.181,
+     "se": 0.116,
+     "aw": 3.02,
+     "al": -4.318,
+     "big": 2.757,
+     "e": [
+      0.08,
+      0.58,
+      0.26,
+      -0.09
+     ]
+    }
+   ]
+  },
   {
    "id": "list108",
    "t": "Power utilities, Cummins and Godfrey Phillips added to the list",
