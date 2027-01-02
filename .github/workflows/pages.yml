@@ -2,12 +2,15 @@ name: Build and publish the page
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "50 16 * * 1-5"   # weekdays 10:20 PM IST, after the Daily Tape's last evening build
-    - cron: "20 2 * * *"      # 7:50 AM IST, in case the evening data came late
+  schedule:                    # GitHub often starts these hours late, so there are several. Each only adds what is new
+    - cron: "40 13 * * 1-5"    # weekdays 7:10 PM IST
+    - cron: "10 15 * * 1-5"    # 8:40 PM
+    - cron: "50 16 * * 1-5"    # 10:20 PM
+    - cron: "20 0 * * *"       # 5:50 AM every day
+    - cron: "20 2 * * *"       # 7:50 AM
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write              # the day's NSE data is saved in data/nse. That also keeps GitHub from switching the schedule off after 60 quiet days
   pages: write
   id-token: write
 concurrency:
@@ -24,7 +27,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node build.js
+      - name: Add new sessions from NSE
+        run: node update.js
+      - name: Build the page
+        run: node build.js
+      - name: Save the new data
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Data: NSE to $(ls data/nse | tail -1 | cut -c1-10)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::warning::the new data was not saved; the next run fetches it again"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

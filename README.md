@@ -24,9 +24,11 @@ With that earlier stop, on the earlier 40 pairs (picked on 2024 correlation) fro
 The 1 to 10 score describes a pair's finished trades and plays no part in a trade. Refusing scores under 4 was tried and dropped: see `research/minscore.js`.
 
 ## How it updates
-The page and the build share `lib/bands.js`, `lib/tests.js` and `lib/nav.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026: add its dates by hand after each quarter). The next announced date comes from the source page.
+The page and the build share `lib/bands.js`, `lib/tests.js` and `lib/nav.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). MCX's results dates up to 2026 are in `config/results_extra.json`, for the research scripts.
 
-`node build.js` reads prices and F&O membership from the published Daily Tape page and writes `site/`. GitHub Actions runs it on each push to `main`, on weekday evenings and every morning. If the source page is missing, locked or changed, the build fails and the last good page stays up. GitHub pauses scheduled runs in a public repository after 60 days without a commit; turn them back on in the Actions tab.
+**Where the data comes from.** NSE's own end-of-day files, and nothing else. `node update.js` saves each new session in `data/nse/` (closes, volume-weighted averages, F&O list, splits, bonuses, demergers and results meetings) and the newest notices from NSE's website feeds in `data/notices.json`. `data/seed.json` is the history up to 1 January 2027. `lib/nse.js` reads the files; `lib/history.js` joins the days, adjusts for splits, bonuses and demergers, and keeps the newest date for each results meeting. Special weekend sessions are left out.
+
+`node build.js` then writes `site/`. GitHub Actions does both on each push to `main`, three times on weekday evenings and twice every morning, and commits the new data. If more than three weekdays pass without a new session, the build fails, the last good page stays up and shows a warning. One-day moves of over 25% without a split or bonus notice are listed as warnings in the Actions log: check those by hand.
 
 First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the workflow once.
 

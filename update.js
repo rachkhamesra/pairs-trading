@@ -1,0 +1,13 @@
+// Saves every session NSE has published since the last one in data/nse, one small file a day, and the newest notices. Run before build.js; safe to run at any time.
+// If NSE cannot be reached, what is saved stays as it is and the build says so once the prices are too old.
+const fs=require('fs'),path=require('path'),nse=require('./lib/nse.js'),d=path.join(__dirname,'data'),q=path.join(d,'nse'),J=(f,z)=>{try{return JSON.parse(fs.readFileSync(path.join(d,f)))}catch(e){if(e.code==='ENOENT')return z;throw e}};
+(async()=>{fs.mkdirSync(q,{recursive:true});const have=fs.readdirSync(q).filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f)).map(f=>f.slice(0,10)).sort(),start=have.at(-1)||J('seed.json').asof,today=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10),L=[];for(let t=Date.parse(start)+864e5;t<=Date.parse(today);t+=864e5)L.push(new Date(t).toISOString().slice(0,10));
+ const got={},bad=[],one=async(x,late)=>{try{const r=await nse.day(x,late);if(r)got[x]=r}catch(e){bad.push(e.message)}},all=async(W,late)=>{const w=[...W];await Promise.all(Array.from({length:4},async()=>{while(w.length)await one(w.shift(),late)}))};
+ await all(L,false);const top=Object.keys(got).sort().at(-1);if(top)await all(L.filter(x=>x<top&&!got[x]),true);   // a session with a file missing waits only until the next one is out
+ // never leave a hole: if a day could not be read, later days wait for the next run
+ const fail=bad.length?L.find(x=>!got[x]&&bad.some(m=>m.includes(x.slice(8)+x.slice(5,7)+x.slice(0,4))||m.includes(x.replace(/-/g,''))||m.includes('PR'+x.slice(8)+x.slice(5,7)+x.slice(2,4)))):null;
+ const save=Object.keys(got).sort().filter(x=>!fail||x<fail);for(const x of save)fs.writeFileSync(path.join(q,x+'.json'),JSON.stringify(got[x]));
+ const day=n=>new Date(Date.parse(today)+n*864e5).toISOString().slice(0,10),add=(f,o)=>fs.writeFileSync(path.join(d,f),JSON.stringify(o).replace(/\],\[/g,'],\n['));
+ try{const n=await nse.notices(day(-10),day(120)),o=J('notices.json',{bm:[],ca:[]}),u=(a,b)=>[...new Map([...a,...b].map(x=>[x.join('|'),x])).values()].sort((x,y)=>x.join()<y.join()?-1:1);add('notices.json',{bm:u(o.bm,n.bm),ca:u(o.ca,n.ca)});console.log(`notices: ${n.bm.length} results meetings, ${n.ca.length} splits, bonuses and demergers`)}catch(e){bad.push(e.message)}
+ try{const r=await nse.renames();if(r.length)add('renames.json',r.filter(x=>x[2]>J('seed.json').asof))}catch(e){bad.push(e.message)}
+ console.log(save.length?'new sessions: '+save.join(', '):`no new session after ${start}`);for(const m of bad)console.log('::warning::'+m)})().catch(e=>{console.error(e);process.exit(1)});
