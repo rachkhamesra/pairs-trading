@@ -38,5 +38,6 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Other side, band spread, base | `wid.js`, `base.js` | `verify10.py` |
 | 30-session lookback | `summary.js` with `lib/bands.js` | `verify11.py` |
 | Current list against the earlier 40 | `summary.js` with `lib/bands.js` | `verify12.py` |
+| India VIX and Nifty 50 DMA regimes | `regime.js`, prices in `regime_index.csv` (NSE daily index files) | `verify13.py` |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.

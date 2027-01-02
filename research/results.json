@@ -2,6 +2,270 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "regime",
+   "t": "India VIX and the Nifty 50 DMA",
+   "tag": "Better below the 50 DMA; VIX no help",
+   "ok": 1,
+   "q": "The base version on the current list, split by India VIX (14) and Nifty against its 50 DMA at the close of the signal. Good and bad are the top and bottom 24 pairs by three-year total, so their averages are good and bad by construction; only the gap between regimes is informative.",
+   "a": "Trades did better with Nifty below its 50 DMA in all three years, and in other same-sector pairs too, but the gap on this list is within the margin of error. VIX above or below 14 made no reliable difference.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "All pairs, VIX above 14",
+     "k": 753,
+     "win": 56.972,
+     "avg": 0.004,
+     "se": 0.134,
+     "aw": 2.727,
+     "al": -3.602,
+     "big": 2.125,
+     "hi": 1,
+     "e": [
+      0.095,
+      0.02,
+      -0.067
+     ]
+    },
+    {
+     "n": "All pairs, VIX 14 or below",
+     "k": 891,
+     "win": 57.688,
+     "avg": 0.194,
+     "se": 0.145,
+     "aw": 2.887,
+     "al": -3.478,
+     "big": 2.469,
+     "hi": 1,
+     "e": [
+      0.746,
+      0.12,
+      -0.081
+     ]
+    },
+    {
+     "n": "All pairs, Nifty above 50 DMA",
+     "k": 940,
+     "win": 55.426,
+     "avg": -0.022,
+     "se": 0.131,
+     "aw": 2.741,
+     "al": -3.456,
+     "big": 2.021,
+     "hi": 1,
+     "e": [
+      0.256,
+      -0.119,
+      -0.225
+     ]
+    },
+    {
+     "n": "All pairs, Nifty below 50 DMA",
+     "k": 704,
+     "win": 59.943,
+     "avg": 0.278,
+     "se": 0.176,
+     "aw": 2.905,
+     "al": -3.653,
+     "big": 2.699,
+     "hi": 1,
+     "e": [
+      0.811,
+      0.409,
+      0.037
+     ]
+    },
+    {
+     "n": "Good pairs, VIX above 14",
+     "k": 263,
+     "win": 66.92,
+     "avg": 1.132,
+     "se": 0.272,
+     "aw": 3.072,
+     "al": -2.793,
+     "big": 0.76,
+     "e": [
+      0.736,
+      1.323,
+      1.278
+     ]
+    },
+    {
+     "n": "Good pairs, VIX 14 or below",
+     "k": 330,
+     "win": 65.455,
+     "avg": 0.863,
+     "se": 0.206,
+     "aw": 3.03,
+     "al": -3.242,
+     "big": 2.121,
+     "e": [
+      1.474,
+      0.787,
+      0.531
+     ]
+    },
+    {
+     "n": "Good pairs, Nifty above 50 DMA",
+     "k": 344,
+     "win": 63.953,
+     "avg": 0.906,
+     "se": 0.144,
+     "aw": 2.899,
+     "al": -2.629,
+     "big": 0.872,
+     "e": [
+      1.072,
+      0.829,
+      0.787
+     ]
+    },
+    {
+     "n": "Good pairs, Nifty below 50 DMA",
+     "k": 249,
+     "win": 69.076,
+     "avg": 1.088,
+     "se": 0.377,
+     "aw": 3.241,
+     "al": -3.721,
+     "big": 2.41,
+     "e": [
+      1.256,
+      1.18,
+      0.991
+     ]
+    },
+    {
+     "n": "Bad pairs, VIX above 14",
+     "k": 247,
+     "win": 45.749,
+     "avg": -1.079,
+     "se": 0.28,
+     "aw": 2.463,
+     "al": -4.065,
+     "big": 4.049,
+     "e": [
+      -0.191,
+      -1.843,
+      -1.337
+     ]
+    },
+    {
+     "n": "Bad pairs, VIX 14 or below",
+     "k": 258,
+     "win": 48.062,
+     "avg": -0.7,
+     "se": 0.193,
+     "aw": 2.671,
+     "al": -3.82,
+     "big": 3.488,
+     "e": [
+      -0.676,
+      -0.399,
+      -1.161
+     ]
+    },
+    {
+     "n": "Bad pairs, Nifty above 50 DMA",
+     "k": 281,
+     "win": 45.196,
+     "avg": -0.961,
+     "se": 0.24,
+     "aw": 2.694,
+     "al": -3.976,
+     "big": 3.915,
+     "e": [
+      -0.326,
+      -0.955,
+      -1.548
+     ]
+    },
+    {
+     "n": "Bad pairs, Nifty below 50 DMA",
+     "k": 224,
+     "win": 49.107,
+     "avg": -0.79,
+     "se": 0.328,
+     "aw": 2.431,
+     "al": -3.898,
+     "big": 3.571,
+     "e": [
+      -0.418,
+      -0.597,
+      -1.039
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, VIX above 14",
+     "k": 4723,
+     "win": 55.05,
+     "avg": -0.264,
+     "se": 0.162,
+     "aw": 3.866,
+     "al": -5.323,
+     "big": 6.5,
+     "dim": 1,
+     "e": [
+      0.015,
+      -0.345,
+      -0.42
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, VIX 14 or below",
+     "k": 5343,
+     "win": 54.67,
+     "avg": -0.299,
+     "se": 0.116,
+     "aw": 3.544,
+     "al": -4.934,
+     "big": 5.821,
+     "dim": 1,
+     "e": [
+      -0.371,
+      -0.307,
+      -0.237
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, Nifty above 50 DMA",
+     "k": 5724,
+     "win": 53.546,
+     "avg": -0.487,
+     "se": 0.149,
+     "aw": 3.567,
+     "al": -5.159,
+     "big": 6.412,
+     "dim": 1,
+     "e": [
+      -0.448,
+      -0.504,
+      -0.51
+     ]
+    },
+    {
+     "n": "Other same-sector pairs, Nifty below 50 DMA",
+     "k": 4342,
+     "win": 56.564,
+     "avg": -0.014,
+     "se": 0.113,
+     "aw": 3.856,
+     "al": -5.054,
+     "big": 5.781,
+     "dim": 1,
+     "e": [
+      0.545,
+      -0.039,
+      -0.203
+     ]
+    }
+   ]
+  },
+  {
    "id": "list",
    "t": "A list chosen on fundamentals",
    "tag": "Still about break-even",
