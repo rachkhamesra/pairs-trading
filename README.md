@@ -10,12 +10,12 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 - **Rules:** the rules and their limits.
 
 ## Base rule
-Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. The 30 DMA layer is a tag, not a condition.
+Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the average, or 2.5 or more away on the same side. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. The 30 DMA layer is a tag, not a condition.
 
 On the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587, and the 30 DMA layer, which helped on 20, did not help there. Settings are in `config/rules.json` and `config/pairs.json`.
 
 ## How it updates
-The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026).
+The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026: add its dates by hand after each quarter). The next announced date comes from the source page.
 
 `node build.js` reads prices and F&O membership from the published Daily Tape page and writes `site/`. GitHub Actions runs it on each push to `main`, on weekday evenings and every morning. If the source page is missing, locked or changed, the build fails and the last good page stays up. GitHub pauses scheduled runs in a public repository after 60 days without a commit; turn them back on in the Actions tab.
 
@@ -39,5 +39,6 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | 30-session lookback | `summary.js` with `lib/bands.js` | `verify11.py` |
 | Current list against the earlier 40 | `summary.js` with `lib/bands.js` | `verify12.py` |
 | India VIX and Nifty 50 DMA regimes | `regime.js`, prices in `regime_index.csv` (NSE daily index files) | `verify13.py` |
+| No trades around results | `results_gap.js` | `verify14.py` |
 
 `summary.js` collects the figures for the Tests tab into `results.json`.

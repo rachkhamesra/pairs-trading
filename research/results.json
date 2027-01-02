@@ -2,6 +2,182 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "gap",
+   "t": "No trades around results",
+   "tag": "A little better, not proven",
+   "ok": 1,
+   "q": "The base version on the current list, with no entry from 5 sessions before either company reports to 5 sessions after. Also tested: one side only, and closing open trades 5 sessions before results.",
+   "a": "The average trade rises from +0.11% to +0.19%, within the margin of error, and 2026 gets worse. Closing open trades early gives the gain back. Other same-sector pairs do not improve.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "No results rule",
+     "k": 1644,
+     "win": 57.36,
+     "avg": 0.107,
+     "se": 0.097,
+     "aw": 2.814,
+     "al": -3.536,
+     "big": 2.311,
+     "hi": 0,
+     "e": [
+      0.398,
+      0.088,
+      -0.074
+     ]
+    },
+    {
+     "n": "No entry 5 before to 5 after",
+     "k": 1197,
+     "win": 59.315,
+     "avg": 0.189,
+     "se": 0.123,
+     "aw": 2.691,
+     "al": -3.458,
+     "big": 2.256,
+     "hi": 1,
+     "e": [
+      0.54,
+      0.333,
+      -0.189
+     ]
+    },
+    {
+     "n": "Only the 5 before",
+     "k": 1389,
+     "win": 57.739,
+     "avg": 0.121,
+     "se": 0.116,
+     "aw": 2.711,
+     "al": -3.417,
+     "big": 2.376,
+     "hi": 0,
+     "e": [
+      0.439,
+      0.214,
+      -0.184
+     ]
+    },
+    {
+     "n": "Only the 5 after",
+     "k": 1393,
+     "win": 58.866,
+     "avg": 0.178,
+     "se": 0.106,
+     "aw": 2.765,
+     "al": -3.524,
+     "big": 2.225,
+     "hi": 0,
+     "e": [
+      0.453,
+      0.231,
+      -0.055
+     ]
+    },
+    {
+     "n": "Both sides, and close open trades 5 before",
+     "k": 1200,
+     "win": 55.917,
+     "avg": 0.084,
+     "se": 0.117,
+     "aw": 2.489,
+     "al": -2.967,
+     "big": 1.5,
+     "hi": 0,
+     "e": [
+      0.48,
+      0.101,
+      -0.209
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: No results rule",
+     "k": 9954,
+     "win": 54.872,
+     "avg": -0.286,
+     "se": 0.106,
+     "aw": 3.684,
+     "al": -5.115,
+     "big": 6.148,
+     "dim": 1,
+     "e": [
+      -0.187,
+      -0.312,
+      -0.333
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: No entry 5 before to 5 after",
+     "k": 7312,
+     "win": 55.375,
+     "avg": -0.333,
+     "se": 0.134,
+     "aw": 3.514,
+     "al": -5.107,
+     "big": 5.894,
+     "dim": 1,
+     "e": [
+      -0.215,
+      -0.314,
+      -0.443
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Only the 5 before",
+     "k": 8531,
+     "win": 54.882,
+     "avg": -0.344,
+     "se": 0.116,
+     "aw": 3.522,
+     "al": -5.047,
+     "big": 6.037,
+     "dim": 1,
+     "e": [
+      -0.307,
+      -0.315,
+      -0.402
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Only the 5 after",
+     "k": 8457,
+     "win": 55.362,
+     "avg": -0.279,
+     "se": 0.121,
+     "aw": 3.681,
+     "al": -5.19,
+     "big": 6.113,
+     "dim": 1,
+     "e": [
+      -0.106,
+      -0.289,
+      -0.394
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: Both sides, and close open trades 5 before",
+     "k": 7361,
+     "win": 52.805,
+     "avg": -0.33,
+     "se": 0.126,
+     "aw": 3.238,
+     "al": -4.323,
+     "big": 4.565,
+     "dim": 1,
+     "e": [
+      -0.235,
+      -0.381,
+      -0.351
+     ]
+    }
+   ]
+  },
+  {
    "id": "regime",
    "t": "India VIX and the Nifty 50 DMA",
    "tag": "Better below the 50 DMA; VIX no help",

@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // Builds site/ from the market data inside the Daily Tape page. node build.js [page.html or URL]
-const fs=require('fs'),path=require('path'),{run,stock,E}=require('./lib/bands.js'),J=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8')),r=J('config/rules.json'),L=J('config/pairs.json');
+const fs=require('fs'),path=require('path'),{run,calm,stock,E}=require('./lib/bands.js'),J=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8')),r=J('config/rules.json'),L=J('config/pairs.json');
 const part=(h,id)=>{const k=h.indexOf(`<script id="${id}"`);if(k<0)throw Error(`no "${id}" block: is the source page locked or changed?`);const a=h.indexOf('>',k)+1;return JSON.parse(h.slice(a,h.indexOf('</script>',a)))};
 async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.test(src)){const q=await fetch(src);if(!q.ok)throw Error(`source page: HTTP ${q.status}`);h=await q.text()}else h=fs.readFileSync(src,'utf8');
  const D=part(h,'data'),N=D.dates.length,from=D.dates.findIndex(d=>d>=r.from);if(from<60)throw Error('source history starts too late for the 2025 test');
  const X=part(h,'sector-data'),S={},miss=[],raw=s=>{const q=D.stocks[s];return q&&(typeof q.a==='string'?JSON.parse(q.a):q.a)};
  // every stock that has been in F&O, so the page can chart and test any two of them
  for(const s in D.stocks){const a=raw(s);if(a.oi&&a.oi.some(v=>v!=null))S[s]=stock(a)}for(const s of new Set(L.flatMap(x=>[x.a,x.b])))if(!S[s])miss.push(s);
- const R4=v=>v===v&&v!=null?+(+v).toFixed(4):null,pairs=[];for(const x of L){if(!S[x.a]||!S[x.b])continue;const o=run(S[x.a],S[x.b],r,from),k=c=>({t:c.t,i:c.i,x:c.x,s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:c.due?1:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.tag?1:0});
-  pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,f:x.picked||0,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:o.signal.tag?1:0}:null})}
+ // results as session numbers: past ones from the source, then the next announced one, counted on in weekdays (26 January is a holiday)
+ const extra=J('config/results_extra.json'),res={},next={},last=D.dates[N-1],ahead=d=>{let i=N-1;const q=new Date(last+'T00:00Z'),e=new Date(d+'T00:00Z');while(q<e){q.setUTCDate(q.getUTCDate()+1);if(q.getUTCDay()%6&&q.toISOString().slice(5,10)!=='01-26')i++}return e.getUTCDay()%6?i:i+1};
+ for(const s in S){const e=X.res?.[s]?.length?[...X.res[s]]:(extra[s]||[]).map(x=>D.dates.findIndex(d=>d>=x)).filter(t=>t>=0),n=D.stocks[s].result?.date;if(n>last){e.push(ahead(n));next[s]=n}if(e.length)res[s]=e}
+ const R4=v=>v===v&&v!=null?+(+v).toFixed(4):null,pairs=[];for(const x of L){if(!S[x.a]||!S[x.b])continue;const o=run(S[x.a],S[x.b],calm(r,res[x.a],res[x.b]),from),k=c=>({t:c.t,i:c.i,x:c.x,s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:c.due?1:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.tag?1:0});
+  pairs.push({a:x.a,b:x.b,g:x.sector,c:x.corr2024,f:x.picked||0,t:o.trades.map(k),sig:o.signal?{s:o.signal.s,z:R4(o.signal.z),w:R4(o.signal.w),g:o.signal.tag?1:0}:null,skip:o.skip&&{z:R4(o.skip.z)}})}
  if(pairs.length<35)throw Error(`only ${pairs.length} of ${L.length} pairs have data; missing ${miss}`);
- const extra=J('config/results_extra.json'),px={},fo={},gr={},res={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];const e=X.res?.[s]?.length?X.res[s]:extra[s]?.map(x=>D.dates.findIndex(d=>d>=x)).filter(t=>t>=0);if(e)res[s]=e}
- const data={dates:D.dates,from,r,pairs,px,fo,gr,res,miss,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+ const px={},fo={},gr={};for(const s of Object.keys(S).sort()){const q=S[s],f=[];px[s]=Array.from(q.c,v=>v===v?+v.toPrecision(8):null);for(let t=0;t<N;t++)if(E.inFo(q,t)){if(f.length&&f.at(-1)[1]===t-1)f.at(-1)[1]=t;else f.push([t,t])}fo[s]=f;if(X.groups?.[s])gr[s]=X.groups[s];}
+ const data={dates:D.dates,from,r,pairs,px,fo,gr,res,next,miss,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
  // the page runs the same rule files as this build
  const lib=`const LIB={};${[['sector_engine','SectorEngine'],['bands'],['tests']].map(([f])=>`(()=>{const module={exports:{}},require=f=>LIB[f.slice(2,-3)];${w(`lib/${f}.js`)}\nLIB.${f}=module.exports})();`).join('\n')}`.replace(/<\/script/g,'<\\/script');
  const out=w('web/page.html').replace('%%CSS%%',()=>w('web/page.css')).replace('%%DATA%%',()=>js(data)).replace('%%LIB%%',()=>lib).replace('%%JS%%',()=>w('web/page.js'));
