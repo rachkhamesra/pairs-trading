@@ -1,13 +1,13 @@
 {
  "asof": "2026-12-30",
  "story": {
-  "n": 1439,
+  "n": 1434,
   "pairs": 84,
-  "win": 51.633078526754694,
-  "avg": 0.09,
-  "se": 0.12,
-  "aw": 3.03,
-  "al": -3.05,
+  "win": 54.88145048814504,
+  "avg": 0.14,
+  "se": 0.11,
+  "aw": 3.09,
+  "al": -3.44,
   "stops": [
    [
     "Moving, 2.5",
@@ -50,9 +50,9 @@
   "band": [
    [
     "1.95",
-    0.09,
-    1439,
-    0.12
+    0.14,
+    1434,
+    0.11
    ],
    [
     "2.95",
@@ -63,116 +63,116 @@
   ],
   "sectors": [
    [
-    "Large-cap banks",
-    0.47,
-    "188 trades"
+    "Life insurance",
+    0.71,
+    "59 trades"
    ],
    [
     "Capital markets",
-    0.32,
-    "47 trades"
+    0.61,
+    "49 trades"
    ],
    [
-    "Life insurance",
-    0.25,
-    "60 trades"
+    "Large-cap banks",
+    0.37,
+    "191 trades"
    ],
    [
     "IT",
-    0.22,
-    "140 trades"
+    0.27,
+    "141 trades"
    ],
    [
     "PSU banks",
-    0.2,
-    "165 trades"
+    0.11,
+    "162 trades"
    ],
    [
     "Lenders",
-    0.01,
-    "109 trades"
-   ],
-   [
-    "Hospitals",
-    0,
-    "35 trades"
+    0.1,
+    "111 trades"
    ],
    [
     "Metals",
-    -0.05,
-    "69 trades"
+    0.06,
+    "71 trades"
    ],
    [
     "FMCG",
-    -0.06,
-    "388 trades"
+    0.04,
+    "380 trades"
    ],
    [
     "Capital goods",
-    -0.11,
-    "77 trades"
+    0.01,
+    "76 trades"
    ],
    [
     "Autos",
-    -0.12,
-    "161 trades"
+    -0.07,
+    "160 trades"
    ],
    [
     "Mid-cap banks (off the list)",
-    -0.35,
-    "435 trades"
+    -0.27,
+    "431 trades"
+   ],
+   [
+    "Hospitals",
+    -0.4,
+    "34 trades"
    ],
    [
     "Real estate (off the list)",
-    -0.61,
-    "223 trades"
+    -0.48,
+    "219 trades"
    ]
   ],
   "top": [
    [
     "2024",
-    14.25
+    14.27
    ],
    [
     "2025",
-    1.03
+    2.81
    ],
    [
     "2026",
-    -0.44
+    -0.32
    ]
   ],
   "top20": [
    [
     "2024",
-    10.78
+    10.5
    ],
    [
     "2025",
-    -0.54
+    1.75
    ],
    [
     "2026",
-    1.63
+    -0.05
    ]
   ],
   "rep": [
-   44,
-   44
+   46,
+   45
   ],
   "stp": [
-   55,
-   32
+   47,
+   22
   ]
  },
  "tests": [
   {
-   "id": "band295",
-   "t": "A wider band: in at 2.95, stop at 4",
-   "tag": "Few trades, no gain",
-   "ok": 0,
-   "q": "The page’s second band. A signal is the first close 2.95 or more standard deviations from the 20-session average. The stop is 4 of the entry day’s standard deviations for every trade. All else is as on the 1.95 band.",
-   "a": "It gives 220 trades in place of 1,439 and averages −0.06%, against +0.09%. Keeping the 1.95 band and moving every stop to 4 made +0.17%. None of these is clearly different from zero or from the others.",
+   "id": "stop35",
+   "t": "The fixed stop moved from 3 to 3.5",
+   "tag": "Live now; small gain",
+   "ok": 1,
+   "q": "The 1.95 band with the stop on the entry day at 3, 3.5 or 4 of that day’s standard deviations. Trades with the 50 EMA keep their stop at 4.",
+   "a": "The average trade goes from +0.09% to +0.14% and the hit rate from 52% to 55%. The price is bigger losses: 9 trades lost over 10%, against 6, and the worst lost 13.6%, against 11.7%. The gain is within the margin of error, and the choice was made after seeing these results.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -181,7 +181,7 @@
    ],
    "rows": [
     {
-     "n": "1.95 band (stop 3, or 4 with the 50 EMA)",
+     "n": "1.95 band, stop 3 (4 with the 50 EMA), the rule before",
      "k": 1439,
      "win": 51.633,
      "avg": 0.089,
@@ -193,6 +193,116 @@
       0.355,
       0.037,
       -0.067
+     ]
+    },
+    {
+     "n": "1.95 band (stop 3.5, or 4 with the 50 EMA)",
+     "k": 1434,
+     "win": 54.881,
+     "avg": 0.144,
+     "se": 0.114,
+     "aw": 3.093,
+     "al": -3.444,
+     "big": 0.628,
+     "hi": 1,
+     "e": [
+      0.3,
+      0.202,
+      -0.03
+     ]
+    },
+    {
+     "n": "1.95 band, stop 4 for every trade",
+     "k": 1412,
+     "win": 57.578,
+     "avg": 0.165,
+     "se": 0.114,
+     "aw": 3.051,
+     "al": -3.751,
+     "big": 1.346,
+     "e": [
+      0.269,
+      0.226,
+      0.029
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 1.95 band, stop 3 (4 with the 50 EMA), the rule before",
+     "k": 7582,
+     "win": 47.217,
+     "avg": -0.285,
+     "se": 0.096,
+     "aw": 4.046,
+     "al": -4.16,
+     "big": 2.269,
+     "dim": 1,
+     "e": [
+      -0.073,
+      -0.378,
+      -0.351
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 1.95 band (stop 3.5, or 4 with the 50 EMA)",
+     "k": 7470,
+     "win": 51.017,
+     "avg": -0.229,
+     "se": 0.115,
+     "aw": 4.064,
+     "al": -4.7,
+     "big": 3.588,
+     "dim": 1,
+     "e": [
+      -0.029,
+      -0.28,
+      -0.328
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 1.95 band, stop 4 for every trade",
+     "k": 7341,
+     "win": 53.821,
+     "avg": -0.284,
+     "se": 0.129,
+     "aw": 4.018,
+     "al": -5.297,
+     "big": 4.877,
+     "dim": 1,
+     "e": [
+      -0.084,
+      -0.316,
+      -0.401
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band295",
+   "t": "A wider band: in at 2.95, stop at 4",
+   "tag": "Few trades, no gain",
+   "ok": 0,
+   "q": "The page’s second band. A signal is the first close 2.95 or more standard deviations from the 20-session average. The stop is 4 of the entry day’s standard deviations for every trade. All else is as on the 1.95 band.",
+   "a": "It gives 220 trades in place of 1,434 and averages −0.06%, against +0.14%. Keeping the 1.95 band and moving every stop to 4 made +0.17%. None of these is clearly different from zero or from the others.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "1.95 band (stop 3.5, or 4 with the 50 EMA)",
+     "k": 1434,
+     "win": 54.881,
+     "avg": 0.144,
+     "se": 0.114,
+     "aw": 3.093,
+     "al": -3.444,
+     "big": 0.628,
+     "e": [
+      0.3,
+      0.202,
+      -0.03
      ]
     },
     {
@@ -227,19 +337,19 @@
      ]
     },
     {
-     "n": "Other same-sector pairs: 1.95 band (stop 3, or 4 with the 50 EMA)",
-     "k": 7582,
-     "win": 47.217,
-     "avg": -0.285,
-     "se": 0.096,
-     "aw": 4.046,
-     "al": -4.16,
-     "big": 2.269,
+     "n": "Other same-sector pairs: 1.95 band (stop 3.5, or 4 with the 50 EMA)",
+     "k": 7470,
+     "win": 51.017,
+     "avg": -0.229,
+     "se": 0.115,
+     "aw": 4.064,
+     "al": -4.7,
+     "big": 3.588,
      "dim": 1,
      "e": [
-      -0.073,
-      -0.378,
-      -0.351
+      -0.029,
+      -0.28,
+      -0.328
      ]
     },
     {
@@ -282,7 +392,7 @@
    "tag": "Mostly not predictable",
    "ok": 0,
    "q": "Each pair’s average trade in one year against the next, 2024 to 2025 and 2025 to 2026, with at least 3 trades in both. Checked before the year: correlation, how far the ratio had moved, its range, whether it trended, daily moves and band width.",
-   "a": "On the list, 59% of good pairs stayed good and 37% of bad ones turned good. On 601 year-to-year cases from other same-sector pairs it was 44% and 44%, so a good year told nothing about the next. Nothing measured beforehand separated the pairs that broke. During the year, 55% of their trades were stopped, against 32% for pairs that kept working.",
+   "a": "On the list, 57% of good pairs stayed good and 44% of bad ones turned good. On 600 year-to-year cases from other same-sector pairs it was 46% and 45%, so a good year told nothing about the next. Nothing measured beforehand separated the pairs that broke. During the year, 47% of their trades were stopped, against 22% for pairs that kept working.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -292,92 +402,92 @@
    "rows": [
     {
      "n": "Top 10 as of today",
-     "k": 175,
-     "win": 68.571,
-     "avg": 1.358,
-     "se": 0.27,
-     "aw": 3.291,
-     "al": -2.858,
+     "k": 182,
+     "win": 70.33,
+     "avg": 1.4,
+     "se": 0.249,
+     "aw": 3.272,
+     "al": -3.037,
      "big": 0,
      "e": [
-      1.934,
-      1.349,
-      0.898
+      1.654,
+      1.523,
+      1.085
      ]
     },
     {
      "n": "Top 10 as of end of 2024",
-     "k": 201,
-     "win": 59.204,
-     "avg": 0.738,
-     "se": 0.302,
-     "aw": 3.138,
-     "al": -2.744,
-     "big": 0.498,
+     "k": 205,
+     "win": 62.927,
+     "avg": 0.817,
+     "se": 0.297,
+     "aw": 2.979,
+     "al": -2.852,
+     "big": 0.488,
      "e": [
-      2.006,
-      0.147,
-      -0.073
+      2.068,
+      0.407,
+      -0.048
      ]
     },
     {
      "n": "Top 10 as of end of 2025",
-     "k": 177,
-     "win": 64.407,
-     "avg": 1.217,
-     "se": 0.318,
-     "aw": 3.337,
-     "al": -2.62,
-     "big": 0.565,
+     "k": 186,
+     "win": 68.817,
+     "avg": 1.313,
+     "se": 0.335,
+     "aw": 3.236,
+     "al": -2.933,
+     "big": 0,
      "e": [
-      2.44,
-      1.165,
-      0.028
+      2.449,
+      1.388,
+      0.185
      ]
     },
     {
      "n": "Top 20 as of today",
-     "k": 347,
-     "win": 66.282,
-     "avg": 1.194,
-     "se": 0.188,
-     "aw": 3.232,
-     "al": -2.811,
-     "big": 0.288,
+     "k": 359,
+     "win": 66.852,
+     "avg": 1.266,
+     "se": 0.237,
+     "aw": 3.398,
+     "al": -3.035,
+     "big": 0,
      "e": [
-      1.534,
-      1.176,
-      0.935
+      1.713,
+      1.285,
+      0.906
      ]
     },
     {
      "n": "Top 20 as of end of 2024",
-     "k": 408,
-     "win": 57.598,
-     "avg": 0.582,
-     "se": 0.25,
-     "aw": 3.043,
-     "al": -2.761,
-     "big": 0.245,
+     "k": 402,
+     "win": 59.95,
+     "avg": 0.607,
+     "se": 0.234,
+     "aw": 3.075,
+     "al": -3.088,
+     "big": 0.249,
      "e": [
-      1.519,
-      -0.078,
-      0.254
+      1.522,
+      0.255,
+      -0.008
      ]
     },
     {
      "n": "Top 20 as of end of 2025",
      "k": 361,
-     "win": 62.604,
-     "avg": 1.051,
-     "se": 0.222,
-     "aw": 3.314,
-     "al": -2.737,
-     "big": 0.277,
+     "win": 65.374,
+     "avg": 1.159,
+     "se": 0.242,
+     "aw": 3.361,
+     "al": -2.999,
+     "big": 0,
      "e": [
-      1.8,
-      1.197,
-      0.269
+      1.836,
+      1.371,
+      0.335
      ]
     }
    ]
@@ -385,10 +495,10 @@
   {
    "id": "score",
    "t": "Picking the best pairs by score",
-   "tag": "Hindsight only",
+   "tag": "Mostly hindsight",
    "ok": 0,
    "q": "Each pair gets 1 to 10 from its finished trades. Green is 7 or more, amber 4 to 6, red 3 or less. First with scores from the whole history, then with only what was known before the year being tested.",
-   "a": "Chosen with hindsight, the ten best pairs made +1.36% a trade and were in profit every year. Chosen beforehand, the top ten made +0.15% in 2025 and +0.03% in 2026. The score sums up the past; it did not find next year’s winners.",
+   "a": "Chosen with hindsight, the ten best pairs made +1.40% a trade and were in profit every year. Chosen beforehand, the top ten made +0.41% in 2025 and +0.18% in 2026. Green pairs did slightly better than red ones in both years, here and in other same-sector pairs in 2026, but the gap is too small to rely on.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -398,148 +508,163 @@
    "rows": [
     {
      "n": "Hindsight: top 10",
-     "k": 175,
-     "win": 68.571,
-     "avg": 1.358,
-     "se": 0.27,
-     "aw": 3.291,
-     "al": -2.858,
+     "k": 182,
+     "win": 70.33,
+     "avg": 1.4,
+     "se": 0.249,
+     "aw": 3.272,
+     "al": -3.037,
      "big": 0,
      "e": [
-      1.934,
-      1.349,
-      0.898
+      1.654,
+      1.523,
+      1.085
      ]
     },
     {
      "n": "Hindsight: green",
-     "k": 594,
-     "win": 61.785,
-     "avg": 0.895,
-     "se": 0.118,
-     "aw": 3.147,
-     "al": -2.746,
-     "big": 0.168,
+     "k": 578,
+     "win": 64.36,
+     "avg": 1.04,
+     "se": 0.177,
+     "aw": 3.332,
+     "al": -3.098,
+     "big": 0.173,
      "e": [
-      1.255,
-      0.81,
-      0.705
+      1.216,
+      1.208,
+      0.742
      ]
     },
     {
      "n": "Hindsight: amber",
-     "k": 496,
-     "win": 48.992,
-     "avg": -0.066,
-     "se": 0.189,
-     "aw": 2.942,
-     "al": -2.956,
-     "big": 0.403,
+     "k": 503,
+     "win": 52.883,
+     "avg": 0.028,
+     "se": 0.155,
+     "aw": 2.926,
+     "al": -3.225,
+     "big": 0.596,
      "e": [
-      0.166,
-      -0.066,
-      -0.26
+      0.213,
+      -0.024,
+      -0.079
      ]
     },
     {
      "n": "Hindsight: red",
-     "k": 335,
-     "win": 37.313,
-     "avg": -1.093,
-     "se": 0.208,
-     "aw": 2.845,
-     "al": -3.436,
-     "big": 0.896,
+     "k": 339,
+     "win": 41.298,
+     "avg": -1.199,
+     "se": 0.185,
+     "aw": 2.778,
+     "al": -3.997,
+     "big": 1.475,
      "e": [
-      -0.888,
-      -1.175,
-      -1.177
+      -1.173,
+      -1.18,
+      -1.237
      ]
     },
     {
      "n": "Known at end of 2024, top 10",
-     "k": 70,
-     "win": 52.857,
-     "avg": 0.147,
-     "se": 0.436,
-     "aw": 2.996,
-     "al": -3.046,
-     "big": 1.429,
+     "k": 69,
+     "win": 62.319,
+     "avg": 0.407,
+     "se": 0.403,
+     "aw": 2.582,
+     "al": -3.189,
+     "big": 1.449,
      "e": [
       null,
-      0.147,
+      0.407,
       null
      ]
     },
     {
      "n": "Known at end of 2024, green",
-     "k": 143,
-     "win": 49.65,
-     "avg": -0.102,
-     "se": 0.405,
-     "aw": 2.778,
-     "al": -2.942,
-     "big": 0.699,
+     "k": 130,
+     "win": 58.462,
+     "avg": 0.283,
+     "se": 0.372,
+     "aw": 2.872,
+     "al": -3.361,
+     "big": 0.769,
      "e": [
       null,
-      -0.102,
+      0.283,
       null
      ]
     },
     {
      "n": "Known at end of 2024, amber",
-     "k": 55,
-     "win": 54.545,
-     "avg": 0.034,
-     "se": 0.406,
-     "aw": 2.251,
-     "al": -2.626,
-     "big": 0,
+     "k": 72,
+     "win": 48.611,
+     "avg": -0.204,
+     "se": 0.343,
+     "aw": 2.944,
+     "al": -3.182,
+     "big": 1.389,
      "e": [
       null,
-      0.034,
+      -0.204,
       null
      ]
     },
     {
      "n": "Known at end of 2024, red",
-     "k": 80,
-     "win": 45,
-     "avg": -0.061,
-     "se": 0.408,
-     "aw": 3.466,
-     "al": -2.947,
-     "big": 1.25,
+     "k": 66,
+     "win": 50,
+     "avg": -0.234,
+     "se": 0.433,
+     "aw": 3.065,
+     "al": -3.533,
+     "big": 1.515,
      "e": [
       null,
-      -0.061,
+      -0.234,
       null
      ]
     },
     {
      "n": "Known at end of 2025, top 10",
-     "k": 57,
-     "win": 43.86,
-     "avg": 0.028,
-     "se": 0.668,
-     "aw": 2.891,
-     "al": -2.21,
-     "big": 1.754,
+     "k": 61,
+     "win": 54.098,
+     "avg": 0.185,
+     "se": 0.504,
+     "aw": 2.131,
+     "al": -2.109,
+     "big": 0,
      "e": [
       null,
       null,
-      0.028
+      0.185
      ]
     },
     {
      "n": "Known at end of 2025, green",
-     "k": 195,
-     "win": 52.308,
+     "k": 207,
+     "win": 55.072,
+     "avg": 0.223,
+     "se": 0.292,
+     "aw": 2.708,
+     "al": -2.824,
+     "big": 0.483,
+     "e": [
+      null,
+      null,
+      0.223
+     ]
+    },
+    {
+     "n": "Known at end of 2025, amber",
+     "k": 140,
+     "win": 56.429,
      "avg": 0.085,
-     "se": 0.339,
-     "aw": 2.578,
-     "al": -2.648,
-     "big": 1.026,
+     "se": 0.216,
+     "aw": 2.447,
+     "al": -2.975,
+     "big": 0,
      "e": [
       null,
       null,
@@ -547,65 +672,50 @@
      ]
     },
     {
-     "n": "Known at end of 2025, amber",
-     "k": 132,
-     "win": 56.818,
-     "avg": 0.181,
-     "se": 0.257,
-     "aw": 2.545,
-     "al": -2.929,
-     "big": 0,
-     "e": [
-      null,
-      null,
-      0.181
-     ]
-    },
-    {
      "n": "Known at end of 2025, red",
-     "k": 121,
-     "win": 43.802,
-     "avg": -0.378,
-     "se": 0.279,
-     "aw": 2.664,
-     "al": -2.749,
-     "big": 0,
+     "k": 105,
+     "win": 47.619,
+     "avg": -0.286,
+     "se": 0.363,
+     "aw": 2.922,
+     "al": -3.202,
+     "big": 0.952,
      "e": [
       null,
       null,
-      -0.378
+      -0.286
      ]
     },
     {
      "n": "Other same-sector pairs, end of 2025, green",
-     "k": 600,
-     "win": 47.667,
-     "avg": -0.157,
-     "se": 0.28,
-     "aw": 3.926,
-     "al": -3.876,
-     "big": 2.167,
+     "k": 684,
+     "win": 49.123,
+     "avg": -0.218,
+     "se": 0.285,
+     "aw": 3.962,
+     "al": -4.253,
+     "big": 3.07,
      "dim": 1,
      "e": [
       null,
       null,
-      -0.157
+      -0.218
      ]
     },
     {
      "n": "Other same-sector pairs, end of 2025, red",
-     "k": 750,
-     "win": 44.933,
-     "avg": -0.393,
-     "se": 0.393,
-     "aw": 3.89,
-     "al": -3.888,
-     "big": 1.333,
+     "k": 660,
+     "win": 47.879,
+     "avg": -0.381,
+     "se": 0.37,
+     "aw": 3.829,
+     "al": -4.25,
+     "big": 2.424,
      "dim": 1,
      "e": [
       null,
       null,
-      -0.393
+      -0.381
      ]
     }
    ]
@@ -615,7 +725,7 @@
    "t": "Large-cap banks added to the list",
    "tag": "The page’s list now",
    "ok": 1,
-   "q": "The live rule before and after all ten pairs of HDFC Bank, ICICI Bank, Axis Bank, Kotak Bank and SBI went on.",
+   "q": "The live rule before and after all ten pairs of HDFC Bank, ICICI Bank, Axis Bank, Kotak Bank and SBI went on. Run with the stop at 3, the rule at the time.",
    "a": "The average goes from +0.03% to +0.09%. The pairs were added after seeing these results, so the old trades cannot show that it will help. They lost money in 2026.",
    "per": "2024–26",
    "h": [
@@ -822,7 +932,7 @@
    "t": "Banks: PSU, large-cap and mid-cap",
    "tag": "Large-cap pairs added",
    "ok": 0,
-   "q": "The live rule on every pair inside each group. SBI is in both the PSU and the large-cap group. Bank of Maharashtra and Karur Vysya joined F&O only in the second half of 2026.",
+   "q": "The live rule on every pair inside each group. SBI is in both the PSU and the large-cap group. Bank of Maharashtra and Karur Vysya joined F&O only in the second half of 2026. Run with the stop at 3, the rule at the time.",
    "a": "Large-cap banks did best at +0.47% a trade, but lost in 2026. The PSU pairs left off the list made −0.23%, against +0.20% for the ten on it. Mid-cap banks made −0.35%, with the largest single losses. No group is clearly different from zero.",
    "per": "2024–26",
    "h": [
@@ -1058,7 +1168,7 @@
    "t": "Two-wheelers with two-wheelers, four-wheelers with four-wheelers",
    "tag": "Large-cap banks added since",
    "ok": 1,
-   "q": "The live rule on every pair of TVS, Hero, Bajaj Auto and Eicher, and of Maruti, Mahindra and Hyundai. Hyundai has been in F&O only since April 2026.",
+   "q": "The live rule on every pair of TVS, Hero, Bajaj Auto and Eicher, and of Maruti, Mahindra and Hyundai. Hyundai has been in F&O only since April 2026. Run with the stop at 3, the rule at the time.",
    "a": "The 8 new pairs average −0.42% a trade. The whole list goes from +0.08% to +0.03%.",
    "per": "2024–26",
    "h": [
@@ -1279,7 +1389,7 @@
    "t": "Pair changes: no real estate, no BSE with MCX",
    "tag": "Autos added since",
    "ok": 1,
-   "q": "The live rule on the list before and after BSE / MCX, LODHA / OBEROIRLTY, GODREJPROP / PRESTIGE, DLF / OBEROIRLTY came off.",
+   "q": "The live rule on the list before and after BSE / MCX, LODHA / OBEROIRLTY, GODREJPROP / PRESTIGE, DLF / OBEROIRLTY came off. Run with the stop at 3, the rule at the time.",
    "a": "The average goes from +0.03% to +0.08%. The change was made after seeing the results, so the old trades cannot show that it will help.",
    "per": "2024–26",
    "h": [
@@ -1388,9 +1498,9 @@
   {
    "id": "trail",
    "t": "A trailing stop once past the average",
-   "tag": "Live; safer, no clear gain",
+   "tag": "Safer, no clear gain",
    "ok": 1,
-   "q": "When the ratio closes past its rolling average the trade is kept, and sold when the ratio gives back 1 standard deviation from its best close since. The size of that step is set on the day it crossed. Stop before that: 4 for trades with the 50 EMA, 3 for the rest.",
+   "q": "When the ratio closes past its rolling average the trade is kept, and sold when the ratio gives back 1 standard deviation from its best close since. The size of that step is set on the day it crossed. Stop before that: 4 for trades with the 50 EMA, 3 for the rest. Run with the stop at 3, the rule at the time.",
    "a": "For trades with the 50 EMA it lifts holding on from −0.44% to −0.02% a trade, about level with selling at the average (+0.07%). Used on every trade it makes no clear difference: a lower hit rate with bigger wins.",
    "per": "2024–26",
    "h": [
@@ -2094,7 +2204,7 @@
    "t": "Do recent winners keep winning?",
    "tag": "No sign of it",
    "ok": 0,
-   "q": "The next trade of a pair, sorted by its form at the time. Won lately: 3 or more of its last 4 finished trades won. Improving or deteriorating: hit rate of the last 4 at least 25 points above or below all before, with the average trade moving the same way. Live rule. Strong record: 10 or more trades, 60% won, in profit.",
+   "q": "The next trade of a pair, sorted by its form at the time. Won lately: 3 or more of its last 4 finished trades won. Improving or deteriorating: hit rate of the last 4 at least 25 points above or below all before, with the average trade moving the same way. Live rule. Strong record: 10 or more trades, 60% won, in profit. Run with the stop at 3, the rule at the time.",
    "a": "Pairs that had won 3 of their last 4 lost 0.29% on the next trade, and the rest made 0.07%. Improving pairs did no better than deteriorating ones, here or in other same-sector pairs. The form views describe the past; they do not pick the next winner.",
    "per": "2024–26",
    "h": [

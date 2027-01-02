@@ -41,7 +41,7 @@ def count(only,far,stop,trail=0):
     return pd.DataFrame(O,columns=['k','t','end','open','p','y','xd','done'])
 def show(n,T): print(n,len(T),f'won {(T.p>0).mean():.0%}',round(T.p.mean(),3),'worst',round(T.p.min(),1),'over 10:',(T.p<-10).sum())
 yes,no=lambda a,b:True,lambda a,b:False
-e,four=lambda a,b:a,lambda a,b:4 if a else 3
+e,four=lambda a,b:a,lambda a,b:4 if a else 3.5
 live=count(yes,e,four,1); show('live rule',live)
 import math
 def pts(t):
