@@ -50,6 +50,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | The page's list now | `summary.js` | `verify20.py` |
 | Real estate and Eicher pairs | the page | `verify21.py` |
 | Score, and the best pairs with and without hindsight | `score.js` | `verify23.py` |
+| Why pairs stop working, or start | `breaks.js` | `verify24.py` |
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 

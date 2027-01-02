@@ -2,6 +2,112 @@
  "asof": "2026-12-30",
  "tests": [
   {
+   "id": "breaks",
+   "t": "Why pairs stop working, or start",
+   "tag": "Mostly not predictable",
+   "ok": 0,
+   "q": "Each pair’s average trade in one year against the next, 2024 to 2025 and 2025 to 2026, with at least 3 trades in both. Checked before the year: correlation, how far the ratio had moved, its range, whether it trended, daily moves and band width.",
+   "a": "On the list, 59% of good pairs stayed good and 37% of bad ones turned good. On 601 year-to-year cases from other same-sector pairs it was 44% and 44%, so a good year told nothing about the next. Nothing measured beforehand separated the pairs that broke. During the year, 55% of their trades were stopped, against 32% for pairs that kept working.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Top 10 as of today",
+     "k": 175,
+     "win": 68.571,
+     "avg": 1.358,
+     "se": 0.27,
+     "aw": 3.291,
+     "al": -2.858,
+     "big": 0,
+     "e": [
+      1.934,
+      1.349,
+      0.898
+     ]
+    },
+    {
+     "n": "Top 10 as of end of 2024",
+     "k": 201,
+     "win": 59.204,
+     "avg": 0.738,
+     "se": 0.302,
+     "aw": 3.138,
+     "al": -2.744,
+     "big": 0.498,
+     "e": [
+      2.006,
+      0.147,
+      -0.073
+     ]
+    },
+    {
+     "n": "Top 10 as of end of 2025",
+     "k": 177,
+     "win": 64.407,
+     "avg": 1.217,
+     "se": 0.318,
+     "aw": 3.337,
+     "al": -2.62,
+     "big": 0.565,
+     "e": [
+      2.44,
+      1.165,
+      0.028
+     ]
+    },
+    {
+     "n": "Top 20 as of today",
+     "k": 347,
+     "win": 66.282,
+     "avg": 1.194,
+     "se": 0.188,
+     "aw": 3.232,
+     "al": -2.811,
+     "big": 0.288,
+     "e": [
+      1.534,
+      1.176,
+      0.935
+     ]
+    },
+    {
+     "n": "Top 20 as of end of 2024",
+     "k": 408,
+     "win": 57.598,
+     "avg": 0.582,
+     "se": 0.25,
+     "aw": 3.043,
+     "al": -2.761,
+     "big": 0.245,
+     "e": [
+      1.519,
+      -0.078,
+      0.254
+     ]
+    },
+    {
+     "n": "Top 20 as of end of 2025",
+     "k": 361,
+     "win": 62.604,
+     "avg": 1.051,
+     "se": 0.222,
+     "aw": 3.314,
+     "al": -2.737,
+     "big": 0.277,
+     "e": [
+      1.8,
+      1.197,
+      0.269
+     ]
+    }
+   ]
+  },
+  {
    "id": "score",
    "t": "Picking the best pairs by score",
    "tag": "Hindsight only",
