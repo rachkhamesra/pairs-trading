@@ -1,6 +1,10 @@
 {
  "asof": "2026-12-30",
  "story": {
+  "y23": [
+   -0.02,
+   434
+  ],
   "n": 1607,
   "pairs": 99,
   "win": 55.196017423771,
@@ -176,6 +180,227 @@
   ]
  },
  "tests": [
+  {
+   "id": "y2023",
+   "t": "2023: a year the rules had not seen",
+   "tag": "Break-even",
+   "ok": 0,
+   "q": "The rules, the 99 pairs and their scores were fixed as published on 2 January 2027, then run once on 2023. Nothing was changed afterwards. 67 of the 99 pairs had both stocks in F&O that year. Prices, F&O membership and results dates come from NSE’s own files and filings; prices from July 2022 only warm up the bands.",
+   "a": "The 1.95 band made −0.02% a trade over 434 trades, against +0.17% for the same pairs in 2024–26. So the small edge seen since 2024 did not show up in the one year it was not picked on. The 2.95 band made −0.79%. 29 of 67 pairs were in profit. Today’s green pairs did better than the red ones, but the gap is within the margin of error.",
+   "per": "2023",
+   "rows": [
+    {
+     "n": "1.95 band",
+     "k": 434,
+     "win": 51.843,
+     "avg": -0.021,
+     "se": 0.185,
+     "aw": 3.029,
+     "al": -3.305,
+     "big": 1.613,
+     "hi": 1
+    },
+    {
+     "n": "2.95 band, stop 4",
+     "k": 91,
+     "win": 48.352,
+     "avg": -0.791,
+     "se": 0.635,
+     "aw": 3.404,
+     "al": -4.718,
+     "big": 1.099
+    },
+    {
+     "n": "The same pairs in 2024–26, 1.95 band",
+     "k": 1258,
+     "win": 55.087,
+     "avg": 0.17,
+     "se": 0.125,
+     "aw": 3.054,
+     "al": -3.368,
+     "big": 0.477
+    },
+    {
+     "n": "All 99 pairs, 2023 to 2026, 1.95 band",
+     "k": 2041,
+     "win": 54.483,
+     "avg": 0.138,
+     "se": 0.094,
+     "aw": 3.159,
+     "al": -3.478,
+     "big": 0.882
+    },
+    {
+     "n": "2023, January to June",
+     "k": 205,
+     "win": 46.341,
+     "avg": 0.185,
+     "se": 0.294,
+     "aw": 3.707,
+     "al": -2.856,
+     "big": 0.488
+    },
+    {
+     "n": "2023, July to December",
+     "k": 229,
+     "win": 56.769,
+     "avg": -0.206,
+     "se": 0.234,
+     "aw": 2.534,
+     "al": -3.804,
+     "big": 2.62
+    },
+    {
+     "n": "Pairs that are green today",
+     "k": 170,
+     "win": 57.647,
+     "avg": 0.359,
+     "se": 0.274,
+     "aw": 3.091,
+     "al": -3.358,
+     "big": 1.765
+    },
+    {
+     "n": "Pairs that are amber today",
+     "k": 163,
+     "win": 49.693,
+     "avg": -0.243,
+     "se": 0.352,
+     "aw": 2.698,
+     "al": -3.149,
+     "big": 1.227
+    },
+    {
+     "n": "Pairs that are red today",
+     "k": 101,
+     "win": 45.545,
+     "avg": -0.304,
+     "se": 0.434,
+     "aw": 3.48,
+     "al": -3.469,
+     "big": 1.98
+    },
+    {
+     "n": "Today’s top 10 (8 traded in 2023)",
+     "k": 45,
+     "win": 57.778,
+     "avg": 0.366,
+     "se": 0.858,
+     "aw": 4.001,
+     "al": -4.607,
+     "big": 4.444
+    },
+    {
+     "n": "Today’s top 20 (16 traded in 2023)",
+     "k": 95,
+     "win": 61.053,
+     "avg": 0.688,
+     "se": 0.451,
+     "aw": 3.471,
+     "al": -3.674,
+     "big": 2.105
+    },
+    {
+     "n": "Lenders",
+     "k": 37,
+     "win": 45.946,
+     "avg": 1.074,
+     "se": 0.861,
+     "aw": 5.664,
+     "al": -2.828,
+     "big": 0,
+     "dim": 1
+    },
+    {
+     "n": "IT",
+     "k": 46,
+     "win": 54.348,
+     "avg": 0.603,
+     "se": 0.219,
+     "aw": 2.965,
+     "al": -2.209,
+     "big": 0,
+     "dim": 1
+    },
+    {
+     "n": "Large-cap banks",
+     "k": 67,
+     "win": 65.672,
+     "avg": 0.413,
+     "se": 0.344,
+     "aw": 2.173,
+     "al": -2.955,
+     "big": 0,
+     "dim": 1
+    },
+    {
+     "n": "Autos",
+     "k": 56,
+     "win": 48.214,
+     "avg": 0.119,
+     "se": 0.704,
+     "aw": 4.175,
+     "al": -3.658,
+     "big": 1.786,
+     "dim": 1
+    },
+    {
+     "n": "Metals",
+     "k": 24,
+     "win": 58.333,
+     "avg": 0.104,
+     "se": 1.153,
+     "aw": 3.317,
+     "al": -4.394,
+     "big": 4.167,
+     "dim": 1
+    },
+    {
+     "n": "Life insurance",
+     "k": 17,
+     "win": 52.941,
+     "avg": -0.103,
+     "se": 0.515,
+     "aw": 3.209,
+     "al": -3.829,
+     "big": 0,
+     "dim": 1
+    },
+    {
+     "n": "FMCG",
+     "k": 140,
+     "win": 47.857,
+     "avg": -0.578,
+     "se": 0.282,
+     "aw": 2.071,
+     "al": -3.008,
+     "big": 0.714,
+     "dim": 1
+    },
+    {
+     "n": "PSU banks",
+     "k": 24,
+     "win": 41.667,
+     "avg": -0.781,
+     "se": 0.701,
+     "aw": 2.858,
+     "al": -3.38,
+     "big": 0,
+     "dim": 1
+    },
+    {
+     "n": "Power equipment",
+     "k": 14,
+     "win": 42.857,
+     "avg": -1.496,
+     "se": 2.774,
+     "aw": 7.245,
+     "al": -8.052,
+     "big": 28.571,
+     "dim": 1
+    }
+   ]
+  },
   {
    "id": "list99",
    "t": "Defence added to the list",
