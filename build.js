@@ -25,7 +25,7 @@ async function main(){const src=process.argv[2]||r.source;let h;if(/^https?:/.te
  // the result in % of one leg at each close, before costs, for the account on the Trades tab
  const walk=(A,B,c)=>{const u=[];for(let t=c.i;t<=c.x;t++){const v=-c.s*((A.c[t]/A.c[c.i]-1)-(B.c[t]/B.c[c.i]-1))*100;u[at(t)-at(c.i)]=v===v?+v.toFixed(3):u.at(-1)??0}return u};
  const y3={dates:Y.dates.slice(yf,y0),t:[r,{...r,...r.alt}].map(q=>{const o={};for(const p of pairs)if(yS[p.a]&&yS[p.b]){const t=run(yS[p.a],yS[p.b],calm(q,yR[p.a],yR[p.b]),yf).trades.filter(c=>c.t<y0&&c.how!=='open').map(c=>({t:at(c.t),i:at(c.i),x:at(c.x),s:c.s,z:R4(c.z),w:R4(c.w),h:c.how,d:0,p:R4(c.p),m:R4(c.worst),n:c.days,g:c.e50==null?null:+c.e50,e:c.cross==null?null:+c.cross,u:walk(yS[p.a],yS[p.b],c)}));if(t.length)o[p.a+'~'+p.b]=t}return o})};
- const holding=J('config/holding.json').filter(x=>S[x.a]&&S[x.b]);
+ const holding=J('config/holding.json').filter(x=>x.own>=50&&S[x.a]&&S[x.b]);
  const data={dates:D.dates,holding,from,r,pairs,y3,px,fo,gr,res,next,miss,radar,tested,tests:J('research/results.json')},w=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),js=v=>JSON.stringify(v).replace(/</g,'\\u003c');
  // the page runs the same rule files as this build
  const lib=`const LIB={};${[['sector_engine'],['bands'],['tests'],['nav']].map(([f])=>`(()=>{const module={exports:{}},require=f=>LIB[f.slice(2,-3)];${w(`lib/${f}.js`)}\nLIB.${f}=module.exports})();`).join('\n')}`.replace(/<\/script/g,'<\\/script');

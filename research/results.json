@@ -325,8 +325,8 @@
    "t": "Holding company pairs",
    "tag": "No edge as a group",
    "ok": 0,
-   "q": "22 pairs of F&O stocks where one company is a promoter of the other with 10% or more, 1 of them already on the list. Live rule, 1.95 band, 0.3% cost. SBI / SBI Life, LIC / LIC Housing, Info Edge / Eternal and the three L&T pairs were taken out by choice after the first results were seen, so they are shown on their own line.",
-   "a": "They made 0.00% a trade (±0.23) over 330 trades, so owning the other company does not by itself make a pair revert. The parent has its own business, and a bank can move on lending news its insurer does not share. The Holding tab has each pair.",
+   "q": "20 pairs of F&O stocks where one company owns 50% or more of the other, 1 of them already on the list. Live rule, 1.95 band, 0.3% cost. The 50% line was set after the first results were seen, so the pairs with a smaller stake are shown on their own line.",
+   "a": "They made −0.06% a trade (±0.27) over 323 trades, so owning the other company does not by itself make a pair revert. The parent has its own business, and a bank can move on lending news its insurer does not share. The Holding tab has each pair.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -336,78 +336,78 @@
    "rows": [
     {
      "n": "All holding company pairs",
-     "k": 330,
-     "win": 52.727,
-     "avg": 0.002,
-     "se": 0.228,
-     "aw": 3.478,
-     "al": -3.874,
-     "big": 2.121,
+     "k": 323,
+     "win": 51.703,
+     "avg": -0.062,
+     "se": 0.269,
+     "aw": 3.549,
+     "al": -3.928,
+     "big": 1.858,
      "hi": 1,
      "e": [
-      -0.388,
-      0.839,
-      -0.47
+      -0.598,
+      0.821,
+      -0.427
      ]
     },
     {
-     "n": "The six pairs left out",
-     "k": 75,
-     "win": 44,
-     "avg": -1.033,
-     "se": 0.52,
-     "aw": 4.329,
-     "al": -5.246,
-     "big": 4,
+     "n": "Stakes under 50%, not counted (8 pairs)",
+     "k": 82,
+     "win": 48.78,
+     "avg": -0.69,
+     "se": 0.617,
+     "aw": 3.882,
+     "al": -5.045,
+     "big": 4.878,
      "e": [
-      -2.373,
-      -1.493,
-      0.425
+      -2.076,
+      -1.061,
+      0.052
      ]
     },
     {
      "n": "2.95 band",
-     "k": 50,
-     "win": 56,
-     "avg": -0.143,
-     "se": 0.623,
-     "aw": 3.481,
-     "al": -4.755,
-     "big": 2,
+     "k": 54,
+     "win": 59.259,
+     "avg": 0.407,
+     "se": 0.451,
+     "aw": 3.466,
+     "al": -4.041,
+     "big": 0,
      "e": [
-      -0.406,
-      -0.619,
-      0.684
+      0.174,
+      -0.038,
+      1.177
      ]
     },
     {
      "n": "The same pairs, ratio the other way up",
-     "k": 323,
-     "win": 52.012,
-     "avg": 0.036,
-     "se": 0.254,
-     "aw": 3.798,
-     "al": -4.041,
-     "big": 2.167,
+     "k": 318,
+     "win": 49.686,
+     "avg": -0.049,
+     "se": 0.249,
+     "aw": 3.826,
+     "al": -3.876,
+     "big": 1.887,
      "e": [
-      -0.602,
-      1.033,
-      -0.413
+      -0.49,
+      0.699,
+      -0.339
      ]
     },
     {
      "n": "Not on the list",
-     "k": 315,
-     "win": 52.381,
-     "avg": -0.029,
-     "se": 0.24,
-     "aw": 3.521,
-     "al": -3.934,
-     "big": 2.222,
+     "k": 308,
+     "win": 51.299,
+     "avg": -0.097,
+     "se": 0.277,
+     "aw": 3.599,
+     "al": -3.99,
+     "big": 1.948,
      "e": [
-      -0.323,
-      0.78,
-      -0.554
+      -0.548,
+      0.759,
+      -0.519
      ]
     },
     {
@@ -423,6 +423,21 @@
       null,
       5.952,
       1.665
+     ]
+    },
+    {
+     "n": "LT / LTM (69% owned)",
+     "k": 19,
+     "win": 63.158,
+     "avg": 1.339,
+     "se": 1.487,
+     "aw": 4.989,
+     "al": -4.919,
+     "big": 5.263,
+     "e": [
+      1.698,
+      -0.528,
+      2.176
      ]
     },
     {
@@ -471,21 +486,6 @@
      ]
     },
     {
-     "n": "BAJAJHLDNG / BAJAJFINSV (38% owned)",
-     "k": 7,
-     "win": 57.143,
-     "avg": 0.647,
-     "se": 0.982,
-     "aw": 2.641,
-     "al": -2.011,
-     "big": 0,
-     "e": [
-      null,
-      null,
-      0.647
-     ]
-    },
-    {
      "n": "BIOCON / SYNGENE (52% owned)",
      "k": 17,
      "win": 58.824,
@@ -498,21 +498,6 @@
       -0.318,
       1.373,
       2.543
-     ]
-    },
-    {
-     "n": "M&M / TECHM (25% owned)",
-     "k": 17,
-     "win": 58.824,
-     "avg": 0.613,
-     "se": 1.051,
-     "aw": 3.754,
-     "al": -3.875,
-     "big": 0,
-     "e": [
-      -1.815,
-      2.619,
-      1.547
      ]
     },
     {
@@ -591,21 +576,6 @@
      ]
     },
     {
-     "n": "PNB / PNBHOUSING (28% owned)",
-     "k": 12,
-     "win": 50,
-     "avg": 0.078,
-     "se": 1.841,
-     "aw": 4.604,
-     "al": -4.447,
-     "big": 8.333,
-     "e": [
-      null,
-      -0.245,
-      0.401
-     ]
-    },
-    {
      "n": "ICICIBANK / ICICILIFE (53% owned)",
      "k": 22,
      "win": 50,
@@ -621,21 +591,6 @@
      ]
     },
     {
-     "n": "BAJAJHLDNG / BAJAJ-AUTO (35% owned)",
-     "k": 6,
-     "win": 33.333,
-     "avg": -0.693,
-     "se": 1.863,
-     "aw": 4.668,
-     "al": -3.374,
-     "big": 0,
-     "e": [
-      null,
-      null,
-      -0.693
-     ]
-    },
-    {
      "n": "HDFCBANK / HDFCAMC (52% owned)",
      "k": 20,
      "win": 40,
@@ -648,6 +603,21 @@
       -0.363,
       0.814,
       -1.943
+     ]
+    },
+    {
+     "n": "LT / LTF (66% owned)",
+     "k": 12,
+     "win": 41.667,
+     "avg": -1.055,
+     "se": 1.243,
+     "aw": 4.749,
+     "al": -5.2,
+     "big": 0,
+     "e": [
+      -0.186,
+      1.683,
+      -2.547
      ]
     },
     {
@@ -696,21 +666,6 @@
      ]
     },
     {
-     "n": "CANBK / CANFINHOME (30% owned)",
-     "k": 8,
-     "win": 37.5,
-     "avg": -1.521,
-     "se": 2.208,
-     "aw": 4.467,
-     "al": -5.114,
-     "big": 12.5,
-     "e": [
-      -2.6,
-      1.717,
-      null
-     ]
-    },
-    {
      "n": "TMPV / TATATECH (53% owned)",
      "k": 7,
      "win": 28.571,
@@ -726,18 +681,33 @@
      ]
     },
     {
-     "n": "BSE / CDSL (15% owned)",
-     "k": 13,
-     "win": 38.462,
-     "avg": -3.083,
-     "se": 1.703,
-     "aw": 2.992,
-     "al": -6.881,
-     "big": 15.385,
+     "n": "SBIN / SBILIFE (55% owned)",
+     "k": 17,
+     "win": 23.529,
+     "avg": -2.645,
+     "se": 1.178,
+     "aw": 4.209,
+     "al": -4.754,
+     "big": 5.882,
      "e": [
-      0.465,
-      -4.735,
-      -3.153
+      -4.217,
+      -2.891,
+      -0.425
+     ]
+    },
+    {
+     "n": "LT / LTTS (74% owned)",
+     "k": 8,
+     "win": 25,
+     "avg": -3.65,
+     "se": 1.325,
+     "aw": 0.266,
+     "al": -4.955,
+     "big": 12.5,
+     "e": [
+      -4.23,
+      -1.909,
+      null
      ]
     }
    ]
