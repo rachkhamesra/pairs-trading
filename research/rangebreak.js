@@ -1,0 +1,23 @@
+// The ratio trades in a range for 2 or 3 months, then breaks out of it within 7 sessions. Does refusing trades until it settles help?
+// Range: lowest to highest close of the len sessions that end 7 sessions before the day. Only closes up to the signal day are used. Refused trades are followed on paper.
+const {go,SETS}=require('./runaway.js'),y3=require('./year2023.js'),ms=require('./minscore.js'),{oth}=require('./band2.js'),L=require('../lib/bands.js'),{stat}=y3,f=(v,n=2)=>v==null||v!==v?'-':v.toFixed(n),by={};for(const c of ms.L)by[c.k+c.td]=c.v;
+const GAP=7,memo={},bn=c=>{const i=c.y==='2023'?0:1;return memo[i+c.k]??=(()=>{const [a,b]=c.k.split('/'),q=SETS[i];return L.bands(q.st[a],q.st[b],20)})()};
+// 1 above the earlier range, -1 below, 0 inside; w: width of the range in % of its middle; far: how far outside, as a share of the width; from: where in the range the ratio stood at its other extreme in the last 7 sessions
+function brk(R,t,len){const e=t-GAP;if(e-len+1<0)return null;let lo=Infinity,hi=-Infinity,n=0;for(let j=e-len+1;j<=e;j++)if(R[j]===R[j]){lo=Math.min(lo,R[j]);hi=Math.max(hi,R[j]);n++}if(n<len*.9)return null;const d=R[t]>hi?1:R[t]<lo?-1:0,W=hi-lo;let x=null;if(d)for(let j=e;j<t;j++)if(R[j]===R[j]){const u=(d>0?hi-R[j]:R[j]-lo)/W;x=x==null?u:Math.max(x,u)}return{d,w:W/(hi+lo)*200,far:d?(d>0?R[t]-hi:lo-R[t])/W:0,from:x}}
+// settled: the last n closes stay within one normal range again (their spread is no more than half the old range)
+const calmNow=(R,t,len,n)=>{const q=brk(R,t,len);let lo=Infinity,hi=-Infinity;for(let j=t-n+1;j<=t;j++)if(R[j]===R[j]){lo=Math.min(lo,R[j]);hi=Math.max(hi,R[j])}return q&&(hi-lo)/(hi+lo)*200<=q.w/2};
+// most recent break up to the signal, sessions ago (either way), within back
+const since=(R,t,len,back,min=0)=>{for(let j=t;j>t-back&&j>0;j--){const q=brk(R,j,len);if(q&&q.d&&q.far>=min)return t-j}return null};
+module.exports={brk,since};
+if(require.main===module){
+ const all=go(y3.cur),live=all.filter(c=>{const v=by[c.k+c.td];return v==null||v>=4}),O=go(oth,{},undefined,[SETS[1]]),med={};
+ const ann=q=>q.forEach(c=>{const R=bn(c).R;c.b={42:brk(R,c.t,42),63:brk(R,c.t,63)};c.R=R});[all,O].forEach(ann);
+ for(const l of [42,63]){const w=all.map(c=>c.b[l]?.w).filter(x=>x).sort((a,b)=>a-b);med[l]=w[w.length>>1]}console.log('median range width %',med);
+ const sh=(n,q)=>{const s=stat(q);console.log('  '+n.padEnd(58),String(q.length).padStart(5),q.length>1?`${f(100*q.filter(c=>c.p>0).length/q.length,0)}% ${f(s.avg)} ±${f(s.se)} >10 ${q.filter(c=>c.p<-10).length} |`:'',...['2023','2024','2025','2026'].map(y=>{const z=q.filter(c=>c.y===y);return z.length?f(stat(z).avg)+'('+z.length+')':'-'}))};
+ const F=[];for(const l of [42,63]){const ag=c=>c.b[l]&&c.b[l].d===c.s;F.push([`${l}: broke out within 7, trade is against the break`,ag],[`${l}:   tight range before (under the median width)`,c=>ag(c)&&c.b[l].w<=med[l]],[`${l}:   clear break, 10%+ of the range beyond it`,c=>ag(c)&&c.b[l].far>=.1],[`${l}:   clear break, 25%+ of the range beyond it`,c=>ag(c)&&c.b[l].far>=.25],[`${l}:   went through half the range or more in 7`,c=>ag(c)&&c.b[l].from>=.5],[`${l}:   went through 75% of the range or more in 7`,c=>ag(c)&&c.b[l].from>=.75]);
+  for(const w of [10,20,30])F.push([`${l}: any break in the last ${w} sessions, either way`,c=>since(c.R,c.t,l,w)!=null]);F.push([`${l}: any clear (25%+) break in the last 20`,c=>since(c.R,c.t,l,20,.25)!=null],[`${l}: break in the last 30 and not settled for 10`,c=>since(c.R,c.t,l,30)!=null&&!calmNow(c.R,c.t,l,10)],[`${l}: break in the last 30 but settled for 10`,c=>since(c.R,c.t,l,30)!=null&&calmNow(c.R,c.t,l,10)])}
+ for(const [n,q] of [['LIST, score rule on',live],['LIST, every trade',all],['OTHER SAME-SECTOR',O]]){console.log(n);sh('all',q);for(const [m,g] of F){sh('REFUSED '+m,q.filter(g));sh('   kept',q.filter(c=>!g(c)))}}
+ // the other use: leave an open trade when the ratio closes out of the range it was in before, against the trade
+ const ex=(q,l)=>q.map(c=>{const [a,b]=c.k.split('/'),S=SETS[c.y==='2023'?0:1],A=S.st[a],B=S.st[b];for(let t=c.i;t<c.x;t++){const z=brk(c.R,t,l);if(z&&z.d===c.s&&t>=c.i&&!(c.b[l]&&c.b[l].d===c.s)){return{...c,p:L.unit(A,B,c.s,c.i,t+1)-.3,cut:1}}}return c});
+ console.log('EXIT ON A BREAK (trades that began inside the range)');for(const [n,q] of [['list',live],['other',O]])for(const l of [42,63]){const e=ex(q,l),i=e.map((c,j)=>c.cut?j:-1).filter(j=>j>=0);sh(`${n}, ${l}: all trades`,e);sh('   the trades cut, as cut',i.map(j=>e[j]));sh('   the same trades, left alone',i.map(j=>q[j]))}
+ for(const c of all.filter(c=>c.k==='VOLTAS/BLUESTARCO'&&c.td>'2025-06'))console.log(c.td,f(c.p),F.filter(x=>x[1](c)).map(x=>x[0].replace(/ +/g,' ')).join('; ')||'not flagged')}
