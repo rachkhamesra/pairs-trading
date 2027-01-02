@@ -4,7 +4,7 @@ Mean reversion in related pairs of NSE F&O stocks: a live page and the research 
 
 ## The page
 - **Settings at the top:** the band, and the cost of one pair trade (type your own, or switch it off). Scores, Tests and Story always use the 0.3% in `config/rules.json`.
-- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 25 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
+- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 26 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
 - **Pairs:** 99 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
 - **Trades:** a summary of every trade since January 2023 (2023 comes from `research/data_2023.json` and is used on this tab only; scores use trades from 2024, except “end 2023”) (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
@@ -19,6 +19,8 @@ Price ratio on 20-session bands. Enter at the next close after it first closes 1
 On the page's 99 pairs for 2024 to 2026 it makes +0.18% a trade (±0.11) over 1,607 trades. With the stop at 3, the rule before, it made +0.10% (±0.11). Until 2 January 2027 the stop followed the moving bands, at 2.5, which made +0.24% (±0.12) but let losses run past 20%.
 
 With that earlier stop, on the earlier 40 pairs (picked on 2024 correlation) from January 2025 to 30 Dec 2026 it is about break-even: +0.11% a trade (±0.16) over 684 trades. On 30 sessions it made −0.01% (±0.23) over 587. The 30-day average filter in the earliest scripts and workbooks is no longer used. Settings are in `config/rules.json` and `config/pairs.json`.
+
+No trade is taken when the pair's score on the day of the signal is under 4 (`minScore`). Those trades are followed on paper only, so scores keep moving. Tests and Story figures from before 2 January 2027, and the averages in this section, count every trade. See `research/minscore.js`.
 
 ## How it updates
 The page and the build share `lib/bands.js` and `lib/tests.js`. `research/check_page_rules.js` compares their rules with the research scripts, trade by trade (run `run_all.sh` first). Results dates missing from the source are in `config/results_extra.json` (MCX, up to 2026: add its dates by hand after each quarter). The next announced date comes from the source page.
@@ -58,6 +60,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | The 2.95 band, and stops of 3, 3.5 and 4 | `band2.js` | `verify25.py` |
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
 | Unusual moves in strong pairs | `strongjumps.js` | `verify28.py` |
+| No trades at a score under 4 | `minscore.js` | `verify29.py` |
 | 2023, a year the rules had not seen | `year2023.js` on `data_2023.json` (built by `data_2023.py` from NSE files) | `verify27.py` |
 | Sectors left off, power equipment and defence | `skipped.js` | `verify26.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |

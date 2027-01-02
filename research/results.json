@@ -304,7 +304,256 @@
   0.3071732226223645,
   123
  ],
+ "ms": [
+  "+0.14%",
+  "+0.20%",
+  "−0.05%"
+ ],
  "tests": [
+  {
+   "id": "minscore",
+   "t": "No trades when the score is under 4",
+   "tag": "Small gain, not proven",
+   "ok": 0,
+   "q": "Take a trade only if the pair scored 4 or more on the day of the signal, or has no score yet. The score is the one known that day, from trades already closed. Refused trades are still followed on paper, so a pair can earn its way back. 1.95 band, 99 pairs, 0.3% cost. In 2023 scores have only 2023 trades to go on; from 2024 they use trades from 2024, as on the page.",
+   "a": "The average trade goes from +0.14% to +0.20%. The 254 refused trades made −0.28% each (±0.24), so the gain is within the margin of error, and 2026 barely changed. The profit is in pairs too new to have a score (+0.41%); trades with a score of 4 or more made −0.05%. If 2023 trades also count towards later scores, the refused trades made −0.04% and the rule does very little. So it weeds out some poor pairs, but a higher score is not a reason to expect profit.",
+   "per": "2023–26",
+   "h": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "Every trade",
+     "k": 2041,
+     "win": 54.483,
+     "avg": 0.138,
+     "se": 0.094,
+     "aw": 3.159,
+     "al": -3.478,
+     "big": 0.882,
+     "e": [
+      -0.02,
+      0.38,
+      0.22,
+      0.01
+     ]
+    },
+    {
+     "n": "Score 4 or more, or none yet (the rule)",
+     "k": 1787,
+     "win": 54.952,
+     "avg": 0.198,
+     "se": 0.101,
+     "aw": 3.22,
+     "al": -3.488,
+     "big": 0.839,
+     "hi": 1,
+     "e": [
+      0.02,
+      0.4,
+      0.36,
+      0.03
+     ]
+    },
+    {
+     "n": "Refused: score under 4",
+     "k": 254,
+     "win": 51.181,
+     "avg": -0.284,
+     "se": 0.239,
+     "aw": 2.701,
+     "al": -3.413,
+     "big": 1.181,
+     "e": [
+      -0.93,
+      -0.09,
+      -0.42,
+      -0.08
+     ]
+    },
+    {
+     "n": "No score yet",
+     "k": 960,
+     "win": 56.25,
+     "avg": 0.409,
+     "se": 0.143,
+     "aw": 3.549,
+     "al": -3.628,
+     "big": 0.938,
+     "e": [
+      0.06,
+      0.49,
+      1.03,
+      0.53
+     ]
+    },
+    {
+     "n": "Score 4 or more",
+     "k": 827,
+     "win": 53.446,
+     "avg": -0.047,
+     "se": 0.143,
+     "aw": 2.818,
+     "al": -3.336,
+     "big": 0.726,
+     "e": [
+      -0.32,
+      -0.62,
+      0.06,
+      -0.05
+     ]
+    },
+    {
+     "n": "Cut-off at 3",
+     "k": 1874,
+     "win": 55.069,
+     "avg": 0.182,
+     "se": 0.1,
+     "aw": 3.179,
+     "al": -3.492,
+     "big": 0.907,
+     "e": [
+      0.03,
+      0.37,
+      0.3,
+      0.05
+     ]
+    },
+    {
+     "n": "Cut-off at 5",
+     "k": 1688,
+     "win": 54.976,
+     "avg": 0.211,
+     "se": 0.107,
+     "aw": 3.24,
+     "al": -3.488,
+     "big": 0.889,
+     "e": [
+      0,
+      0.44,
+      0.34,
+      0.07
+     ]
+    },
+    {
+     "n": "Cut-off at 7, green only",
+     "k": 1453,
+     "win": 55.058,
+     "avg": 0.222,
+     "se": 0.112,
+     "aw": 3.294,
+     "al": -3.541,
+     "big": 1.032,
+     "e": [
+      -0.02,
+      0.46,
+      0.38,
+      0.06
+     ]
+    },
+    {
+     "n": "2023 counts towards later scores: the rule",
+     "k": 1665,
+     "win": 54.715,
+     "avg": 0.178,
+     "se": 0.109,
+     "aw": 3.161,
+     "al": -3.426,
+     "big": 0.961,
+     "e": [
+      0.02,
+      0.46,
+      0.28,
+      0.03
+     ]
+    },
+    {
+     "n": "2023 counts towards later scores: refused",
+     "k": 376,
+     "win": 53.457,
+     "avg": -0.038,
+     "se": 0.169,
+     "aw": 3.153,
+     "al": -3.703,
+     "big": 0.532,
+     "e": [
+      -0.93,
+      0.13,
+      0.03,
+      -0.08
+     ]
+    },
+    {
+     "n": "2.95 band: every trade",
+     "k": 328,
+     "win": 50,
+     "avg": -0.317,
+     "se": 0.3,
+     "aw": 3.607,
+     "al": -4.241,
+     "big": 0.915,
+     "e": [
+      -0.79,
+      0.12,
+      -0.55,
+      0.14
+     ]
+    },
+    {
+     "n": "2.95 band: the rule",
+     "k": 298,
+     "win": 50.671,
+     "avg": -0.288,
+     "se": 0.313,
+     "aw": 3.655,
+     "al": -4.338,
+     "big": 1.007,
+     "e": [
+      -0.67,
+      0.12,
+      -0.31,
+      -0.12
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: every trade, from 2024",
+     "k": 7046,
+     "win": 50.951,
+     "avg": -0.245,
+     "se": 0.122,
+     "aw": 4.087,
+     "al": -4.745,
+     "big": 3.747,
+     "dim": 1,
+     "e": [
+      null,
+      -0.03,
+      -0.32,
+      -0.33
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: the rule",
+     "k": 5817,
+     "win": 51.521,
+     "avg": -0.204,
+     "se": 0.121,
+     "aw": 4.117,
+     "al": -4.797,
+     "big": 3.971,
+     "dim": 1,
+     "e": [
+      null,
+      -0.04,
+      -0.28,
+      -0.29
+     ]
+    }
+   ]
+  },
   {
    "id": "strongjumps",
    "t": "Unusual moves in strong pairs",
