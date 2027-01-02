@@ -3,11 +3,14 @@
 Mean reversion in related pairs of NSE F&O stocks: a live page and the research behind it. Paper results only, not investment advice.
 
 ## The page
-- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 24 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
+- **Signals:** each new signal with its four charts (price ratio, Z-score, rebased prices, rolling correlation), open trades with result and worst-point bars, and the same charts for any two F&O stocks you pick. Save a pair to run 25 rules on it from 2024 and to add its signals to the page. Saved pairs stay in your browser.
 - **Pairs:** 84 pairs chosen by hand on fundamentals, as a list beside one pair's detail: hit rate, result by year and over the last 4 trades, the four charts and its trades. Filter by sector, year, trend or form (won lately, improving, deteriorating, strong record); CSV download.
 - **Trades:** a summary of every trade since January 2024 (running total, months, sectors, outcomes, best and worst pairs), then the full list and a CSV download.
 - **Tests:** what was tried and what it showed, with workbooks.
+- **Story:** what the tests taught, in nine short panels. Its figures come from `research/summary.js`.
 - **Rules:** the rules and their limits.
+
+A switch at the top of the page changes the band everywhere except Tests and Story: 1.95 (the base rule below) or 2.95 with a stop at 4 for every trade (`alt` in `config/rules.json`). The second band is worked out in the browser with the same code.
 
 ## Base rule
 Price ratio on 20-session bands. Enter at the next close after it first closes 1.95 or more standard deviations from its average (skipped at 2.5 or more). Exit at the next close after it is back at the moving average, or past the stop. Trades that go with the ratio's own 50 EMA (buying above it, shorting below it) are held past the average, up to the far band 1.95 on the other side, with a stop at 4. Once such a trade has closed past the average, a trailing stop takes over: out at the next close after the ratio gives back 1 standard deviation (of the day it crossed) from its best close since. The stop is a ratio level set on the entry day, 3 of that day's standard deviations from that day's average, and it never moves. There is no trade if the ratio is already past it at the entry close. Equal money, 0.3% assumed cost per trade. No entry from 5 sessions before either company's results to 5 after; open trades are kept. A second tag says whether the 50 EMA is on the trade's side of the 100 EMA; it is only a filter on the page. One-day moves of 3 standard deviations (previous 60 daily moves) are flagged.
@@ -51,6 +54,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**, then run the wo
 | Real estate and Eicher pairs | the page | `verify21.py` |
 | Score, and the best pairs with and without hindsight | `score.js` | `verify23.py` |
 | Why pairs stop working, or start | `breaks.js` | `verify24.py` |
+| The 2.95 band, stop 4 | `band2.js` | `verify25.py` |
 | Banks: PSU, large-cap, mid-cap | `banks.js` | `verify22.py` |
 | A second stop that cannot drift (loss, time) | `hardstop.js` | none |
 

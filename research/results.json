@@ -1,6 +1,281 @@
 {
  "asof": "2026-12-30",
+ "story": {
+  "n": 1439,
+  "pairs": 84,
+  "win": 51.633078526754694,
+  "avg": 0.09,
+  "se": 0.12,
+  "aw": 3.03,
+  "al": -3.05,
+  "stops": [
+   [
+    "Moving, 2.5",
+    0.24,
+    25
+   ],
+   [
+    "Fixed, 2.5",
+    -0.07,
+    0
+   ],
+   [
+    "Fixed, 3",
+    0.04,
+    3
+   ],
+   [
+    "Fixed, 3.5",
+    0.15,
+    8
+   ]
+  ],
+  "hold": [
+   [
+    "Sell at the average",
+    0.07,
+    "89 trades"
+   ],
+   [
+    "Hold to the far band",
+    -0.43,
+    "86 trades"
+   ],
+   [
+    "Hold, trailing stop of 1",
+    -0.02,
+    "89 trades"
+   ]
+  ],
+  "band": [
+   [
+    "1.95",
+    0.09,
+    1439,
+    0.12
+   ],
+   [
+    "2.95",
+    -0.06,
+    220,
+    0.33
+   ]
+  ],
+  "sectors": [
+   [
+    "Large-cap banks",
+    0.47,
+    "188 trades"
+   ],
+   [
+    "Capital markets",
+    0.32,
+    "47 trades"
+   ],
+   [
+    "Life insurance",
+    0.25,
+    "60 trades"
+   ],
+   [
+    "IT",
+    0.22,
+    "140 trades"
+   ],
+   [
+    "PSU banks",
+    0.2,
+    "165 trades"
+   ],
+   [
+    "Lenders",
+    0.01,
+    "109 trades"
+   ],
+   [
+    "Hospitals",
+    0,
+    "35 trades"
+   ],
+   [
+    "Metals",
+    -0.05,
+    "69 trades"
+   ],
+   [
+    "FMCG",
+    -0.06,
+    "388 trades"
+   ],
+   [
+    "Capital goods",
+    -0.11,
+    "77 trades"
+   ],
+   [
+    "Autos",
+    -0.12,
+    "161 trades"
+   ],
+   [
+    "Mid-cap banks (off the list)",
+    -0.35,
+    "435 trades"
+   ],
+   [
+    "Real estate (off the list)",
+    -0.61,
+    "223 trades"
+   ]
+  ],
+  "top": [
+   [
+    "2024",
+    14.25
+   ],
+   [
+    "2025",
+    1.03
+   ],
+   [
+    "2026",
+    -0.44
+   ]
+  ],
+  "top20": [
+   [
+    "2024",
+    10.78
+   ],
+   [
+    "2025",
+    -0.54
+   ],
+   [
+    "2026",
+    1.63
+   ]
+  ],
+  "rep": [
+   44,
+   44
+  ],
+  "stp": [
+   55,
+   32
+  ]
+ },
  "tests": [
+  {
+   "id": "band295",
+   "t": "A wider band: in at 2.95, stop at 4",
+   "tag": "Few trades, no gain",
+   "ok": 0,
+   "q": "The page’s second band. A signal is the first close 2.95 or more standard deviations from the 20-session average. The stop is 4 of the entry day’s standard deviations for every trade. All else is as on the 1.95 band.",
+   "a": "It gives 220 trades in place of 1,439 and averages −0.06%, against +0.09%. Keeping the 1.95 band and moving every stop to 4 made +0.17%. None of these is clearly different from zero or from the others.",
+   "per": "2024–26",
+   "h": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "1.95 band (stop 3, or 4 with the 50 EMA)",
+     "k": 1439,
+     "win": 51.633,
+     "avg": 0.089,
+     "se": 0.117,
+     "aw": 3.03,
+     "al": -3.05,
+     "big": 0.417,
+     "e": [
+      0.355,
+      0.037,
+      -0.067
+     ]
+    },
+    {
+     "n": "2.95 band, stop 4 for every trade",
+     "k": 220,
+     "win": 51.818,
+     "avg": -0.056,
+     "se": 0.331,
+     "aw": 3.598,
+     "al": -3.986,
+     "big": 0.909,
+     "hi": 1,
+     "e": [
+      0.483,
+      -0.466,
+      0.044
+     ]
+    },
+    {
+     "n": "1.95 band, stop 4 for every trade",
+     "k": 1412,
+     "win": 57.578,
+     "avg": 0.165,
+     "se": 0.114,
+     "aw": 3.051,
+     "al": -3.751,
+     "big": 1.346,
+     "e": [
+      0.269,
+      0.226,
+      0.029
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 1.95 band (stop 3, or 4 with the 50 EMA)",
+     "k": 7582,
+     "win": 47.217,
+     "avg": -0.285,
+     "se": 0.096,
+     "aw": 4.046,
+     "al": -4.16,
+     "big": 2.269,
+     "dim": 1,
+     "e": [
+      -0.073,
+      -0.378,
+      -0.351
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 2.95 band, stop 4 for every trade",
+     "k": 1215,
+     "win": 51.358,
+     "avg": 0.023,
+     "se": 0.317,
+     "aw": 5.051,
+     "al": -5.285,
+     "big": 5.267,
+     "dim": 1,
+     "e": [
+      -0.09,
+      0.023,
+      0.101
+     ]
+    },
+    {
+     "n": "Other same-sector pairs: 1.95 band, stop 4 for every trade",
+     "k": 7341,
+     "win": 53.821,
+     "avg": -0.284,
+     "se": 0.129,
+     "aw": 4.018,
+     "al": -5.297,
+     "big": 4.877,
+     "dim": 1,
+     "e": [
+      -0.084,
+      -0.316,
+      -0.401
+     ]
+    }
+   ]
+  },
   {
    "id": "breaks",
    "t": "Why pairs stop working, or start",
