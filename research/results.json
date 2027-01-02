@@ -304,6 +304,15 @@
   0.3071732226223645,
   123
  ],
+ "now": {
+  "n": 108,
+  "avg": 0.17279185743455672,
+  "se": 0.09368996071939814,
+  "lo": 0.9500605629721992,
+  "hi": 4.076288687345242,
+  "mid": 2.373593199047064,
+  "ten": 2.916660915514724
+ },
  "simple": [
   0.15926609121988383,
   0.09584612001089161,
@@ -320,6 +329,257 @@
   "−0.05%"
  ],
  "tests": [
+  {
+   "id": "list108",
+   "t": "Power utilities, Cummins and Godfrey Phillips added to the list",
+   "tag": "The page’s list now",
+   "ok": 0,
+   "q": "The live rule before and after nine pairs went on: every pair of NTPC, Adani Power, JSW Energy and Tata Power, Siemens and ABB against Cummins, and ITC / Godfrey Phillips. Tata Power, JSW Energy and Adani Power had been tested against each other before but left off; NTPC had not been tested with them. Adani Power and Godfrey Phillips joined F&O in April 2026 and JSW Energy in November 2024, so those records are short.",
+   "a": "The average goes from +0.16% to +0.17%. The nine new pairs made +0.38% (±0.46) over 136 trades, and +0.30% with the ratio worked out the other way up. The six power pairs made +0.09%. They were added for the business link, after the earlier results for some of them were known, so this does not show that they will help.",
+   "per": "2023–26",
+   "h": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows": [
+    {
+     "n": "99 pairs, before",
+     "k": 2059,
+     "win": 55.221,
+     "avg": 0.159,
+     "se": 0.096,
+     "aw": 3.081,
+     "al": -3.444,
+     "big": 0.729,
+     "e": [
+      -0.03,
+      0.42,
+      0.26,
+      0.02
+     ]
+    },
+    {
+     "n": "108 pairs, now",
+     "k": 2195,
+     "win": 55.672,
+     "avg": 0.173,
+     "se": 0.094,
+     "aw": 3.099,
+     "al": -3.502,
+     "big": 0.911,
+     "hi": 1,
+     "e": [
+      -0.01,
+      0.48,
+      0.23,
+      0.05
+     ]
+    },
+    {
+     "n": "The nine new pairs",
+     "k": 136,
+     "win": 62.5,
+     "avg": 0.378,
+     "se": 0.459,
+     "aw": 3.334,
+     "al": -4.55,
+     "big": 3.676,
+     "e": [
+      0.38,
+      1.47,
+      -0.35,
+      0.32
+     ]
+    },
+    {
+     "n": "The nine, ratio the other way up",
+     "k": 134,
+     "win": 64.179,
+     "avg": 0.304,
+     "se": 0.453,
+     "aw": 3.054,
+     "al": -4.623,
+     "big": 3.731,
+     "e": [
+      0.63,
+      0.39,
+      0.12,
+      0.26
+     ]
+    },
+    {
+     "n": "The six power utility pairs",
+     "k": 68,
+     "win": 61.765,
+     "avg": 0.086,
+     "se": 0.661,
+     "aw": 3.11,
+     "al": -4.799,
+     "big": 4.412,
+     "e": [
+      0.29,
+      0.96,
+      0.43,
+      -0.32
+     ]
+    },
+    {
+     "n": "Added: ADANIPOWER / NTPC",
+     "k": 5,
+     "win": 40,
+     "avg": -2.884,
+     "se": 3.605,
+     "aw": 2.423,
+     "al": -6.422,
+     "big": 20,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      null,
+      -2.88
+     ]
+    },
+    {
+     "n": "Added: NTPC / JSWENERGY",
+     "k": 12,
+     "win": 66.667,
+     "avg": 0.965,
+     "se": 1.277,
+     "aw": 3.606,
+     "al": -4.318,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      3.07,
+      0.58,
+      0.94
+     ]
+    },
+    {
+     "n": "Added: ADANIPOWER / JSWENERGY",
+     "k": 5,
+     "win": 60,
+     "avg": -0.032,
+     "se": 2.906,
+     "aw": 3.543,
+     "al": -5.394,
+     "big": 20,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      null,
+      -0.03
+     ]
+    },
+    {
+     "n": "Added: NTPC / TATAPOWER",
+     "k": 25,
+     "win": 60,
+     "avg": 0.347,
+     "se": 0.817,
+     "aw": 3.198,
+     "al": -3.929,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      0.29,
+      0.66,
+      1.79,
+      -1.66
+     ]
+    },
+    {
+     "n": "Added: TATAPOWER / ADANIPOWER",
+     "k": 6,
+     "win": 66.667,
+     "avg": 2.116,
+     "se": 2.157,
+     "aw": 4.792,
+     "al": -3.235,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      null,
+      2.12
+     ]
+    },
+    {
+     "n": "Added: TATAPOWER / JSWENERGY",
+     "k": 15,
+     "win": 66.667,
+     "avg": -0.835,
+     "se": 1.066,
+     "aw": 1.916,
+     "al": -6.335,
+     "big": 6.667,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      -1.03,
+      -0.66
+     ]
+    },
+    {
+     "n": "Added: SIEMENS / CUMMINSIND",
+     "k": 33,
+     "win": 60.606,
+     "avg": 1.431,
+     "se": 0.94,
+     "aw": 4.739,
+     "al": -3.659,
+     "big": 0,
+     "dim": 1,
+     "e": [
+      -2.14,
+      3.1,
+      -0.86,
+      4.28
+     ]
+    },
+    {
+     "n": "Added: ABB / CUMMINSIND",
+     "k": 27,
+     "win": 77.778,
+     "avg": 0.654,
+     "se": 0.883,
+     "aw": 2.358,
+     "al": -5.312,
+     "big": 3.704,
+     "dim": 1,
+     "e": [
+      3.32,
+      -0.58,
+      -2.32,
+      1.48
+     ]
+    },
+    {
+     "n": "Added: ITC / GODFRYPHLP",
+     "k": 8,
+     "win": 25,
+     "avg": -2.421,
+     "se": 2.1,
+     "aw": 4.243,
+     "al": -4.643,
+     "big": 12.5,
+     "dim": 1,
+     "e": [
+      null,
+      null,
+      null,
+      -2.42
+     ]
+    }
+   ]
+  },
   {
    "id": "holding",
    "t": "Holding company pairs",
@@ -718,7 +978,7 @@
    "tag": "No edge as a group",
    "ok": 0,
    "q": "33 pairs from different sectors that should move on the same thing: the steel cycle, truck demand, household spending, factory orders. Picked on the business link before any result was seen. Live rule, 1.95 band, 0.3% cost. Ashok Leyland / Shriram Finance is already on the list. Adani Enterprises has no results dates in the data, so the results gap covers only Adani Ports in that pair.",
-   "a": "They made −0.08% a trade (±0.21) over 563 trades, against +0.21% for the list. A few did well, but with 33 pairs some will by luck. Siemens / Cummins and Ashok Leyland / Bharat Forge have both a good record and a clear business link, so they are the ones to watch.",
+   "a": "They made −0.08% a trade (±0.21) over 563 trades, against +0.21% for the list. A few did well, but with 33 pairs some will by luck. Siemens / Cummins and Ashok Leyland / Bharat Forge have both a good record and a clear business link, so they are the ones to watch. Siemens / Cummins has since gone on the list.",
    "per": "2024–26",
    "h": [
     "2024",
@@ -2127,7 +2387,7 @@
   {
    "id": "list99",
    "t": "Defence added to the list",
-   "tag": "The page’s list now",
+   "tag": "More pairs added since",
    "ok": 1,
    "q": "The live rule before and after all ten pairs of HAL, BEL, BDL, Mazagon Dock and Cochin Shipyard went on. BDL and Mazagon Dock joined F&O in May 2025 and Cochin Shipyard in April 2026, so most of these pairs have short records.",
    "a": "The average stays at +0.18%. The ten new pairs made +0.17%, and −0.19% with the ratio worked out the other way up, so there is no sign of an edge. They add a sector, not return. Picked after seeing these results.",
@@ -2154,7 +2414,7 @@
      ]
     },
     {
-     "n": "99 pairs, now",
+     "n": "99 pairs, after",
      "k": 1607,
      "win": 55.196,
      "avg": 0.181,

@@ -1,5 +1,5 @@
 // Sectors that were not on the page's list: every pair inside each tested group, on the live rule. Power equipment and defence went on the list afterwards.
-const {go,LIVE,stat,D}={...require('./score.js'),...require('./stops.js')},T=require('../config/tested.json').filter(x=>!/bank|real estate/i.test(x.t)),PE={t:'Power equipment (now on the list)',stocks:['BHEL','CGPOWER','SIEMENS','ABB']},DF={t:'Defence (now on the list)',stocks:['HAL','BEL','BDL','MAZDOCK','COCHINSHIP']},on=[...require('./pairs_84.json'),...require('../config/pairs.json')];
+const {go,LIVE,stat,D}={...require('./score.js'),...require('./stops.js')},T=require('../config/tested.json').filter(x=>!/bank|real estate/i.test(x.t)),PE={t:'Power equipment (now on the list)',stocks:['BHEL','CGPOWER','SIEMENS','ABB']},DF={t:'Defence (now on the list)',stocks:['HAL','BEL','BDL','MAZDOCK','COCHINSHIP']},on=[...require('./pairs_84.json'),...require('./pairs_99.json')];
 // a pair on the list keeps the order it has there
 const all=g=>g.stocks.flatMap((a,i)=>g.stocks.slice(i+1).map(b=>{const l=on.find(x=>x.a===b&&x.b===a);return l?{a:b,b:a}:{a,b}})),run=L=>go(L,LIVE),groups=[PE,DF,...T].map(g=>({t:g.t,L:all(g),q:run(all(g))}));
 module.exports={groups,all,run,PE,DF};
